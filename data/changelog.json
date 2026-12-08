@@ -1,6 +1,16 @@
 {
-  "current": "0.15",
+  "current": "0.16",
   "versions": [
+    {
+      "version": "0.16",
+      "date": "2026-12-08",
+      "changes": [
+        "Smoother home page top: lighter embers and glow so it stops lagging",
+        "Slow moving fluid glow now fills the whole background on every page",
+        "Short logo intro the first time you open the site",
+        "Lil' Grim title on the home page no longer slides around, and now has a soft red fill"
+      ]
+    },
     {
       "version": "0.15",
       "date": "2026-12-08",

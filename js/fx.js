@@ -10,14 +10,27 @@ document.documentElement.classList.add("fx-on");
 function hero(){
   const h=document.querySelector(".hero");if(!h)return;
   const c=document.createElement("canvas");c.setAttribute("aria-hidden","true");h.querySelector(".shade").after(c);
-  const x=c.getContext("2d");let W,H,dpr,t=0,vis=true;const sparks=[];
-  const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=h.clientWidth;H=h.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
+  const x=c.getContext("2d");let W,H,dpr,t=0,last=0,vis=true;const sparks=[];
+  /* one glowing ember drawn once, then stamped: far cheaper than shadowBlur every frame */
+  const sp=document.createElement("canvas");sp.width=sp.height=32;const g=sp.getContext("2d");
+  const gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,"rgba(255,220,170,1)");gr.addColorStop(.25,"rgba(255,140,70,.9)");gr.addColorStop(1,"rgba(255,80,40,0)");g.fillStyle=gr;g.fillRect(0,0,32,32);
+  const size=()=>{dpr=Math.min(1.25,devicePixelRatio||1);W=h.clientWidth;H=h.clientHeight;c.width=W*dpr|0;c.height=H*dpr|0;x.setTransform(dpr,0,0,dpr,0,0)};
   size();addEventListener("resize",size);new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(h);
-  function frame(){requestAnimationFrame(frame);if(!vis)return;t+=1/60;x.clearRect(0,0,W,H);
-    if(sparks.length<90&&Math.random()<.7)sparks.push({x:Math.random()*W,y:H+10,v:.35+Math.random()*1.1,r:.7+Math.random()*1.8,w:Math.random()*6});
-    for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.y-=s.v;s.x+=Math.sin(t*1.6+s.w)*.35;const a=Math.min(1,s.y/H)*.85;
-      x.fillStyle=`rgba(255,${120+s.r*30|0},70,${a})`;x.shadowColor="rgba(255,110,50,.6)";x.shadowBlur=6;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();if(s.y<-10)sparks.splice(i,1)}}
-  frame();
+  function frame(now){requestAnimationFrame(frame);if(!vis||document.hidden){last=now;return}
+    const k=Math.min(3,(now-(last||now))/16.7);last=now;t+=k/60;x.clearRect(0,0,W,H);
+    if(sparks.length<60&&Math.random()<.5*k)sparks.push({x:Math.random()*W,y:H+10,v:.35+Math.random()*1.1,r:3+Math.random()*6,w:Math.random()*6});
+    for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.y-=s.v*k;s.x+=Math.sin(t*1.6+s.w)*.35*k;
+      x.globalAlpha=Math.max(0,Math.min(1,s.y/H))*.85;x.drawImage(sp,s.x-s.r,s.y-s.r,s.r*2,s.r*2);if(s.y<-10)sparks.splice(i,1)}
+    x.globalAlpha=1}
+  requestAnimationFrame(frame);
+}
+
+/* Full page fluid background: soft glows that drift slowly behind everything,
+   like a screensaver. Pure CSS transforms, so the graphics card does the work. */
+function backdrop(){
+  if(document.querySelector(".bgfx"))return;
+  const b=document.createElement("div");b.className="bgfx";b.setAttribute("aria-hidden","true");
+  b.innerHTML="<i></i><i></i><i></i><i></i><i></i>";document.body.prepend(b);
 }
 
 /* 2. Titles: each word's letters slide up out of a mask, staggered and quick */
@@ -89,12 +102,12 @@ function scrollFx(){
   addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});upd();
 }
 
-/* 9. Size motion: the motto grows in as it scrolls through, the giant robot name slides sideways */
+/* 9. Size motion: the motto grows in as it scrolls through,  */
 function sizeFx(){
   const big=[...document.querySelectorAll(".statement .big")],giant=document.querySelector(".giant");if(!big.length&&!giant)return;
   let tk=false;const upd=()=>{tk=false;const vh=innerHeight;
     big.forEach((el,i)=>{const r=el.getBoundingClientRect();const p=Math.max(0,Math.min(1,(vh-r.top)/(vh*.8)));const sc=.55+.45*(1-(1-p)**3);el.style.transform=`scale(${sc}) translateX(${(i?1:-1)*(1-p)*8}%)`;el.style.opacity=.25+.75*p});
-    if(giant){const r=giant.getBoundingClientRect();const c=(r.top-vh/2)/vh;giant.style.transform=`translateX(${c*-12}%)`}};
+    };
   addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
 }
 /* 10. Big number count ups on the home page */
@@ -104,15 +117,6 @@ function bigCounts(){
     new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();const tick=n=>{const p=Math.min(1,(n-t0)/1500);el.textContent=pre+fmt(Math.round(start+(end-start)*(1-(1-p)**4)))+post;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},{threshold:.4}).observe(el)});
 }
 
-/* Ambient fluid background: slow drifting glow blobs, like a screensaver,
-   for sections that have no photo or video behind them. */
-function ambient(){
-  document.querySelectorAll(".head,.statement,.cta").forEach(sec=>{
-    if(sec.querySelector(":scope > .ambient"))return;
-    const a=document.createElement("div");a.className="ambient";a.setAttribute("aria-hidden","true");
-    a.innerHTML="<i></i><i></i><i></i><i></i>";sec.prepend(a);
-  });
-}
-function run(){ambient();hero();const h1=document.querySelector(".hero h1");if(h1)splitTitle(h1);const ph=document.querySelector(".head h1");if(ph)splitTitle(ph);reveals();mission();marquee();counts();tilt();scrollFx();sizeFx();bigCounts()}
+function run(){backdrop();hero();const h1=document.querySelector(".hero h1");if(h1)splitTitle(h1);const ph=document.querySelector(".head h1");if(ph)splitTitle(ph);reveals();mission();marquee();counts();tilt();scrollFx();sizeFx();bigCounts()}
 document.addEventListener("site:ready",run,{once:true});
 })();
