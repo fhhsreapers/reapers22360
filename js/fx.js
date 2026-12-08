@@ -48,7 +48,7 @@ function splitTitle(el){
         [...w].forEach(ch=>{const c=document.createElement("i");c.textContent=ch;c.style.setProperty("--i",i++);word.append(c)});frag.append(word)});
       k.replaceWith(frag)}
     else if(k.nodeType===1)walk(k)}};
-  el.setAttribute("aria-label",el.textContent);walk(el);
+  if(!el.hasAttribute("aria-label"))el.setAttribute("aria-label",el.textContent);walk(el);
 }
 
 /* 3. Scroll reveals with variety: headings wipe, images un-mask, rows rise in a stagger */
