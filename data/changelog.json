@@ -1,6 +1,14 @@
 {
-  "current": "0.14",
+  "current": "0.15",
   "versions": [
+    {
+      "version": "0.15",
+      "date": "2026-12-08",
+      "changes": [
+        "Motion now works on computers that have Windows animation effects turned off",
+        "New slow moving fluid glow background behind sections without photos, like a screensaver"
+      ]
+    },
     {
       "version": "0.14",
       "date": "2026-12-08",

@@ -1,9 +1,9 @@
-/* Visual effects. Everything here is decoration: the site works without it,
-   and it switches itself off for people who ask for reduced motion. */
+/* Visual effects. Everything here is decoration: the site works without it.
+   Motion stays on even when the computer reports reduced motion (Windows turns
+   that on when "Animation effects" is off), but it is gentler there. */
 (()=>{
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine=matchMedia("(pointer: fine)").matches;
-if(RM)return;
 document.documentElement.classList.add("fx-on");
 
 /* 1. Hero: warm embers drifting up over the photo */
@@ -104,6 +104,15 @@ function bigCounts(){
     new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();const tick=n=>{const p=Math.min(1,(n-t0)/1500);el.textContent=pre+fmt(Math.round(start+(end-start)*(1-(1-p)**4)))+post;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},{threshold:.4}).observe(el)});
 }
 
-function run(){hero();const h1=document.querySelector(".hero h1");if(h1)splitTitle(h1);const ph=document.querySelector(".head h1");if(ph)splitTitle(ph);reveals();mission();marquee();counts();tilt();scrollFx();sizeFx();bigCounts()}
+/* Ambient fluid background: slow drifting glow blobs, like a screensaver,
+   for sections that have no photo or video behind them. */
+function ambient(){
+  document.querySelectorAll(".head,.statement,.cta").forEach(sec=>{
+    if(sec.querySelector(":scope > .ambient"))return;
+    const a=document.createElement("div");a.className="ambient";a.setAttribute("aria-hidden","true");
+    a.innerHTML="<i></i><i></i><i></i><i></i>";sec.prepend(a);
+  });
+}
+function run(){ambient();hero();const h1=document.querySelector(".hero h1");if(h1)splitTitle(h1);const ph=document.querySelector(".head h1");if(ph)splitTitle(ph);reveals();mission();marquee();counts();tilt();scrollFx();sizeFx();bigCounts()}
 document.addEventListener("site:ready",run,{once:true});
 })();
