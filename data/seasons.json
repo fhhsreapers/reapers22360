@@ -1,29 +1,29 @@
 {
   "current": {
-    "name": "2026-27 Season",
+    "name": "2026/27 Season",
     "game": "FTC BioBuzz",
-    "summary": "This season's robot, Lil' Grim, sorts and launches nectar and pollen with an adjustable turret, a flywheel shooter, and a gecko-wheel intake. Our engineering process earned the Think Award at our first qualifier.",
+    "summary": "Season summary coming soon.",
     "status": [
       "Last event: NYC Qualifier 3, Dec 5, 2026",
       "Award: Think Award Winner",
-      "Next event: To be announced"
+      "Next event: Coming soon"
     ]
   },
   "past": [
     {
-      "name": "2025-26 Season",
+      "name": "2025/26 Season",
       "summary": "FTC Decode. Recap coming soon."
     },
     {
-      "name": "2024-25 Season",
+      "name": "2024/25 Season",
       "summary": "FTC Into the Deep. Recap coming soon."
     },
     {
-      "name": "2023-24 Season",
+      "name": "2023/24 Season",
       "summary": "FTC Centerstage. Recap coming soon."
     },
     {
-      "name": "2022-23 Season",
+      "name": "2022/23 Season",
       "summary": "FTC Power Play, our rookie season. Recap coming soon."
     }
   ]

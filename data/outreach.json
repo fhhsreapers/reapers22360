@@ -9,10 +9,6 @@
       "label": "Visitors at NYSCI STEM Night"
     },
     {
-      "value": "80+",
-      "label": "Students taught in workshops and mentorship"
-    },
-    {
       "value": "50,000+",
       "label": "Social media views"
     },
@@ -25,37 +21,37 @@
     {
       "title": "P.S. 220 Scratch Workshops",
       "date": "",
-      "text": "Taught elementary students foundational coding through Scratch and Makey Makey activities, guiding them to build their own interactive games. 5 workshops, 30 students, 6 Reapers mentors, 100% game completion.",
+      "text": "Taught elementary students foundational coding through personalized Scratch instruction and Makey Makey activities, guiding them to create their own interactive games. 5 workshops, 30 students, 6 Reapers mentors, 100% game completion.",
       "photo": ""
     },
     {
       "title": "Halsey FTC Team Mentorship",
       "date": "",
-      "text": "Biweekly mentorship for a younger FTC team covering drivetrain construction, mechanism development, troubleshooting, portfolio preparation, and FIRST Core Values. 5 sessions, 8+ hours, 5 mentors, 20 students.",
+      "text": "Biweekly mentorship on drivetrain construction, mechanism development, troubleshooting, and portfolio preparation, fostering technical independence, teamwork, and FIRST Core Values. 5 sessions, 8+ hours, 5 mentors, 20 students.",
       "photo": ""
     },
     {
       "title": "Public Library LEGO Workshops",
       "date": "",
-      "text": "A free public LEGO SPIKE Prime workshop where elementary and middle school students built, programmed, and debugged six breakdancing robots. 30+ students, 10 mentors, 6 robots built.",
+      "text": "A free public LEGO SPIKE Prime workshop where elementary and middle school students built, programmed, and debugged six breakdancing robots. 30+ students, 2 hours, 10 mentors, 6 robots built.",
       "photo": ""
     },
     {
       "title": "NYSCI STEM Night",
       "date": "",
-      "text": "Visitors drove our robot and learned about the engineering process, competition prep, and FIRST. 100+ visitors operating the robot, 13 members, 3 hours, 60+ flyers handed out.",
+      "text": "Hands on robot demonstrations showing our engineering process, competition preparation, and FIRST opportunities. 100+ visitors operating the robot, 13 members, 3 hours, 60+ flyers distributed.",
       "photo": ""
     },
     {
       "title": "Reapers Report, comics, and Panic! At the Pit",
       "date": "",
-      "text": "Our newsletter (50+ subscribers on Substack), four original comic episodes teaching engineering ideas, and our podcast on the challenges of student-led robotics teams.",
+      "text": "The Reapers Report newsletter on Substack (50+ subscribers), 4 original comic strip episodes, and our podcast, Panic! At the Pit.",
       "photo": ""
     },
     {
       "title": "Global connections",
       "date": "",
-      "text": "Exchanged ideas with teams in 3 countries across 3 continents, and share resources with 40+ members through a Discord server with our sister team, Overclock.",
+      "text": "Connections with teams in 3 countries on 3 continents, and a shared Discord server with our sister team Overclock and the Unofficial FTC Discord: 40+ members, 30+ resources exchanged.",
       "photo": ""
     }
   ]

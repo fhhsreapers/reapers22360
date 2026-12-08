@@ -7,9 +7,9 @@
   "formspreeId": "",
   "sponsorsEnabled": false,
   "heroVideo": "",
-  "heroPoster": "images/award-think.jpg",
+  "heroPoster": "",
   "teamPhoto": "images/team-photo.jpg",
-  "mission": "The Reapers are FTC Team 22360, a student-led robotics team at Forest Hills High School. We design, build, and code competition robots, and we take STEM into our community through workshops, mentorship, a newsletter, comics, and a podcast.",
+  "mission": "Mission statement coming soon.",
   "socials": [
     {
       "label": "Instagram",
@@ -46,7 +46,8 @@
   "sponsorshipPackage": "#",
   "podcast": {
     "name": "Panic! At the Pit",
-    "text": "Our podcast on the parts of student-led robotics nobody warns you about, with firsthand stories and practical advice for other FIRST teams. New episode coming soon.",
-    "url": "https://www.youtube.com/@reapers22360"
+    "text": "Our YouTube podcast on the unspoken challenges of student led robotics teams, with firsthand experiences and practical advice for the FIRST community. New episode coming soon.",
+    "url": "https://www.youtube.com/@reapers22360",
+    "photo": ""
   }
 }

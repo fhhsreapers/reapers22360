@@ -3,20 +3,20 @@
     {
       "title": "Think Award winners",
       "date": "2026-12",
-      "text": "We won the Think Award at NYC Qualifier 3 on December 5, 2026, for the engineering process documented in our portfolio.",
+      "text": "Think Award at NYC Qualifier 3, December 5, 2026.",
       "photo": "images/award-think.jpg"
     },
     {
       "title": "$3,000 raised",
       "date": "",
-      "text": "Restaurant fundraisers with Raising Cane's, Chipotle, and Panda Express plus a student-led bake sale covered about 60% of the season's expenses.",
-      "photo": "images/small-group-1.jpg"
+      "text": "Restaurant fundraisers with Raising Cane's, Chipotle, and Panda Express plus a student bake sale covered about 60% of our expenses.",
+      "photo": ""
     },
     {
       "title": "100+ visitors at NYSCI STEM Night",
       "date": "",
-      "text": "Visitors drove our robot while 13 members explained how we design, build, and compete.",
-      "photo": "images/drive-team.jpg"
+      "text": "Visitors operated our robot while 13 members showed how we design, build, and compete.",
+      "photo": ""
     }
   ]
 }

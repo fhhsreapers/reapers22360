@@ -19,27 +19,26 @@ const shortDate=d=>{if(!d)return "";const [y,m]=String(d||"").split("-");const M
 
 function chrome(S){
   const pages=PAGES.filter(p=>S.sponsorsEnabled||p[0]!=="sponsors.html");
-  const idx=pages.findIndex(p=>p[0]===cur);
-  document.body.insertAdjacentHTML("afterbegin",`<header class="nav"><div class="wrap">
+    document.body.insertAdjacentHTML("afterbegin",`<header class="nav"><div class="wrap">
    <a class="brand" href="index.html"><img src="images/logo.png" alt=""><b>${esc(S.teamName)}</b><span class="num">FTC ${esc(S.teamNumber)}</span></a>
    <nav class="links" id="links" aria-label="Main">${pages.map(p=>`<a href="${p[0]}"${p[0]===cur?' aria-current="page"':""}>${p[1]}</a>`).join("")}</nav>
    <button class="tool" id="theme" aria-label="Switch light or dark mode"></button>
    <button class="tool" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links">${ICON.menu}</button>
   </div><div class="progress" aria-hidden="true"></div></header>`);
   const links=[...S.socials,...S.extraLinks].filter(l=>l.url&&l.url!=="#");
-  document.body.insertAdjacentHTML("beforeend",`<footer><div class="wrap"><div class="tb">
-   <div><small>Team</small><strong>${esc(S.teamName)} · FTC ${esc(S.teamNumber)}</strong><br><span style="color:var(--mute)">${esc(S.school)}</span></div>
-   <div><small>Sheet</small><strong>${esc(idx>=0?pages[idx][1]:"—")}</strong></div>
-   <div><small>Sheet no.</small><strong class="num">${idx+1} / ${pages.length}</strong></div>
-   <div><small>Contact</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></div>
-   ${links.length?`<div class="links-f">${links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>`:""}
-  </div></div></footer>`);
+  document.body.insertAdjacentHTML("beforeend",`<footer><div class="wrap foot">
+   <div class="fbrand"><img src="images/logo.png" alt=""><div><strong>${esc(S.teamName)} · FTC ${esc(S.teamNumber)}</strong><span>${esc(S.school)}</span><span>${esc(S.tagline)}</span></div></div>
+   <nav class="fcol" aria-label="Pages"><small>Pages</small>${pages.map(p=>`<a href="${p[0]}">${p[1]}</a>`).join("")}</nav>
+   <div class="fcol"><small>Follow</small>${links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
+   <div class="fcol"><small>Contact</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a><a href="contact.html">Send us a message</a></div>
+  </div><div class="wrap fbase"><span>© ${new Date().getFullYear()} ${esc(S.teamName)} ${esc(S.teamNumber)}</span><span>FIRST Tech Challenge</span></div></footer>`);
   const tb=$("#theme");const setIcon=()=>{tb.innerHTML=document.documentElement.dataset.theme==="dark"?ICON.sun:ICON.moon};setIcon();
   tb.onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;localStorage.setItem("theme",t);setIcon()};
   const bg=$("#burger"),nav=$("#links");bg.onclick=()=>{const o=nav.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
   const bar=$(".progress");addEventListener("scroll",()=>{const h=document.documentElement;bar.style.setProperty("--p",h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))},{passive:true});
 }
 const logRow=(i,meta)=>`<li><time class="num">${meta||""}</time><div>${i.result?`<span class="res">${esc(i.result)}</span>`:""}<h3>${esc(i.title||i.event)}</h3><p>${esc(i.text)}</p></div>${i.photo?`<img loading="lazy" src="${esc(i.photo)}" alt="${esc(i.title||i.event)}">`:"<span></span>"}</li>`;
+const ph=s=>s||"images/placeholder.svg";
 const empty=t=>`<p class="empty">${t}</p>`;
 
 async function init(){
@@ -49,20 +48,22 @@ async function init(){
   try{
   if(P==="home"){
     if(S.heroVideo)$(".hero").insertAdjacentHTML("afterbegin",`<video autoplay muted loop playsinline poster="${esc(S.heroPoster)}"><source src="${esc(S.heroVideo)}" type="video/mp4"></video>`);
-    $("#lede").textContent=S.tagline;if(S.heroPoster)$("#heroPhoto").style.backgroundImage=`url("${S.heroPoster}")`;$("#mission").textContent=S.mission;$("#teamPhoto").src=S.teamPhoto;
+    $("#lede").textContent=S.tagline;if(S.heroPoster)$("#heroPhoto").style.backgroundImage=`url("${S.heroPoster}")`;$("#mission").textContent=S.mission;$("#teamPhoto").src=ph(S.teamPhoto);
     const [h,se]=await Promise.all([j("highlights"),j("seasons")]);
     $("#season").innerHTML=`<h2>${esc(se.current.name)}</h2><p style="color:var(--mute);margin-top:12px">${esc(se.current.game)}</p><p>${esc(se.current.summary)}</p><table class="spec">${se.current.status.map(s=>{const [a,...b]=s.split(":");return b.length?`<tr><th>${esc(a)}</th><td>${esc(b.join(":"))}</td></tr>`:`<tr><td colspan="2">${esc(s)}</td></tr>`}).join("")}</table>`;
     $("#recent").innerHTML=h.items.slice(0,3).map(i=>logRow(i,shortDate(i.date))).join("")||empty("No highlights yet.");
   }
   if(P==="about"){const t=await j("team");const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
     if(t.groupPhoto)$("#members").insertAdjacentHTML("beforebegin",`<figure class="groupshot"><img src="${esc(t.groupPhoto)}" alt="The Reapers team"></figure>`);
-    $("#members").innerHTML=t.members.map(m=>`<figure>${m.photo?`<img loading="lazy" src="${esc(m.photo)}" alt="${esc(m.name)}">`:`<div class="mono" aria-hidden="true">${esc(ini(m.name))}</div>`}<figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span>${m.bio?`<p>${esc(m.bio)}</p>`:""}</figcaption></figure>`).join("")}
-  if(P==="robot"){const r=await j("robot");$("#rname").textContent=r.name;$("#rintro").textContent=r.intro;$("#rphoto").src=r.photo;$("#rphoto").alt=r.name;
+    const card=m=>`<figure>${m.photo?`<img loading="lazy" src="${esc(m.photo)}" alt="${esc(m.name)}">`:`<div class="mono" aria-hidden="true">${esc(ini(m.name))}</div>`}<figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span>${m.bio?`<p>${esc(m.bio)}</p>`:""}</figcaption></figure>`;
+    const isM=m=>/mentor/i.test(m.role),men=t.members.filter(isM),stu=t.members.filter(m=>!isM(m));
+    $("#members").innerHTML=(men.length?`<div class="sh"><h2>Mentors</h2></div><div class="roster">${men.map(card).join("")}</div>`:"")+`<div class="sh" style="margin-top:72px"><h2>Students</h2></div><div class="roster">${stu.map(card).join("")}</div>`}
+  if(P==="robot"){const r=await j("robot");$("#rname").textContent=r.name;$("#rintro").textContent=r.intro;$("#rphoto").src=ph(r.photo);$("#rphoto").alt=r.name;
     $("#cad").innerHTML=r.cad.map(c=>`<figure class="frame" style="margin:0"><img loading="lazy" src="${esc(c.photo)}" alt="${esc(c.caption)}"><figcaption><span>${esc(c.caption)}</span></figcaption></figure>`).join("");
     $("#iter").innerHTML=r.iterations.map(i=>`<tr><td>${esc(i.version)}</td><td>${esc(i.text)}</td></tr>`).join("");
     $("#mech").innerHTML=r.mechanical.map(x=>`<tr><td>${esc(x)}</td></tr>`).join("");$("#prog").innerHTML=r.programming.map(x=>`<tr><td>${esc(x)}</td></tr>`).join("")}
   if(P==="outreach"){const d=await j("outreach");$("#stats").innerHTML=`<caption>Season impact</caption>`+d.stats.map(s=>`<tr><th>${esc(s.label)}</th><td class="n">${esc(typeof s.value==="number"?s.value.toLocaleString():s.value)}</td></tr>`).join("");
-    if(S.podcast){$("#podtext").textContent=S.podcast.text;$("#podlink").href=S.podcast.url}
+    if(S.podcast){$("#podtext").textContent=S.podcast.text;$("#podlink").href=S.podcast.url;$("#podimg").src=ph(S.podcast.photo)}
     $("#events").innerHTML=d.events.map(e=>logRow(e,shortDate(e.date))).join("")||empty("No events logged yet.")}
   if(P==="awards"){const a=await j("awards");$("#awards").innerHTML=a.awards.map(x=>logRow(x,esc(x.season))).join("")||empty("No results logged yet.")}
   if(P==="gallery")await gallery();
@@ -78,7 +79,8 @@ async function init(){
   }catch(e){const m=$("main .wrap:last-child")||$("main");m.insertAdjacentHTML("beforeend",empty("Some content didn't load. Refresh the page, or check the data file for a missing comma or quote."))}
 }
 async function gallery(){const g=await j("gallery");const f=$("#filters"),box=$("#gal"),dlg=$("#lb");
-  const draw=c=>{box.innerHTML=g.photos.filter(p=>c==="All"||p.category===c).map(p=>`<button type="button" data-src="${esc(p.src)}" data-cap="${esc(p.caption)}"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.caption)}"><span>${esc(p.caption)}</span></button>`).join("")||empty("No photos in this category yet.")};
+  const draw=c=>{box.innerHTML=g.photos.filter(p=>c==="All"||p.category===c).map(p=>`<button type="button" data-src="${esc(p.src)}" data-cap="${esc(p.caption)}"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.caption||"Reapers photo")}">${p.caption?`<span>${esc(p.caption)}</span>`:""}</button>`).join("")||empty("No photos in this category yet.")};
+  if(!g.categories.length)f.style.display="none";
   f.innerHTML=["All",...g.categories].map((c,i)=>`<button type="button" aria-pressed="${!i}">${esc(c)}</button>`).join("");
   f.onclick=e=>{const b=e.target.closest("button");if(!b)return;f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(b.textContent)};
   draw("All");
@@ -87,9 +89,11 @@ async function gallery(){const g=await j("gallery");const f=$("#filters"),box=$(
 function contact(S){const f=$("#cform"),m=$("#msg"),btn=f.querySelector("button");
   $("#clist").innerHTML=[{label:"Email",url:"mailto:"+S.email,show:S.email},...S.socials,...S.extraLinks].filter(l=>l.url&&l.url!=="#").map(l=>`<li><a href="${esc(l.url)}"${l.url.startsWith("mailto")?"":' target="_blank" rel="noopener"'}>${esc(l.label)}<span>${esc(l.show||l.url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</span></a></li>`).join("");
   f.onsubmit=async e=>{e.preventDefault();if(f.website.value)return;m.className="status";
-    if(!S.formspreeId){location.href=`mailto:${S.email}?subject=${encodeURIComponent("Website message from "+f.name.value)}&body=${encodeURIComponent(f.message.value+"\n\nReply to: "+f.email.value)}`;m.textContent="Opening your email app to send this.";return}
-    btn.disabled=true;btn.firstChild.textContent="Sending… ";
-    try{const r=await fetch("https://formspree.io/f/"+S.formspreeId,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});if(!r.ok)throw 0;f.reset();m.textContent="Sent. We'll reply to the email you gave us."}
+    // Sends straight from the site. Uses Formspree if a form ID is set in data/site.json, otherwise FormSubmit to the team email.
+    const url=S.formspreeId?"https://formspree.io/f/"+S.formspreeId:"https://formsubmit.co/ajax/"+encodeURIComponent(S.email);
+    const fd=new FormData(f);fd.delete("website");fd.append("_subject","Website message from "+f.name.value);fd.append("_template","table");fd.append("_captcha","false");fd.append("_replyto",f.email.value);
+    btn.disabled=true;btn.firstChild.textContent="Sending… ";m.textContent="";
+    try{const r=await fetch(url,{method:"POST",headers:{Accept:"application/json"},body:fd});const d=await r.json().catch(()=>({}));if(!r.ok||d.success==="false"||d.success===false)throw 0;f.reset();m.textContent="Sent! We'll reply to the email you gave us."}
     catch{m.className="status err";m.textContent=`That didn't go through. Try again, or email us at ${S.email}.`}
     finally{btn.disabled=false;btn.firstChild.textContent="Send message "}}}
 init();

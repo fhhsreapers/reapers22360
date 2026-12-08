@@ -14,7 +14,7 @@ function hero(){
   const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=h.clientWidth;H=h.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
   size();addEventListener("resize",size);new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(h);
   function frame(){requestAnimationFrame(frame);if(!vis)return;t+=1/60;x.clearRect(0,0,W,H);
-    if(sparks.length<55&&Math.random()<.45)sparks.push({x:Math.random()*W,y:H+10,v:.35+Math.random()*1.1,r:.7+Math.random()*1.8,w:Math.random()*6});
+    if(sparks.length<90&&Math.random()<.7)sparks.push({x:Math.random()*W,y:H+10,v:.35+Math.random()*1.1,r:.7+Math.random()*1.8,w:Math.random()*6});
     for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.y-=s.v;s.x+=Math.sin(t*1.6+s.w)*.35;const a=Math.min(1,s.y/H)*.85;
       x.fillStyle=`rgba(255,${120+s.r*30|0},70,${a})`;x.shadowColor="rgba(255,110,50,.6)";x.shadowBlur=6;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();if(s.y<-10)sparks.splice(i,1)}}
   frame();
@@ -76,6 +76,19 @@ function tilt(){
   document.querySelectorAll(".btn").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener("pointerleave",()=>b.style.transform="")});
 }
 
-function run(){hero();const h1=document.querySelector(".hero h1");if(h1)splitTitle(h1);const ph=document.querySelector(".head h1");if(ph)splitTitle(ph);reveals();mission();marquee();counts();tilt()}
+
+/* 8. Scroll motion: hero parallax, photo parallax, nav that tucks away on scroll down */
+function scrollFx(){
+  const hero=document.querySelector(".hero"),hw=hero&&hero.querySelector(".wrap"),badge=hero&&hero.querySelector(".badge");
+  const par=[...document.querySelectorAll(".frame img,.log img")];par.forEach(i=>i.classList.add("par"));
+  const nav=document.querySelector(".nav");let lastY=scrollY,ticking=false;
+  const upd=()=>{ticking=false;const y=scrollY,vh=innerHeight;
+    if(hw){const k=Math.min(1,y/vh);hw.style.transform=`translate3d(0,${y*.35}px,0)`;hw.style.opacity=1-k*1.1;if(badge)badge.style.transform=`rotate(${y*.08}deg)`}
+    for(const i of par){const r=i.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const c=(r.top+r.height/2-vh/2)/vh;i.style.transform=`translate3d(0,${c*-40}px,0) scale(1.12)`}
+    if(nav){const d=y-lastY;if(y>200&&d>4)nav.classList.add("tuck");else if(d<-4||y<200)nav.classList.remove("tuck")}lastY=y};
+  addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});upd();
+}
+
+function run(){hero();const h1=document.querySelector(".hero h1");if(h1)splitTitle(h1);const ph=document.querySelector(".head h1");if(ph)splitTitle(ph);reveals();mission();marquee();counts();tilt();scrollFx()}
 document.addEventListener("site:ready",run,{once:true});
 })();
