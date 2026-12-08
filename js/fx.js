@@ -25,12 +25,40 @@ function hero(){
   requestAnimationFrame(frame);
 }
 
-/* Full page fluid background: soft glows that drift slowly behind everything,
-   like a screensaver. Pure CSS transforms, so the graphics card does the work. */
+/* Full page screensaver: soft glow blobs (CSS) plus slow floating shapes
+   (rings, rounded squares, triangles, gears, sparkles) that drift, spin and
+   bounce off the edges. One small canvas, paused when the tab is hidden. */
 function backdrop(){
   if(document.querySelector(".bgfx"))return;
   const b=document.createElement("div");b.className="bgfx";b.setAttribute("aria-hidden","true");
   b.innerHTML="<i></i><i></i><i></i><i></i><i></i>";document.body.prepend(b);
+  const c=document.createElement("canvas");b.append(c);const x=c.getContext("2d");
+  let W,H,dpr,last=0;const kinds=["ring","square","tri","gear","dot","plus","ring","square","gear","tri"];
+  const light=()=>document.documentElement.dataset.theme==="light";
+  const size=()=>{dpr=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*dpr|0;c.height=H*dpr|0;x.setTransform(dpr,0,0,dpr,0,0)};
+  size();addEventListener("resize",size);
+  const n=W<700?11:18;
+  const shapes=Array.from({length:n},(_,i)=>{const r=W<700?14+Math.random()*34:18+Math.random()*52;const sp=.12+Math.random()*.28,a=Math.random()*6.28;
+    return{k:kinds[i%kinds.length],x:Math.random()*W,y:Math.random()*H,r,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,rot:Math.random()*6.28,vr:(Math.random()-.5)*.006,red:Math.random()<.6,ph:Math.random()*6.28}});
+  function rr(w,h,rad){x.beginPath();x.roundRect?x.roundRect(-w/2,-h/2,w,h,rad):x.rect(-w/2,-h/2,w,h)}
+  function draw(s,t){x.save();x.translate(s.x,s.y);x.rotate(s.rot);
+    const pulse=.75+.25*Math.sin(t*.6+s.ph);const L=light();
+    const col=s.red?(L?`rgba(200,16,46,${.22*pulse})`:`rgba(230,40,56,${.38*pulse})`):(L?`rgba(18,19,22,${.10*pulse})`:`rgba(255,255,255,${.13*pulse})`);
+    x.strokeStyle=col;x.fillStyle=col;x.lineWidth=Math.max(1.5,s.r*.07);x.lineJoin=x.lineCap="round";const r=s.r;
+    if(s.k==="ring"){x.beginPath();x.arc(0,0,r,0,7);x.stroke();x.beginPath();x.arc(0,0,r*.45,0,7);x.globalAlpha=.35;x.fill()}
+    else if(s.k==="square"){rr(r*1.6,r*1.6,r*.4);x.stroke()}
+    else if(s.k==="tri"){x.beginPath();for(let i=0;i<3;i++){const a=i*2.094-1.571;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.stroke()}
+    else if(s.k==="gear"){const tN=8;x.beginPath();for(let i=0;i<tN*2;i++){const a0=i*Math.PI/tN,R=i%2?r*.78:r;x.arc(0,0,R,a0+.08,a0+Math.PI/tN-.08)}x.closePath();x.stroke();x.beginPath();x.arc(0,0,r*.3,0,7);x.stroke()}
+    else if(s.k==="dot"){x.globalAlpha=.6;x.beginPath();x.arc(0,0,r*.5,0,7);x.fill()}
+    else{const q=r*.5;x.beginPath();x.moveTo(-q,0);x.lineTo(q,0);x.moveTo(0,-q);x.lineTo(0,q);x.stroke()}
+    x.restore()}
+  function frame(now){requestAnimationFrame(frame);if(document.hidden){last=now;return}
+    const k=Math.min(3,(now-(last||now))/16.7);last=now;const t=now/1000;x.clearRect(0,0,W,H);
+    for(const s of shapes){s.x+=s.vx*k;s.y+=s.vy*k;s.rot+=s.vr*k;
+      if(s.x<-s.r){s.x=-s.r;s.vx=Math.abs(s.vx)}if(s.x>W+s.r){s.x=W+s.r;s.vx=-Math.abs(s.vx)}
+      if(s.y<-s.r){s.y=-s.r;s.vy=Math.abs(s.vy)}if(s.y>H+s.r){s.y=H+s.r;s.vy=-Math.abs(s.vy)}
+      draw(s,t)}}
+  requestAnimationFrame(frame);
 }
 
 /* 2. Titles: each word's letters slide up out of a mask, staggered and quick */
@@ -105,7 +133,7 @@ function scrollFx(){
 /* 9. Size motion: the motto grows in as it scrolls through,  */
 function sizeFx(){
   const big=[...document.querySelectorAll(".statement .big")],giant=document.querySelector(".giant");if(!big.length&&!giant)return;
-  let tk=false;const upd=()=>{tk=false;const vh=innerHeight;
+  let tk=false;const upd=()=>{tk=false;const vh=innerHeight;if(giant){const r=giant.getBoundingClientRect();const c=(r.top-vh/2)/vh;giant.style.transform=`translate3d(${c*-3}%,0,0)`}
     big.forEach((el,i)=>{const r=el.getBoundingClientRect();const p=Math.max(0,Math.min(1,(vh-r.top)/(vh*.8)));const sc=.55+.45*(1-(1-p)**3);el.style.transform=`scale(${sc}) translateX(${(i?1:-1)*(1-p)*8}%)`;el.style.opacity=.25+.75*p});
     };
   addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();

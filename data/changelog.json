@@ -1,6 +1,16 @@
 {
-  "current": "0.16",
+  "current": "0.17",
   "versions": [
+    {
+      "version": "0.17",
+      "date": "2026-12-08",
+      "changes": [
+        "Screensaver style background on every page: rings, gears, rounded squares and triangles slowly float, spin and bounce around",
+        "Lil' Grim title slides again, but only a little",
+        "Phone fixes: team tiles two per row, contact links stack neatly, robot title fits the screen, shorter gap under the home hero",
+        "Softer red glow when you hover over cards, photos and buttons"
+      ]
+    },
     {
       "version": "0.16",
       "date": "2026-12-08",
