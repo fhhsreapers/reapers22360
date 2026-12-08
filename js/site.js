@@ -1,61 +1,85 @@
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const j=async f=>(await fetch("data/"+f+".json")).json();
-const PAGES=[["index.html","Home"],["about.html","About"],["robot.html","Robot"],["outreach.html","Outreach"],["awards.html","Awards"],["gallery.html","Gallery"],["seasons.html","Seasons"],["sponsors.html","Sponsors"],["contact.html","Contact"]];
-const cur=(location.pathname.split("/").pop()||"index.html");
-const stored=localStorage.getItem("theme");
-document.documentElement.dataset.theme=stored||"dark";
-function card(i){return `<article class="card reveal"><img loading="lazy" src="${esc(i.photo||i.logo)}" alt="${esc(i.title||i.name)}"><div class="b"><div class="m">${esc(i.date||i.role||i.tier||i.result||"")}</div><h3>${esc(i.title||i.name||i.event)}</h3><p>${esc(i.text||i.bio||"")}</p></div></article>`}
-function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal:not(.in)").forEach(el=>io.observe(el))}
-function counters(){document.querySelectorAll("[data-count]").forEach(el=>{const t=+el.dataset.count;if(!t){el.textContent=t;return}let n=0;const s=Math.max(1,Math.ceil(t/50));const id=setInterval(()=>{n=Math.min(t,n+s);el.textContent=n.toLocaleString();if(n>=t)clearInterval(id)},25)})}
-async function init(){
-  const S=await j("site");
+const j=async f=>{const r=await fetch("data/"+f+".json");if(!r.ok)throw new Error(f);return r.json()};
+const PAGES=[["index.html","Home"],["about.html","Team"],["robot.html","Robot"],["outreach.html","Outreach"],["awards.html","Awards"],["gallery.html","Gallery"],["seasons.html","Seasons"],["sponsors.html","Sponsors"],["contact.html","Contact"]];
+const cur=location.pathname.split("/").pop()||"index.html";
+const ICON={
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
+ moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+ menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>',
+ arrow:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'};
+document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark";
+const shortDate=d=>{const [y,m]=String(d||"").split("-");const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1];return M?`${M} ${y}`:esc(d)};
+
+function chrome(S){
   const pages=PAGES.filter(p=>S.sponsorsEnabled||p[0]!=="sponsors.html");
-  document.body.insertAdjacentHTML("afterbegin",`<header class="nav"><div class="wrap"><a class="brand" href="index.html"><img src="images/logo.svg" alt="${esc(S.teamName)} logo"><span>${esc(S.teamName)} <em>${esc(S.teamNumber)}</em></span></a><nav class="links" id="links" aria-label="Main">${pages.map(p=>`<a href="${p[0]}" class="${p[0]===cur?"on":""}">${p[1]}</a>`).join("")}</nav><div style="display:flex;gap:8px"><button class="icon-btn" id="theme" aria-label="Toggle light or dark mode">◐</button><button class="icon-btn" id="burger" aria-label="Menu">☰</button></div></div></header>`);
-  const all=[...S.socials,...S.extraLinks];
-  document.body.insertAdjacentHTML("beforeend",`<footer><div class="wrap fgrid"><div><div class="brand"><img src="images/logo.svg" alt=""><span>${esc(S.teamName)} <em>${esc(S.teamNumber)}</em></span></div><small>${esc(S.school)} · FIRST Tech Challenge</small><br><small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></small></div><div>${all.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div></div></footer>`);
-  $("#theme").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;localStorage.setItem("theme",t)};
-  $("#burger").onclick=()=>$("#links").classList.toggle("open");
-  document.title=`${document.title.split("|")[0].trim()} | ${S.teamName} ${S.teamNumber}`;
+  const idx=pages.findIndex(p=>p[0]===cur);
+  document.body.insertAdjacentHTML("afterbegin",`<header class="nav"><div class="wrap">
+   <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><b>${esc(S.teamName)}</b><span class="num">FTC ${esc(S.teamNumber)}</span></a>
+   <nav class="links" id="links" aria-label="Main">${pages.map(p=>`<a href="${p[0]}"${p[0]===cur?' aria-current="page"':""}>${p[1]}</a>`).join("")}</nav>
+   <button class="tool" id="theme" aria-label="Switch light or dark mode"></button>
+   <button class="tool" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links">${ICON.menu}</button>
+  </div><div class="progress" aria-hidden="true"></div></header>`);
+  const links=[...S.socials,...S.extraLinks].filter(l=>l.url&&l.url!=="#");
+  document.body.insertAdjacentHTML("beforeend",`<footer><div class="wrap"><div class="tb">
+   <div><small>Team</small><strong>${esc(S.teamName)} · FTC ${esc(S.teamNumber)}</strong><br><span style="color:var(--mute)">${esc(S.school)}</span></div>
+   <div><small>Sheet</small><strong>${esc(idx>=0?pages[idx][1]:"—")}</strong></div>
+   <div><small>Sheet no.</small><strong class="num">${idx+1} / ${pages.length}</strong></div>
+   <div><small>Contact</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></div>
+   ${links.length?`<div class="links-f">${links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>`:""}
+  </div></div></footer>`);
+  const tb=$("#theme");const setIcon=()=>{tb.innerHTML=document.documentElement.dataset.theme==="dark"?ICON.sun:ICON.moon};setIcon();
+  tb.onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;localStorage.setItem("theme",t);setIcon()};
+  const bg=$("#burger"),nav=$("#links");bg.onclick=()=>{const o=nav.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
+  const bar=$(".progress");addEventListener("scroll",()=>{const h=document.documentElement;bar.style.setProperty("--p",h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))},{passive:true});
+}
+const logRow=(i,meta)=>`<li><time class="num">${meta}</time><div>${i.result?`<span class="res">${esc(i.result)}</span>`:""}<h3>${esc(i.title||i.event)}</h3><p>${esc(i.text)}</p></div>${i.photo?`<img loading="lazy" src="${esc(i.photo)}" alt="${esc(i.title||i.event)}">`:"<span></span>"}</li>`;
+const empty=t=>`<p class="empty">${t}</p>`;
+
+async function init(){
+  const S=await j("site");chrome(S);
+  document.title=`${document.title} · ${S.teamName} ${S.teamNumber}`;
   const P=document.body.dataset.page;
-  if(P==="home")await home(S);
-  if(P==="about"){$("#members").innerHTML=(await j("team")).members.map(card).join("")}
-  if(P==="robot")await robot();
-  if(P==="outreach"){const d=await j("outreach");$("#stats").innerHTML=d.stats.map(s=>`<div class="stat reveal"><b data-count="${+s.value}">0</b><span>${esc(s.label)}</span></div>`).join("");$("#events").innerHTML=d.events.map(card).join("")}
-  if(P==="awards"){$("#awards").innerHTML=(await j("awards")).awards.map(a=>card({...a,title:a.event,date:a.season+" · "+a.result})).join("")}
+  try{
+  if(P==="home"){
+    if(S.heroVideo)$(".hero").insertAdjacentHTML("afterbegin",`<video autoplay muted loop playsinline poster="${esc(S.heroPoster)}"><source src="${esc(S.heroVideo)}" type="video/mp4"></video>`);
+    $("#lede").textContent=S.tagline;$("#mission").textContent=S.mission;$("#teamPhoto").src=S.teamPhoto;
+    const [h,se]=await Promise.all([j("highlights"),j("seasons")]);
+    $("#season").innerHTML=`<h2>${esc(se.current.name)}</h2><p style="color:var(--mute);margin-top:12px">${esc(se.current.game)}</p><p>${esc(se.current.summary)}</p><table class="spec">${se.current.status.map(s=>{const [a,...b]=s.split(":");return b.length?`<tr><th>${esc(a)}</th><td>${esc(b.join(":"))}</td></tr>`:`<tr><td colspan="2">${esc(s)}</td></tr>`}).join("")}</table>`;
+    $("#recent").innerHTML=h.items.slice(0,3).map(i=>logRow(i,shortDate(i.date))).join("")||empty("No highlights yet.");
+  }
+  if(P==="about"){const t=await j("team");$("#members").innerHTML=t.members.map(m=>`<figure><img loading="lazy" src="${esc(m.photo)}" alt="${esc(m.name)}"><figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span><p>${esc(m.bio)}</p></figcaption></figure>`).join("")}
+  if(P==="robot"){const r=await j("robot");$("#rname").textContent=r.name;$("#rintro").textContent=r.intro;$("#rphoto").src=r.photo;$("#rphoto").alt=r.name;
+    $("#cad").innerHTML=r.cad.map(c=>`<figure class="frame" style="margin:0"><img loading="lazy" src="${esc(c.photo)}" alt="${esc(c.caption)}"><figcaption><span>${esc(c.caption)}</span></figcaption></figure>`).join("");
+    $("#iter").innerHTML=r.iterations.map(i=>`<tr><td>${esc(i.version)}</td><td>${esc(i.text)}</td></tr>`).join("");
+    $("#mech").innerHTML=r.mechanical.map(x=>`<tr><td>${esc(x)}</td></tr>`).join("");$("#prog").innerHTML=r.programming.map(x=>`<tr><td>${esc(x)}</td></tr>`).join("")}
+  if(P==="outreach"){const d=await j("outreach");$("#stats").innerHTML=`<caption>Season impact</caption>`+d.stats.map(s=>`<tr><th>${esc(s.label)}</th><td class="n">${(+s.value).toLocaleString()}</td></tr>`).join("");
+    $("#events").innerHTML=d.events.map(e=>logRow(e,shortDate(e.date))).join("")||empty("No events logged yet.")}
+  if(P==="awards"){const a=await j("awards");$("#awards").innerHTML=a.awards.map(x=>logRow(x,esc(x.season))).join("")||empty("No results logged yet.")}
   if(P==="gallery")await gallery();
-  if(P==="seasons")await seasons();
-  if(P==="sponsors")await sponsors(S);
+  if(P==="seasons"){const s=await j("seasons");$("#cur").innerHTML=`<h2>${esc(s.current.name)}</h2><p style="color:var(--mute);margin-top:12px">${esc(s.current.game)}</p><p>${esc(s.current.summary)}</p>`;
+    $("#curstat").innerHTML=s.current.status.map(x=>{const [a,...b]=x.split(":");return `<tr><th>${esc(b.length?a:"")}</th><td>${esc(b.length?b.join(":"):x)}</td></tr>`}).join("");
+    $("#past").innerHTML=s.past.map(p=>`<li><time class="num">${esc(p.name.split(" ")[0])}</time><div><h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p></div><span></span></li>`).join("")}
+  if(P==="sponsors"){
+    if(!S.sponsorsEnabled){$("main").innerHTML=`<div class="wrap head"><h1>Not yet</h1><p>This page isn't open yet. Check back soon.</p><p><a class="btn" href="index.html">Back to home</a></p></div>`;return}
+    const d=await j("sponsors");$("#sp").innerHTML=d.sponsors.map(s=>`<li><time class="num">${esc(s.tier)}</time><div><h3><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></h3></div><img loading="lazy" src="${esc(s.logo)}" alt="${esc(s.name)} logo"></li>`).join("");
+    $("#pkg").href=S.sponsorshipPackage;$("#gfm").href=S.gofundme}
   if(P==="contact")contact(S);
-  reveal();counters();
+  }catch(e){const m=$("main .wrap:last-child")||$("main");m.insertAdjacentHTML("beforeend",empty("Some content didn't load. Refresh the page, or check the data file for a missing comma or quote."))}
 }
-async function home(S){
-  $("#heroSlot").innerHTML=(S.heroVideo?`<video autoplay muted loop playsinline poster="${esc(S.heroPoster)}"><source src="${esc(S.heroVideo)}"></video>`:`<div class="poster"></div>`)+`<div class="grid"></div>`;
-  $("#tagline").textContent=S.tagline;$("#mission").textContent=S.mission;$("#teamPhoto").src=S.teamPhoto;
-  const [h,se]=await Promise.all([j("highlights"),j("seasons")]);
-  $("#recent").innerHTML=h.items.slice(0,3).map(card).join("");
-  $("#season").innerHTML=`<small>${esc(se.current.game)}</small><h3>${esc(se.current.name)}</h3><p>${esc(se.current.summary)}</p><ul class="ticks">${se.current.status.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`;
-}
-async function robot(){const r=await j("robot");$("#rname").textContent=r.name;$("#rintro").textContent=r.intro;$("#rphoto").src=r.photo;
-  $("#cad").innerHTML=r.cad.map(c=>card({title:c.caption,photo:c.photo})).join("");
-  $("#iter").innerHTML=r.iterations.map(i=>`<div class="reveal"><h3>${esc(i.version)}</h3><p>${esc(i.text)}</p></div>`).join("");
-  $("#mech").innerHTML=r.mechanical.map(x=>`<li>${esc(x)}</li>`).join("");$("#prog").innerHTML=r.programming.map(x=>`<li>${esc(x)}</li>`).join("")}
-async function gallery(){const g=await j("gallery");const f=$("#filters"),box=$("#gal");
-  const draw=c=>{box.innerHTML=g.photos.filter(p=>c==="All"||p.category===c).map(p=>`<figure class="reveal" data-src="${esc(p.src)}" data-cap="${esc(p.caption)}"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.caption)}"><figcaption>${esc(p.caption)}</figcaption></figure>`).join("");reveal()};
-  f.innerHTML=["All",...g.categories].map((c,i)=>`<button class="chip ${i?"":"on"}">${esc(c)}</button>`).join("");
-  f.onclick=e=>{if(e.target.tagName!=="BUTTON")return;f.querySelectorAll(".chip").forEach(b=>b.classList.remove("on"));e.target.classList.add("on");draw(e.target.textContent)};
-  draw("All");const lb=$("#lb");
-  box.onclick=e=>{const fg=e.target.closest("figure");if(!fg)return;$("#lbimg").src=fg.dataset.src;$("#lbcap").textContent=fg.dataset.cap;lb.classList.add("on")};
-  lb.onclick=()=>lb.classList.remove("on");document.onkeydown=e=>{if(e.key==="Escape")lb.classList.remove("on")}}
-async function seasons(){const s=await j("seasons");$("#cur").innerHTML=`<div class="card"><div class="b"><div class="m">Current · ${esc(s.current.game)}</div><h3>${esc(s.current.name)}</h3><p>${esc(s.current.summary)}</p><ul class="ticks">${s.current.status.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
-  $("#past").innerHTML=s.past.map(p=>`<div class="reveal"><h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p></div>`).join("")}
-async function sponsors(S){
-  if(!S.sponsorsEnabled){document.querySelector("main").innerHTML=`<div class="page-top wrap"><h1>Coming soon</h1><p>This page isn't available yet.</p><a class="btn" href="index.html">Back home</a></div>`;return}
-  const d=await j("sponsors");$("#sp").innerHTML=d.sponsors.map(s=>`<a class="card reveal" href="${esc(s.url)}" target="_blank" rel="noopener"><img src="${esc(s.logo)}" alt="${esc(s.name)}"><div class="b"><div class="m">${esc(s.tier)}</div><h3>${esc(s.name)}</h3></div></a>`).join("");
-  $("#pkg").href=S.sponsorshipPackage;$("#gfm").href=S.gofundme}
-function contact(S){const f=$("#cform"),m=$("#msg");$("#mail").href="mailto:"+S.email;$("#mail").textContent=S.email;
-  $("#soc").innerHTML=[...S.socials,...S.extraLinks].map(l=>`<a class="btn ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" ");
-  f.onsubmit=async e=>{e.preventDefault();if(f.website.value)return;
-    if(!S.formspreeId){location.href=`mailto:${S.email}?subject=${encodeURIComponent("Website message from "+f.name.value)}&body=${encodeURIComponent(f.message.value+"\n\n"+f.email.value)}`;return}
-    m.textContent="Sending…";try{const r=await fetch("https://formspree.io/f/"+S.formspreeId,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});if(r.ok){f.reset();m.textContent="Thanks! We'll get back to you soon."}else throw 0}catch{m.textContent="Something went wrong. Please email us directly."}}}
+async function gallery(){const g=await j("gallery");const f=$("#filters"),box=$("#gal"),dlg=$("#lb");
+  const draw=c=>{box.innerHTML=g.photos.filter(p=>c==="All"||p.category===c).map(p=>`<button type="button" data-src="${esc(p.src)}" data-cap="${esc(p.caption)}"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.caption)}"><span>${esc(p.caption)}</span></button>`).join("")||empty("No photos in this category yet.")};
+  f.innerHTML=["All",...g.categories].map((c,i)=>`<button type="button" aria-pressed="${!i}">${esc(c)}</button>`).join("");
+  f.onclick=e=>{const b=e.target.closest("button");if(!b)return;f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(b.textContent)};
+  draw("All");
+  box.onclick=e=>{const b=e.target.closest("button[data-src]");if(!b)return;$("#lbimg").src=b.dataset.src;$("#lbimg").alt=b.dataset.cap;$("#lbcap").textContent=b.dataset.cap;dlg.showModal()};
+  dlg.onclick=e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close()}}
+function contact(S){const f=$("#cform"),m=$("#msg"),btn=f.querySelector("button");
+  $("#clist").innerHTML=[{label:"Email",url:"mailto:"+S.email,show:S.email},...S.socials,...S.extraLinks].filter(l=>l.url&&l.url!=="#").map(l=>`<li><a href="${esc(l.url)}"${l.url.startsWith("mailto")?"":' target="_blank" rel="noopener"'}>${esc(l.label)}<span>${esc(l.show||l.url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</span></a></li>`).join("");
+  f.onsubmit=async e=>{e.preventDefault();if(f.website.value)return;m.className="status";
+    if(!S.formspreeId){location.href=`mailto:${S.email}?subject=${encodeURIComponent("Website message from "+f.name.value)}&body=${encodeURIComponent(f.message.value+"\n\nReply to: "+f.email.value)}`;m.textContent="Opening your email app to send this.";return}
+    btn.disabled=true;btn.firstChild.textContent="Sending… ";
+    try{const r=await fetch("https://formspree.io/f/"+S.formspreeId,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});if(!r.ok)throw 0;f.reset();m.textContent="Sent. We'll reply to the email you gave us."}
+    catch{m.className="status err";m.textContent=`That didn't go through. Try again, or email us at ${S.email}.`}
+    finally{btn.disabled=false;btn.firstChild.textContent="Send message "}}}
 init();

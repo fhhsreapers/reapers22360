@@ -1,6 +1,6 @@
 # Reapers 22360 website
 
-Live site: https://johnsminty.github.io/reapers22360/
+Live site: https://fhhsreapers.github.io/reapers22360/ (once GitHub Pages is on)
 
 ## How to update the site (no coding needed)
 
@@ -39,3 +39,6 @@ By default the form opens the visitor's email app addressed to the team email. T
 
 ### Hero video
 Upload a short, muted MP4 (under ~10 MB) to `images`, then set `"heroVideo": "images/your-video.mp4"` in `data/site.json`.
+
+### Season "Now" rows
+In `data/seasons.json`, each line in `"status"` is written as `"Label: value"` (for example `"Next event: League Meet 2, Jan 10"`). The part before the colon becomes the label.
