@@ -1,6 +1,14 @@
 {
-  "current": "0.17",
+  "current": "0.18",
   "versions": [
+    {
+      "version": "0.18",
+      "date": "2026-12-08",
+      "changes": [
+        "Background shapes and glows now spread down the whole page and scroll with it, instead of staying stuck to the screen",
+        "Higher frame rate: removed the see through blur behind the top menu, blur on fade ins, and the photo color fade, and made the scrolling word strip much lighter"
+      ]
+    },
     {
       "version": "0.17",
       "date": "2026-12-08",

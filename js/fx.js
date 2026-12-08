@@ -25,39 +25,49 @@ function hero(){
   requestAnimationFrame(frame);
 }
 
-/* Full page screensaver: soft glow blobs (CSS) plus slow floating shapes
-   (rings, rounded squares, triangles, gears, sparkles) that drift, spin and
-   bounce off the edges. One small canvas, paused when the tab is hidden. */
+/* Page screensaver: soft glow blobs and slow floating shapes (rings, rounded
+   squares, triangles, gears, sparkles) spread down the whole page, so they
+   scroll with the content instead of staying stuck to the screen. The canvas
+   only ever draws what is on screen, and pauses when the tab is hidden. */
 function backdrop(){
   if(document.querySelector(".bgfx"))return;
-  const b=document.createElement("div");b.className="bgfx";b.setAttribute("aria-hidden","true");
-  b.innerHTML="<i></i><i></i><i></i><i></i><i></i>";document.body.prepend(b);
-  const c=document.createElement("canvas");b.append(c);const x=c.getContext("2d");
-  let W,H,dpr,last=0;const kinds=["ring","square","tri","gear","dot","plus","ring","square","gear","tri"];
+  const b=document.createElement("div");b.className="bgfx";b.setAttribute("aria-hidden","true");document.body.prepend(b);
+  const c=document.createElement("canvas");c.className="bgfx-c";c.setAttribute("aria-hidden","true");document.body.prepend(c);
+  const x=c.getContext("2d");let W,H,D,dpr,last=0,shapes=[];
+  const kinds=["ring","square","tri","gear","dot","plus","ring","square","gear","tri"];
   const light=()=>document.documentElement.dataset.theme==="light";
-  const size=()=>{dpr=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*dpr|0;c.height=H*dpr|0;x.setTransform(dpr,0,0,dpr,0,0)};
-  size();addEventListener("resize",size);
-  const n=W<700?11:18;
-  const shapes=Array.from({length:n},(_,i)=>{const r=W<700?14+Math.random()*34:18+Math.random()*52;const sp=.12+Math.random()*.28,a=Math.random()*6.28;
-    return{k:kinds[i%kinds.length],x:Math.random()*W,y:Math.random()*H,r,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,rot:Math.random()*6.28,vr:(Math.random()-.5)*.006,red:Math.random()<.6,ph:Math.random()*6.28}});
-  function rr(w,h,rad){x.beginPath();x.roundRect?x.roundRect(-w/2,-h/2,w,h,rad):x.rect(-w/2,-h/2,w,h)}
-  function draw(s,t){x.save();x.translate(s.x,s.y);x.rotate(s.rot);
-    const pulse=.75+.25*Math.sin(t*.6+s.ph);const L=light();
+  function build(){
+    D=Math.max(document.documentElement.scrollHeight,innerHeight);b.style.height=D+"px";
+    /* glow blobs: about one every 700px of page */
+    const nb=Math.max(3,Math.round(D/700));
+    if(b.children.length!==nb){b.innerHTML="";for(let i=0;i<nb;i++){const e=document.createElement("i");
+      e.style.top=((i+.5)/nb*100)+"%";e.style.left=(i%2?55+Math.random()*25:-10+Math.random()*25)+"%";
+      e.style.animationDuration=(26+Math.random()*16)+"s";e.style.animationDelay=(-Math.random()*30)+"s";
+      e.className="b"+(i%3);b.append(e)}}
+    const want=Math.min(70,Math.round(W*D/95000));
+    while(shapes.length<want){const r=W<700?14+Math.random()*30:18+Math.random()*46,sp=.12+Math.random()*.26,a=Math.random()*6.28;
+      shapes.push({k:kinds[shapes.length%kinds.length],x:Math.random()*W,y:Math.random()*D,r,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,rot:Math.random()*6.28,vr:(Math.random()-.5)*.006,red:Math.random()<.6,ph:Math.random()*6.28})}
+    shapes.length=want;for(const s of shapes){if(s.y>D)s.y=Math.random()*D;if(s.x>W)s.x=Math.random()*W}
+  }
+  const size=()=>{dpr=Math.min(1.25,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*dpr|0;c.height=H*dpr|0;x.setTransform(dpr,0,0,dpr,0,0);build()};
+  size();addEventListener("resize",size);new ResizeObserver(()=>{const d=document.documentElement.scrollHeight;if(Math.abs(d-D)>40)build()}).observe(document.body);
+  function draw(s,y,t,L){x.save();x.translate(s.x,y);x.rotate(s.rot);
+    const pulse=.75+.25*Math.sin(t*.6+s.ph);
     const col=s.red?(L?`rgba(200,16,46,${.22*pulse})`:`rgba(230,40,56,${.38*pulse})`):(L?`rgba(18,19,22,${.10*pulse})`:`rgba(255,255,255,${.13*pulse})`);
     x.strokeStyle=col;x.fillStyle=col;x.lineWidth=Math.max(1.5,s.r*.07);x.lineJoin=x.lineCap="round";const r=s.r;
     if(s.k==="ring"){x.beginPath();x.arc(0,0,r,0,7);x.stroke();x.beginPath();x.arc(0,0,r*.45,0,7);x.globalAlpha=.35;x.fill()}
-    else if(s.k==="square"){rr(r*1.6,r*1.6,r*.4);x.stroke()}
+    else if(s.k==="square"){x.beginPath();x.roundRect?x.roundRect(-r*.8,-r*.8,r*1.6,r*1.6,r*.4):x.rect(-r*.8,-r*.8,r*1.6,r*1.6);x.stroke()}
     else if(s.k==="tri"){x.beginPath();for(let i=0;i<3;i++){const a=i*2.094-1.571;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.stroke()}
-    else if(s.k==="gear"){const tN=8;x.beginPath();for(let i=0;i<tN*2;i++){const a0=i*Math.PI/tN,R=i%2?r*.78:r;x.arc(0,0,R,a0+.08,a0+Math.PI/tN-.08)}x.closePath();x.stroke();x.beginPath();x.arc(0,0,r*.3,0,7);x.stroke()}
+    else if(s.k==="gear"){const n=8;x.beginPath();for(let i=0;i<n*2;i++){const a0=i*Math.PI/n,R=i%2?r*.78:r;x.arc(0,0,R,a0+.08,a0+Math.PI/n-.08)}x.closePath();x.stroke();x.beginPath();x.arc(0,0,r*.3,0,7);x.stroke()}
     else if(s.k==="dot"){x.globalAlpha=.6;x.beginPath();x.arc(0,0,r*.5,0,7);x.fill()}
     else{const q=r*.5;x.beginPath();x.moveTo(-q,0);x.lineTo(q,0);x.moveTo(0,-q);x.lineTo(0,q);x.stroke()}
     x.restore()}
   function frame(now){requestAnimationFrame(frame);if(document.hidden){last=now;return}
-    const k=Math.min(3,(now-(last||now))/16.7);last=now;const t=now/1000;x.clearRect(0,0,W,H);
+    const k=Math.min(3,(now-(last||now))/16.7);last=now;const t=now/1000,sy=scrollY,L=light();x.clearRect(0,0,W,H);
     for(const s of shapes){s.x+=s.vx*k;s.y+=s.vy*k;s.rot+=s.vr*k;
       if(s.x<-s.r){s.x=-s.r;s.vx=Math.abs(s.vx)}if(s.x>W+s.r){s.x=W+s.r;s.vx=-Math.abs(s.vx)}
-      if(s.y<-s.r){s.y=-s.r;s.vy=Math.abs(s.vy)}if(s.y>H+s.r){s.y=H+s.r;s.vy=-Math.abs(s.vy)}
-      draw(s,t)}}
+      if(s.y<0){s.y=0;s.vy=Math.abs(s.vy)}if(s.y>D){s.y=D;s.vy=-Math.abs(s.vy)}
+      const y=s.y-sy;if(y>-s.r-10&&y<H+s.r+10)draw(s,y,t,L)}}
   requestAnimationFrame(frame);
 }
 
@@ -98,8 +108,12 @@ function mission(){
 /* 5. Marquee: loops, and speeds up with scroll velocity */
 function marquee(){
   const tr=document.querySelector(".marquee .track");if(!tr)return;
-  tr.innerHTML+=tr.innerHTML+tr.innerHTML;let x=0,v=0,last=scrollY;
-  const loop=()=>{const dy=scrollY-last;last=scrollY;v+=(dy*.6-v)*.1;x-=1+Math.abs(v);const w=tr.scrollWidth/3;if(-x>w)x+=w;tr.style.transform=`translateX(${x}px) skewX(${Math.max(-12,Math.min(12,-v*.6))}deg)`;requestAnimationFrame(loop)};loop();
+  tr.innerHTML+=tr.innerHTML+tr.innerHTML;let x=0,v=0,lastY=scrollY,lt=0,w=tr.scrollWidth/3,vis=true;
+  addEventListener("resize",()=>w=tr.scrollWidth/3);new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(tr.parentElement);
+  const loop=now=>{requestAnimationFrame(loop);const k=Math.min(3,(now-(lt||now))/16.7);lt=now;if(!vis||document.hidden)return;
+    const dy=scrollY-lastY;lastY=scrollY;v+=(dy*.6-v)*.1;x-=(1+Math.abs(v))*k;if(-x>w)x+=w;
+    tr.style.transform=`translate3d(${x}px,0,0) skewX(${Math.max(-12,Math.min(12,-v*.6))}deg)`};
+  requestAnimationFrame(loop);
 }
 
 /* 6. Count-ups for stats */
