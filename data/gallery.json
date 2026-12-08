@@ -1,8 +1,85 @@
-{"categories":["Robot","Build Season","Competition","Design Process"],
-"photos":[
-{"src":"images/placeholder.svg","caption":"Caption","category":"Robot"},
-{"src":"images/placeholder.svg","caption":"Caption","category":"Build Season"},
-{"src":"images/placeholder.svg","caption":"Caption","category":"Competition"},
-{"src":"images/placeholder.svg","caption":"Caption","category":"Design Process"},
-{"src":"images/placeholder.svg","caption":"Caption","category":"Robot"},
-{"src":"images/placeholder.svg","caption":"Caption","category":"Build Season"}]}
+{
+  "categories": [
+    "Competition",
+    "Team",
+    "Robot",
+    "Portfolio"
+  ],
+  "photos": [
+    {
+      "src": "images/team-trophy.jpg",
+      "caption": "The team at competition",
+      "category": "Team"
+    },
+    {
+      "src": "images/drive-team.jpg",
+      "caption": "Drive team at the field",
+      "category": "Competition"
+    },
+    {
+      "src": "images/robot-field.jpg",
+      "caption": "Lil' Grim on the field",
+      "category": "Robot"
+    },
+    {
+      "src": "images/pit-programming.jpg",
+      "caption": "Tuning code in the pit",
+      "category": "Competition"
+    },
+    {
+      "src": "images/robot-testing-1.jpg",
+      "caption": "Testing the intake",
+      "category": "Robot"
+    },
+    {
+      "src": "images/drive-team-2.jpg",
+      "caption": "Watching a match",
+      "category": "Competition"
+    },
+    {
+      "src": "images/robot-testing-2.jpg",
+      "caption": "Loading game elements",
+      "category": "Robot"
+    },
+    {
+      "src": "images/team-group.jpg",
+      "caption": "The Reapers",
+      "category": "Team"
+    },
+    {
+      "src": "images/robot-repair.jpg",
+      "caption": "Repairs between matches",
+      "category": "Competition"
+    },
+    {
+      "src": "images/team-pit-1.jpg",
+      "caption": "Reapers in the pit",
+      "category": "Team"
+    },
+    {
+      "src": "images/mascot.jpg",
+      "caption": "Our mascot",
+      "category": "Team"
+    },
+    {
+      "src": "images/team-pit-2.jpg",
+      "caption": "Competition day",
+      "category": "Team"
+    },
+    {
+      "src": "images/team-members.jpg",
+      "caption": "Team members at competition",
+      "category": "Team"
+    },
+    {
+      "src": "images/portfolio-engineering.jpg",
+      "caption": "Engineering portfolio page",
+      "category": "Portfolio"
+    },
+    {
+      "src": "images/portfolio-outreach.jpg",
+      "caption": "Outreach portfolio page",
+      "category": "Portfolio"
+    }
+  ]
+}

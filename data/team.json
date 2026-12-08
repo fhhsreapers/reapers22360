@@ -1,8 +1,107 @@
-{"members":[
-{"name":"Member Name","role":"Team Captain","bio":"What they do on the team.","photo":"images/placeholder.svg"},
-{"name":"Member Name","role":"Lead Programmer","bio":"What they do on the team.","photo":"images/placeholder.svg"},
-{"name":"Member Name","role":"Lead Builder","bio":"What they do on the team.","photo":"images/placeholder.svg"},
-{"name":"Member Name","role":"CAD & Design","bio":"What they do on the team.","photo":"images/placeholder.svg"},
-{"name":"Member Name","role":"Outreach Lead","bio":"What they do on the team.","photo":"images/placeholder.svg"},
-{"name":"Mentor Name","role":"Mentor","bio":"How they help the team.","photo":"images/placeholder.svg"}
-]}
+{
+  "groupPhoto": "images/team-pit-2.jpg",
+  "members": [
+    {
+      "name": "Vincent Zheng",
+      "role": "Captain · Programmer",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Damian Rodko",
+      "role": "Lead Engineer",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Ethan Wang",
+      "role": "Lead Programmer",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Serina Lin",
+      "role": "Lead Outreach",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Samuel Pinkhasov",
+      "role": "Engineer",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "John Skruck",
+      "role": "Engineer",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Harris Butterfield",
+      "role": "Engineer",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Evolette Rodriguez",
+      "role": "Engineer",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Thomas Akle",
+      "role": "Engineer",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Justin Wang",
+      "role": "Programmer",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Frank Cajamarca",
+      "role": "Programmer",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Natasha Oo",
+      "role": "Outreach · Engineer",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Niki Xu",
+      "role": "Outreach",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Selina He",
+      "role": "Outreach",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Sofia Mon",
+      "role": "Outreach",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Ta-you Liu",
+      "role": "Mentor",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Eric Chan",
+      "role": "Mentor",
+      "bio": "",
+      "photo": ""
+    }
+  ]
+}

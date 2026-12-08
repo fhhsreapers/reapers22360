@@ -1,5 +1,40 @@
-{"name":"Lil' Grim","intro":"Placeholder description of this season's robot.","photo":"images/placeholder.svg",
-"cad":[{"caption":"CAD render","photo":"images/placeholder.svg"},{"caption":"CAD render","photo":"images/placeholder.svg"}],
-"iterations":[{"version":"v1","text":"First design and what we learned."},{"version":"v2","text":"What changed and why."},{"version":"v3","text":"Current design."}],
-"mechanical":["Drivetrain feature","Intake feature","Scoring mechanism"],
-"programming":["Autonomous routine","Odometry and localization","Driver-assist features"]}
+{
+  "name": "Lil' Grim",
+  "intro": "Our competition robot is built around an adjustable turret with a compact hood and flywheel shooter, a multi-stage gecko-wheel intake, and a fast belted drivetrain. Every part went through prototypes in CAD and on the field before it made the final build.",
+  "photo": "images/robot-field.jpg",
+  "cad": [
+    {
+      "caption": "Engineering portfolio: prototypes, iterations, and programming",
+      "photo": "images/portfolio-engineering.jpg"
+    },
+    {
+      "caption": "Outreach portfolio: sustain, reach, and connect",
+      "photo": "images/portfolio-outreach.jpg"
+    }
+  ],
+  "iterations": [
+    {
+      "version": "V1",
+      "text": "First physical robot, with an adjustable hood and our first intake. The hood and drivetrain worked, but the intake ramp was too steep and had dead zones, so game elements didn't enter reliably."
+    },
+    {
+      "version": "V1.5",
+      "text": "Redesigned turret and a fixed intake that removed V1's dead zones. The turret bearing turned out to be too large to spin well, which made aiming difficult."
+    },
+    {
+      "version": "Final",
+      "text": "An adjustable turret with a compact hood and flywheel for better shot alignment, plus a new intake collector to control game elements while scoring."
+    }
+  ],
+  "mechanical": [
+    "Adjustable turret with a compact hood and flywheel",
+    "Intake with multiple stages of 30A durometer gecko wheels, so there are no dead zones",
+    "Fast 435 rpm belted drivetrain that's easy to assemble",
+    "Intake collector that controls game elements while scoring"
+  ],
+  "programming": [
+    "PIDF flywheel control: feedforward plus feedback keeps shot velocity constant",
+    "Odometry for autonomous, aiming for a 12-point lead in the 30-second auto period",
+    "Scores from both close and far range, whatever our alliance partner's robot does"
+  ]
+}

@@ -1,4 +1,4 @@
-@import url("fonts.css?v=1796702008");
+@import url("fonts.css?v=1796739586");
 :root{
   --paper:#050506;--sheet:#0c0d0f;--ink:#eef0f2;--mute:#a3a8b1;--hair:#212329;--line:#33363e;
   --red:#b3101e;--red-ink:#ff5363;--on-red:#fff;--grid:rgba(227,38,58,.13);
@@ -50,7 +50,7 @@ p{margin:0 0 1em;max-width:68ch}
 .hero{position:relative;min-height:calc(100svh - 68px);display:flex;align-items:flex-end;overflow:hidden;background:#030304;color:#fff;isolation:isolate}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
 .hero .shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(3,3,4,.55) 0%,rgba(3,3,4,.35) 40%,rgba(3,3,4,.94) 100%)}
-.hero .grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(227,38,58,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(227,38,58,.16) 1px,transparent 1px),linear-gradient(rgba(227,38,58,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(227,38,58,.07) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;mask-image:radial-gradient(120% 90% at 70% 30%,#000 30%,transparent 85%)}
+
 .hero .wrap{width:100%;padding-top:clamp(80px,14vh,160px);padding-bottom:clamp(40px,8vh,90px)}
 .hero h1{font-size:clamp(2.6rem,12.5vw,8.5rem);line-height:.9;letter-spacing:-.03em;margin:.1em 0 .18em}
 .hero h1 em{font-style:normal;color:#d4111f}
@@ -173,7 +173,7 @@ footer{margin-top:clamp(60px,8vw,110px)}
 
 /* ---------- FX ---------- */
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.fx-on .hero .grid{display:none}
+.fx-on 
 .scan{position:absolute;left:0;right:0;height:120px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,rgba(179,16,30,.05) 70%,rgba(220,30,45,.3) 99%,transparent);animation:scan 6s linear infinite;mix-blend-mode:screen}
 @keyframes scan{from{top:-120px}to{top:75%}}
 .marquee{overflow:hidden;padding:28px 0;white-space:nowrap}
@@ -189,8 +189,6 @@ footer{margin-top:clamp(60px,8vw,110px)}
 .tilt{transform-style:preserve-3d;transition:transform .5s var(--ease)}
 .tilt:hover{transition:transform .08s linear}
 .head{position:relative;overflow:hidden}
-.head::after{content:"";position:absolute;right:-6%;top:50%;width:min(520px,60vw);aspect-ratio:1;transform:translateY(-50%);background:conic-gradient(from 0deg,transparent 0 80%,color-mix(in srgb,var(--red) 30%,transparent) 95%,transparent);border-radius:50%;-webkit-mask:repeating-radial-gradient(circle,#000 0 1px,transparent 1px 28px);mask:repeating-radial-gradient(circle,#000 0 1px,transparent 1px 28px);animation:sweep 7s linear infinite;pointer-events:none;opacity:.9}
-@keyframes sweep{to{transform:translateY(-50%) rotate(360deg)}}
 .btn{position:relative;overflow:hidden}
 .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s var(--ease)}
 .btn:hover::before{transform:translateX(120%)}
@@ -224,7 +222,15 @@ html:active-view-transition-type(back)::view-transition-new(root){animation-name
 @keyframes slide-in-back{from{transform:translateX(-18%);opacity:0}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.fx-on .split > i{transform:none;animation:none}}
 /* let the hero effects dissolve into the section below instead of stopping at a hard edge */
-.hero canvas,.hero .grid{-webkit-mask-image:linear-gradient(#000 45%,transparent 100%);mask-image:linear-gradient(#000 45%,transparent 100%)}
-.hero .scan{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;z-index:-1;background:linear-gradient(transparent,#030304);pointer-events:none}
 .burn{margin-top:-1px}
+
+/* hero photo behind the title */
+.hero .photo{position:absolute;inset:0;z-index:-3;background:center 35%/cover no-repeat;filter:saturate(.9) contrast(1.05);transform:scale(1.06);animation:drift 18s var(--ease) both}
+@keyframes drift{to{transform:scale(1)}}
+.hero .shade{background:linear-gradient(90deg,rgba(3,3,4,.92) 0%,rgba(3,3,4,.7) 45%,rgba(3,3,4,.35) 100%),linear-gradient(180deg,rgba(3,3,4,.3),rgba(3,3,4,.1) 50%,rgba(3,3,4,.95))}
+.hero .badge{width:clamp(72px,9vw,108px);height:auto;margin-bottom:18px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.5))}
+.roster .mono{display:grid;place-items:center;width:100%;aspect-ratio:4/5;border-radius:var(--r);background:linear-gradient(160deg,var(--sheet),color-mix(in srgb,var(--red) 22%,var(--sheet)));border:1px solid var(--line);font:800 clamp(1.6rem,3vw,2.2rem)/1 var(--display);color:var(--ink);letter-spacing:-.02em}
+.groupshot{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);margin:0 0 56px}
+.groupshot img{width:100%;aspect-ratio:21/9;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.hero .photo{animation:none;transform:none}}

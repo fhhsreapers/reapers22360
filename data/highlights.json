@@ -1,5 +1,22 @@
-{"items":[
-{"title":"Achievement title","date":"2026-11","text":"Short explanation of the event or achievement.","photo":"images/placeholder.svg"},
-{"title":"Achievement title","date":"2026-10","text":"Short explanation of the event or achievement.","photo":"images/placeholder.svg"},
-{"title":"Achievement title","date":"2026-09","text":"Short explanation of the event or achievement.","photo":"images/placeholder.svg"}
-]}
+{
+  "items": [
+    {
+      "title": "Think Award winners",
+      "date": "2026-12",
+      "text": "We won the Think Award at NYC Qualifier 3 on December 5, 2026, for the engineering process documented in our portfolio.",
+      "photo": "images/team-trophy.jpg"
+    },
+    {
+      "title": "$3,000 raised",
+      "date": "",
+      "text": "Restaurant fundraisers with Raising Cane's, Chipotle, and Panda Express plus a student-led bake sale covered about 60% of the season's expenses.",
+      "photo": "images/team-members.jpg"
+    },
+    {
+      "title": "100+ visitors at NYSCI STEM Night",
+      "date": "",
+      "text": "Visitors drove our robot while 13 members explained how we design, build, and compete.",
+      "photo": "images/drive-team.jpg"
+    }
+  ]
+}

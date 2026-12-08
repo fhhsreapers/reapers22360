@@ -7,19 +7,46 @@
   "formspreeId": "",
   "sponsorsEnabled": false,
   "heroVideo": "",
-  "heroPoster": "images/placeholder.svg",
-  "teamPhoto": "images/placeholder.svg",
-  "mission": "The Reapers are a student-led FIRST Tech Challenge team from Forest Hills High School. We design, build, and program competition robots, and we share what we learn with our community. (Placeholder text: replace with the team's own words.)",
+  "heroPoster": "images/team-trophy.jpg",
+  "teamPhoto": "images/team-group.jpg",
+  "mission": "The Reapers are FTC Team 22360, a student-led robotics team at Forest Hills High School. We design, build, and code competition robots, and we take STEM into our community through workshops, mentorship, a newsletter, comics, and a podcast.",
   "socials": [
-    {"label": "Instagram", "url": "https://instagram.com/"},
-    {"label": "YouTube", "url": "https://youtube.com/"},
-    {"label": "LinkedIn", "url": "https://linkedin.com/"}
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/reapers_22360/"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@reapers22360"
+    },
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@reapers22360"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/reapers-22360/"
+    }
   ],
   "extraLinks": [
-    {"label": "Newsletter", "url": "#"},
-    {"label": "Comics", "url": "#"},
-    {"label": "Podcast", "url": "#"}
+    {
+      "label": "Podcast: Panic! At the Pit",
+      "url": "https://www.youtube.com/@reapers22360"
+    },
+    {
+      "label": "Newsletter",
+      "url": "#"
+    },
+    {
+      "label": "Comics",
+      "url": "#"
+    }
   ],
   "gofundme": "#",
-  "sponsorshipPackage": "#"
+  "sponsorshipPackage": "#",
+  "podcast": {
+    "name": "Panic! At the Pit",
+    "text": "Our podcast on the parts of student-led robotics nobody warns you about, with firsthand stories and practical advice for other FIRST teams. New episode coming soon.",
+    "url": "https://www.youtube.com/@reapers22360"
+  }
 }

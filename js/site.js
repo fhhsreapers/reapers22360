@@ -15,13 +15,13 @@ const ICON={
  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>',
  arrow:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'};
 document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark";
-const shortDate=d=>{const [y,m]=String(d||"").split("-");const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1];return M?`${M} ${y}`:esc(d)};
+const shortDate=d=>{if(!d)return "";const [y,m]=String(d||"").split("-");const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1];return M?`${M} ${y}`:esc(d)};
 
 function chrome(S){
   const pages=PAGES.filter(p=>S.sponsorsEnabled||p[0]!=="sponsors.html");
   const idx=pages.findIndex(p=>p[0]===cur);
   document.body.insertAdjacentHTML("afterbegin",`<header class="nav"><div class="wrap">
-   <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><b>${esc(S.teamName)}</b><span class="num">FTC ${esc(S.teamNumber)}</span></a>
+   <a class="brand" href="index.html"><img src="images/logo.png" alt=""><b>${esc(S.teamName)}</b><span class="num">FTC ${esc(S.teamNumber)}</span></a>
    <nav class="links" id="links" aria-label="Main">${pages.map(p=>`<a href="${p[0]}"${p[0]===cur?' aria-current="page"':""}>${p[1]}</a>`).join("")}</nav>
    <button class="tool" id="theme" aria-label="Switch light or dark mode"></button>
    <button class="tool" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links">${ICON.menu}</button>
@@ -39,7 +39,7 @@ function chrome(S){
   const bg=$("#burger"),nav=$("#links");bg.onclick=()=>{const o=nav.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
   const bar=$(".progress");addEventListener("scroll",()=>{const h=document.documentElement;bar.style.setProperty("--p",h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))},{passive:true});
 }
-const logRow=(i,meta)=>`<li><time class="num">${meta}</time><div>${i.result?`<span class="res">${esc(i.result)}</span>`:""}<h3>${esc(i.title||i.event)}</h3><p>${esc(i.text)}</p></div>${i.photo?`<img loading="lazy" src="${esc(i.photo)}" alt="${esc(i.title||i.event)}">`:"<span></span>"}</li>`;
+const logRow=(i,meta)=>`<li><time class="num">${meta||""}</time><div>${i.result?`<span class="res">${esc(i.result)}</span>`:""}<h3>${esc(i.title||i.event)}</h3><p>${esc(i.text)}</p></div>${i.photo?`<img loading="lazy" src="${esc(i.photo)}" alt="${esc(i.title||i.event)}">`:"<span></span>"}</li>`;
 const empty=t=>`<p class="empty">${t}</p>`;
 
 async function init(){
@@ -49,17 +49,20 @@ async function init(){
   try{
   if(P==="home"){
     if(S.heroVideo)$(".hero").insertAdjacentHTML("afterbegin",`<video autoplay muted loop playsinline poster="${esc(S.heroPoster)}"><source src="${esc(S.heroVideo)}" type="video/mp4"></video>`);
-    $("#lede").textContent=S.tagline;$("#mission").textContent=S.mission;$("#teamPhoto").src=S.teamPhoto;
+    $("#lede").textContent=S.tagline;if(S.heroPoster)$("#heroPhoto").style.backgroundImage=`url("${S.heroPoster}")`;$("#mission").textContent=S.mission;$("#teamPhoto").src=S.teamPhoto;
     const [h,se]=await Promise.all([j("highlights"),j("seasons")]);
     $("#season").innerHTML=`<h2>${esc(se.current.name)}</h2><p style="color:var(--mute);margin-top:12px">${esc(se.current.game)}</p><p>${esc(se.current.summary)}</p><table class="spec">${se.current.status.map(s=>{const [a,...b]=s.split(":");return b.length?`<tr><th>${esc(a)}</th><td>${esc(b.join(":"))}</td></tr>`:`<tr><td colspan="2">${esc(s)}</td></tr>`}).join("")}</table>`;
     $("#recent").innerHTML=h.items.slice(0,3).map(i=>logRow(i,shortDate(i.date))).join("")||empty("No highlights yet.");
   }
-  if(P==="about"){const t=await j("team");$("#members").innerHTML=t.members.map(m=>`<figure><img loading="lazy" src="${esc(m.photo)}" alt="${esc(m.name)}"><figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span><p>${esc(m.bio)}</p></figcaption></figure>`).join("")}
+  if(P==="about"){const t=await j("team");const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+    if(t.groupPhoto)$("#members").insertAdjacentHTML("beforebegin",`<figure class="groupshot"><img src="${esc(t.groupPhoto)}" alt="The Reapers team"></figure>`);
+    $("#members").innerHTML=t.members.map(m=>`<figure>${m.photo?`<img loading="lazy" src="${esc(m.photo)}" alt="${esc(m.name)}">`:`<div class="mono" aria-hidden="true">${esc(ini(m.name))}</div>`}<figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span>${m.bio?`<p>${esc(m.bio)}</p>`:""}</figcaption></figure>`).join("")}
   if(P==="robot"){const r=await j("robot");$("#rname").textContent=r.name;$("#rintro").textContent=r.intro;$("#rphoto").src=r.photo;$("#rphoto").alt=r.name;
     $("#cad").innerHTML=r.cad.map(c=>`<figure class="frame" style="margin:0"><img loading="lazy" src="${esc(c.photo)}" alt="${esc(c.caption)}"><figcaption><span>${esc(c.caption)}</span></figcaption></figure>`).join("");
     $("#iter").innerHTML=r.iterations.map(i=>`<tr><td>${esc(i.version)}</td><td>${esc(i.text)}</td></tr>`).join("");
     $("#mech").innerHTML=r.mechanical.map(x=>`<tr><td>${esc(x)}</td></tr>`).join("");$("#prog").innerHTML=r.programming.map(x=>`<tr><td>${esc(x)}</td></tr>`).join("")}
-  if(P==="outreach"){const d=await j("outreach");$("#stats").innerHTML=`<caption>Season impact</caption>`+d.stats.map(s=>`<tr><th>${esc(s.label)}</th><td class="n">${(+s.value).toLocaleString()}</td></tr>`).join("");
+  if(P==="outreach"){const d=await j("outreach");$("#stats").innerHTML=`<caption>Season impact</caption>`+d.stats.map(s=>`<tr><th>${esc(s.label)}</th><td class="n">${esc(typeof s.value==="number"?s.value.toLocaleString():s.value)}</td></tr>`).join("");
+    if(S.podcast){$("#podtext").textContent=S.podcast.text;$("#podlink").href=S.podcast.url}
     $("#events").innerHTML=d.events.map(e=>logRow(e,shortDate(e.date))).join("")||empty("No events logged yet.")}
   if(P==="awards"){const a=await j("awards");$("#awards").innerHTML=a.awards.map(x=>logRow(x,esc(x.season))).join("")||empty("No results logged yet.")}
   if(P==="gallery")await gallery();

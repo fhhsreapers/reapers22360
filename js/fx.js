@@ -6,35 +6,17 @@ const fine=matchMedia("(pointer: fine)").matches;
 if(RM)return;
 document.documentElement.classList.add("fx-on");
 
-/* 1. Hero: live blueprint grid that lights up around the cursor, with rising sparks */
+/* 1. Hero: warm embers drifting up over the photo */
 function hero(){
   const h=document.querySelector(".hero");if(!h)return;
-  const c=document.createElement("canvas");c.setAttribute("aria-hidden","true");h.prepend(c);
-  const x=c.getContext("2d");let W,H,dpr,mx=-999,my=-999,tx=-999,ty=-999,t=0,vis=true;
-  const sparks=[];
+  const c=document.createElement("canvas");c.setAttribute("aria-hidden","true");h.querySelector(".shade").after(c);
+  const x=c.getContext("2d");let W,H,dpr,t=0,vis=true;const sparks=[];
   const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=h.clientWidth;H=h.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
-  size();addEventListener("resize",size);
-  h.addEventListener("pointermove",e=>{const r=h.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top});
-  h.addEventListener("pointerleave",()=>{tx=ty=-999});
-  new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(h);
-  const G=48;
-  function frame(){
-    requestAnimationFrame(frame);if(!vis)return;t+=1/60;
-    // idle drift: a slow orbit when there's no cursor
-    const ix=W*.62+Math.cos(t*.35)*W*.22,iy=H*.4+Math.sin(t*.5)*H*.18;
-    const gx=tx>-999?tx:ix,gy=ty>-999?ty:iy;mx+=(gx-mx)*.08;my+=(gy-my)*.08;
-    x.clearRect(0,0,W,H);
-    const R=Math.max(260,W*.28);
-    for(let px=0;px<=W;px+=G){const d=Math.abs(px-mx);const a=.05+.5*Math.max(0,1-d/R)**2;x.strokeStyle=`rgba(200,18,32,${a})`;x.lineWidth=px%(G*4)?1:1.4;x.beginPath();x.moveTo(px+.5,0);x.lineTo(px+.5,H);x.stroke()}
-    for(let py=0;py<=H;py+=G){const d=Math.abs(py-my);const a=.05+.5*Math.max(0,1-d/R)**2;x.strokeStyle=`rgba(200,18,32,${a})`;x.lineWidth=py%(G*4)?1:1.4;x.beginPath();x.moveTo(0,py+.5);x.lineTo(W,py+.5);x.stroke()}
-    // glow pool
-    const g=x.createRadialGradient(mx,my,0,mx,my,R);g.addColorStop(0,"rgba(190,16,30,.24)");g.addColorStop(1,"rgba(190,16,30,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
-    // crosshair node at nearest intersection
-    const nx=Math.round(mx/G)*G,ny=Math.round(my/G)*G;x.strokeStyle="rgba(255,90,100,.85)";x.lineWidth=1.5;x.beginPath();x.arc(nx,ny,7+Math.sin(t*4)*2,0,7);x.stroke();
-    // sparks
-    if(sparks.length<70&&Math.random()<.6)sparks.push({x:Math.random()*W,y:H+10,v:.4+Math.random()*1.4,r:.6+Math.random()*1.8,w:Math.random()*6});
-    for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.y-=s.v;s.x+=Math.sin(t*2+s.w)*.4;const a=Math.min(1,s.y/H)*.9;x.fillStyle=`rgba(255,${50+s.r*30|0},60,${a})`;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();if(s.y<-10)sparks.splice(i,1)}
-  }
+  size();addEventListener("resize",size);new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(h);
+  function frame(){requestAnimationFrame(frame);if(!vis)return;t+=1/60;x.clearRect(0,0,W,H);
+    if(sparks.length<55&&Math.random()<.45)sparks.push({x:Math.random()*W,y:H+10,v:.35+Math.random()*1.1,r:.7+Math.random()*1.8,w:Math.random()*6});
+    for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.y-=s.v;s.x+=Math.sin(t*1.6+s.w)*.35;const a=Math.min(1,s.y/H)*.85;
+      x.fillStyle=`rgba(255,${120+s.r*30|0},70,${a})`;x.shadowColor="rgba(255,110,50,.6)";x.shadowBlur=6;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();if(s.y<-10)sparks.splice(i,1)}}
   frame();
 }
 
@@ -81,8 +63,8 @@ function marquee(){
 
 /* 6. Count-ups for stats */
 function counts(){
-  document.querySelectorAll(".spec td.n").forEach(td=>{const end=+td.textContent.replace(/,/g,"");if(!end)return;td.textContent="0";
-    new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();const tick=n=>{const p=Math.min(1,(n-t0)/1400);td.textContent=Math.round(end*(1-(1-p)**4)).toLocaleString();if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}).observe(td)});
+  document.querySelectorAll(".spec td.n").forEach(td=>{const raw=td.textContent,mt=raw.match(/^(\D*)([\d,]+)(.*)$/);if(!mt)return;const pre=mt[1],post=mt[3],end=+mt[2].replace(/,/g,"");if(!end)return;td.textContent=pre+"0"+post;
+    new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();const tick=n=>{const p=Math.min(1,(n-t0)/1400);td.textContent=pre+Math.round(end*(1-(1-p)**4)).toLocaleString()+post;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}).observe(td)});
 }
 
 /* 7. 3D tilt on photos, magnetic buttons */
