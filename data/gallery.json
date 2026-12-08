@@ -7,8 +7,8 @@
   ],
   "photos": [
     {
-      "src": "images/team-trophy.jpg",
-      "caption": "The team at competition",
+      "src": "images/award-think.jpg",
+      "caption": "Think Award winners, NYC Qualifier 3",
       "category": "Team"
     },
     {
@@ -42,8 +42,8 @@
       "category": "Robot"
     },
     {
-      "src": "images/team-group.jpg",
-      "caption": "The Reapers",
+      "src": "images/team-photo.jpg",
+      "caption": "The full team",
       "category": "Team"
     },
     {
@@ -52,8 +52,8 @@
       "category": "Competition"
     },
     {
-      "src": "images/team-pit-1.jpg",
-      "caption": "Reapers in the pit",
+      "src": "images/small-group-2.jpg",
+      "caption": "Reapers at competition",
       "category": "Team"
     },
     {
@@ -62,13 +62,13 @@
       "category": "Team"
     },
     {
-      "src": "images/team-pit-2.jpg",
-      "caption": "Competition day",
+      "src": "images/small-group-3.jpg",
+      "caption": "Reapers at competition",
       "category": "Team"
     },
     {
-      "src": "images/team-members.jpg",
-      "caption": "Team members at competition",
+      "src": "images/small-group-1.jpg",
+      "caption": "Reapers at competition",
       "category": "Team"
     },
     {
