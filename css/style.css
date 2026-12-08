@@ -1,7 +1,7 @@
 @import url("fonts.css");
 :root{
-  --paper:#0b0c0e;--sheet:#111317;--ink:#eef0f2;--mute:#a3a8b1;--hair:#2a2e36;--line:#3a3f49;
-  --red:#e3263a;--red-ink:#ff5a68;--on-red:#fff;--grid:rgba(227,38,58,.13);
+  --paper:#050506;--sheet:#0c0d0f;--ink:#eef0f2;--mute:#a3a8b1;--hair:#212329;--line:#33363e;
+  --red:#b3101e;--red-ink:#ff5363;--on-red:#fff;--grid:rgba(227,38,58,.13);
   --display:"Unbounded","Arial Black",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
   --ease:cubic-bezier(.16,1,.3,1);--r:20px;--r-sm:12px;color-scheme:dark;accent-color:var(--red);
 }
@@ -47,20 +47,20 @@ p{margin:0 0 1em;max-width:68ch}
 }
 
 /* hero: the drawing surface */
-.hero{position:relative;min-height:calc(100svh - 68px);display:flex;align-items:flex-end;overflow:hidden;background:#07080a;color:#fff;isolation:isolate}
+.hero{position:relative;min-height:calc(100svh - 68px);display:flex;align-items:flex-end;overflow:hidden;background:#030304;color:#fff;isolation:isolate}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
-.hero .shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,8,10,.55) 0%,rgba(7,8,10,.35) 40%,rgba(7,8,10,.92) 100%)}
+.hero .shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(3,3,4,.55) 0%,rgba(3,3,4,.35) 40%,rgba(3,3,4,.94) 100%)}
 .hero .grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(227,38,58,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(227,38,58,.16) 1px,transparent 1px),linear-gradient(rgba(227,38,58,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(227,38,58,.07) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;mask-image:radial-gradient(120% 90% at 70% 30%,#000 30%,transparent 85%)}
 .hero .wrap{width:100%;padding-top:clamp(80px,14vh,160px);padding-bottom:clamp(40px,8vh,90px)}
 .hero h1{font-size:clamp(2.6rem,10.5vw,8.5rem);line-height:.9;letter-spacing:-.03em;margin:.1em 0 .18em}
-.hero h1 em{font-style:normal;color:#f0303f}
+.hero h1 em{font-style:normal;color:#d4111f}
 .dim{display:flex;align-items:center;gap:12px;max-width:min(100%,860px);font:500 .85rem/1 var(--mono);color:#d5d8dd}
 .dim svg{flex:1;height:14px;overflow:visible}
 .dim line,.dim path{stroke:#ff5a68;stroke-width:1.5;fill:none;vector-effect:non-scaling-stroke}
 .hero .lede{font-size:clamp(1.1rem,2vw,1.35rem);color:#e3e5e9;max-width:44ch;margin-bottom:28px}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:1px solid var(--red);border-radius:999px;background:var(--red);color:var(--on-red);font:600 1rem/1 var(--body);text-decoration:none;cursor:pointer;transition:background-color .25s var(--ease),transform .25s var(--ease)}
-.btn:hover{background:#b8162a;transform:translateY(-2px)}
+.btn:hover{background:#8f0c18;transform:translateY(-2px)}
 .btn.line{background:transparent;color:inherit;border-color:currentColor}
 .btn.line:hover{border-color:var(--red);color:var(--red-ink)}
 .btn svg{width:16px;height:16px}
@@ -72,7 +72,7 @@ p{margin:0 0 1em;max-width:68ch}
 @keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(6px)}}
 
 /* black to red */
-.burn{height:28vh;background:linear-gradient(#07080a,#5a0610 55%,var(--red))}
+.burn{height:28vh;background:linear-gradient(#030304,#3d040a 55%,var(--red))}
 .mission{background:var(--red);color:#fff;padding:0 0 clamp(70px,10vw,130px);border-radius:0 0 clamp(28px,5vw,64px) clamp(28px,5vw,64px)}
 .mission p{font:500 clamp(1.5rem,3.2vw,2.4rem)/1.3 var(--body);max-width:30ch;letter-spacing:-.01em;margin:0}
 .mission small{display:block;margin-top:28px;font:500 .85rem var(--mono);color:#ffd9dd}
@@ -174,8 +174,7 @@ footer{margin-top:clamp(60px,8vw,110px)}
 /* ---------- FX ---------- */
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .fx-on .hero .grid{display:none}
-.hero h1 .ch{display:inline-block}
-.scan{position:absolute;left:0;right:0;height:120px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,rgba(240,48,63,.06) 70%,rgba(255,90,104,.35) 99%,transparent);animation:scan 6s linear infinite;mix-blend-mode:screen}
+.scan{position:absolute;left:0;right:0;height:120px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,rgba(179,16,30,.05) 70%,rgba(220,30,45,.3) 99%,transparent);animation:scan 6s linear infinite;mix-blend-mode:screen}
 @keyframes scan{from{top:-120px}to{top:100%}}
 .marquee{overflow:hidden;padding:28px 0;white-space:nowrap}
 .marquee .track{display:inline-flex;gap:48px;will-change:transform}
@@ -200,3 +199,27 @@ footer{margin-top:clamp(60px,8vw,110px)}
 .dim .ln::before{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:#ff5a68;transform-origin:left;animation:grow 1.4s .3s var(--ease) both}
 .dim .ln::after{content:"";position:absolute;inset:0;border-inline:1.5px solid #ff5a68}
 @keyframes grow{from{transform:scaleX(0)}}
+
+/* title reveal: letters slide up out of a mask, fast */
+.fx-on .split{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.fx-on .split > i{display:inline-block;font-style:normal;transform:translateY(105%);animation:up .6s var(--ease) both;animation-delay:calc(var(--i) * 28ms)}
+@keyframes up{to{transform:none}}
+.hero h1.rise{animation:none}
+
+/* page-to-page slide (cross-document view transitions; browsers without support just load normally) */
+@view-transition{navigation:auto}
+html{background:var(--paper)}
+.nav{view-transition-name:nav}
+::view-transition-group(nav){animation:none;z-index:10}
+::view-transition-old(nav){display:none}
+::view-transition-new(nav){animation:none}
+::view-transition-group(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+::view-transition-old(root){animation:.42s cubic-bezier(.65,0,.35,1) both slide-out}
+::view-transition-new(root){animation:.42s cubic-bezier(.65,0,.35,1) both slide-in}
+html:active-view-transition-type(back)::view-transition-old(root){animation-name:slide-out-back}
+html:active-view-transition-type(back)::view-transition-new(root){animation-name:slide-in-back}
+@keyframes slide-out{to{transform:translateX(-18%);opacity:0}}
+@keyframes slide-in{from{transform:translateX(18%);opacity:0}}
+@keyframes slide-out-back{to{transform:translateX(18%);opacity:0}}
+@keyframes slide-in-back{from{transform:translateX(-18%);opacity:0}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.fx-on .split > i{transform:none;animation:none}}

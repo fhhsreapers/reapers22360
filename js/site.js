@@ -3,6 +3,12 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const j=async f=>{const r=await fetch("data/"+f+".json");if(!r.ok)throw new Error(f);return r.json()};
 const PAGES=[["index.html","Home"],["about.html","Team"],["robot.html","Robot"],["outreach.html","Outreach"],["awards.html","Awards"],["gallery.html","Gallery"],["seasons.html","Seasons"],["sponsors.html","Sponsors"],["contact.html","Contact"]];
 const cur=location.pathname.split("/").pop()||"index.html";
+// Slide direction for page-to-page transitions: forward when moving right in the menu, back when moving left
+const pageIdx=u=>{try{const f=new URL(u).pathname.split("/").pop()||"index.html";return PAGES.findIndex(p=>p[0]===f)}catch{return -1}};
+addEventListener("pagereveal",e=>{if(!e.viewTransition||!window.navigation?.activation)return;
+  const a=navigation.activation,from=pageIdx(a.from?.url),to=pageIdx(a.entry?.url);
+  if(a.navigationType==="reload"){e.viewTransition.skipTransition();return}
+  e.viewTransition.types.add(a.navigationType==="traverse"||(from>-1&&to>-1&&to<from)?"back":"forward")});
 const ICON={
  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',

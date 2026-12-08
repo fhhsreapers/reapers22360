@@ -25,33 +25,35 @@ function hero(){
     const gx=tx>-999?tx:ix,gy=ty>-999?ty:iy;mx+=(gx-mx)*.08;my+=(gy-my)*.08;
     x.clearRect(0,0,W,H);
     const R=Math.max(260,W*.28);
-    for(let px=0;px<=W;px+=G){const d=Math.abs(px-mx);const a=.05+.5*Math.max(0,1-d/R)**2;x.strokeStyle=`rgba(240,48,63,${a})`;x.lineWidth=px%(G*4)?1:1.4;x.beginPath();x.moveTo(px+.5,0);x.lineTo(px+.5,H);x.stroke()}
-    for(let py=0;py<=H;py+=G){const d=Math.abs(py-my);const a=.05+.5*Math.max(0,1-d/R)**2;x.strokeStyle=`rgba(240,48,63,${a})`;x.lineWidth=py%(G*4)?1:1.4;x.beginPath();x.moveTo(0,py+.5);x.lineTo(W,py+.5);x.stroke()}
+    for(let px=0;px<=W;px+=G){const d=Math.abs(px-mx);const a=.05+.5*Math.max(0,1-d/R)**2;x.strokeStyle=`rgba(200,18,32,${a})`;x.lineWidth=px%(G*4)?1:1.4;x.beginPath();x.moveTo(px+.5,0);x.lineTo(px+.5,H);x.stroke()}
+    for(let py=0;py<=H;py+=G){const d=Math.abs(py-my);const a=.05+.5*Math.max(0,1-d/R)**2;x.strokeStyle=`rgba(200,18,32,${a})`;x.lineWidth=py%(G*4)?1:1.4;x.beginPath();x.moveTo(0,py+.5);x.lineTo(W,py+.5);x.stroke()}
     // glow pool
-    const g=x.createRadialGradient(mx,my,0,mx,my,R);g.addColorStop(0,"rgba(240,48,63,.22)");g.addColorStop(1,"rgba(240,48,63,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+    const g=x.createRadialGradient(mx,my,0,mx,my,R);g.addColorStop(0,"rgba(190,16,30,.24)");g.addColorStop(1,"rgba(190,16,30,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
     // crosshair node at nearest intersection
-    const nx=Math.round(mx/G)*G,ny=Math.round(my/G)*G;x.strokeStyle="rgba(255,120,130,.9)";x.lineWidth=1.5;x.beginPath();x.arc(nx,ny,7+Math.sin(t*4)*2,0,7);x.stroke();
+    const nx=Math.round(mx/G)*G,ny=Math.round(my/G)*G;x.strokeStyle="rgba(255,90,100,.85)";x.lineWidth=1.5;x.beginPath();x.arc(nx,ny,7+Math.sin(t*4)*2,0,7);x.stroke();
     // sparks
     if(sparks.length<70&&Math.random()<.6)sparks.push({x:Math.random()*W,y:H+10,v:.4+Math.random()*1.4,r:.6+Math.random()*1.8,w:Math.random()*6});
-    for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.y-=s.v;s.x+=Math.sin(t*2+s.w)*.4;const a=Math.min(1,s.y/H)*.9;x.fillStyle=`rgba(255,${80+s.r*40|0},90,${a})`;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();if(s.y<-10)sparks.splice(i,1)}
+    for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.y-=s.v;s.x+=Math.sin(t*2+s.w)*.4;const a=Math.min(1,s.y/H)*.9;x.fillStyle=`rgba(255,${50+s.r*30|0},60,${a})`;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();if(s.y<-10)sparks.splice(i,1)}
   }
   frame();
 }
 
-/* 2. Title "decode": letters scramble into place */
-function decode(el,delay=0){
-  const glyphs="01<>/#*+=ΔΣ{}[]";
-  const nodes=[];const walk=n=>{for(const k of [...n.childNodes]){if(k.nodeType===3&&k.textContent.trim()){nodes.push(k)}else if(k.nodeType===1)walk(k)}};walk(el);
-  const finals=nodes.map(n=>n.textContent);const total=finals.join("").length;let start=null;
-  const step=ts=>{start??=ts+delay;const p=Math.max(0,(ts-start)/1100);let idx=0;
-    nodes.forEach((n,k)=>{n.textContent=[...finals[k]].map(ch=>{const i=idx++;if(ch===" ")return " ";return p*total*1.15>i+Math.random()*3?ch:glyphs[Math.random()*glyphs.length|0]}).join("")});
-    if(p<1.2)requestAnimationFrame(step);else nodes.forEach((n,k)=>n.textContent=finals[k])};
-  requestAnimationFrame(step);
+/* 2. Titles: each word's letters slide up out of a mask, staggered and quick */
+function splitTitle(el){
+  let i=0;
+  const walk=n=>{for(const k of [...n.childNodes]){
+    if(k.nodeType===3){const frag=document.createDocumentFragment();
+      k.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){frag.append(w);return}
+        const word=document.createElement("span");word.className="split";
+        [...w].forEach(ch=>{const c=document.createElement("i");c.textContent=ch;c.style.setProperty("--i",i++);word.append(c)});frag.append(word)});
+      k.replaceWith(frag)}
+    else if(k.nodeType===1)walk(k)}};
+  el.setAttribute("aria-label",el.textContent);walk(el);
 }
 
 /* 3. Scroll reveals with variety: headings wipe, images un-mask, rows rise in a stagger */
 function reveals(){
-  const sel=[".head h1",".sh h2",".log li",".roster figure",".spec tr",".frame",".gal button",".rev tr","#season","#cur",".contacts li",".actions"];
+  const sel=[".sh h2",".log li",".roster figure",".spec tr",".frame",".gal button",".rev tr","#season","#cur",".contacts li",".actions"];
   const els=document.querySelectorAll(sel.join(","));
   // clip-path hides an element from IntersectionObserver, so clipped items are watched through a stand-in
   const owner=new Map();
@@ -92,6 +94,6 @@ function tilt(){
   document.querySelectorAll(".btn").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener("pointerleave",()=>b.style.transform="")});
 }
 
-function run(){hero();const h1=document.querySelector(".hero h1");if(h1)decode(h1,250);const ph=document.querySelector(".head h1");if(ph)decode(ph,0);reveals();mission();marquee();counts();tilt()}
+function run(){hero();const h1=document.querySelector(".hero h1");if(h1)splitTitle(h1);const ph=document.querySelector(".head h1");if(ph)splitTitle(ph);reveals();mission();marquee();counts();tilt()}
 document.addEventListener("site:ready",run,{once:true});
 })();
