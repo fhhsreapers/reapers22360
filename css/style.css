@@ -1,4 +1,4 @@
-@import url("fonts.css");
+@import url("fonts.css?v=1796702008");
 :root{
   --paper:#050506;--sheet:#0c0d0f;--ink:#eef0f2;--mute:#a3a8b1;--hair:#212329;--line:#33363e;
   --red:#b3101e;--red-ink:#ff5363;--on-red:#fff;--grid:rgba(227,38,58,.13);
@@ -175,7 +175,7 @@ footer{margin-top:clamp(60px,8vw,110px)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .fx-on .hero .grid{display:none}
 .scan{position:absolute;left:0;right:0;height:120px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,rgba(179,16,30,.05) 70%,rgba(220,30,45,.3) 99%,transparent);animation:scan 6s linear infinite;mix-blend-mode:screen}
-@keyframes scan{from{top:-120px}to{top:100%}}
+@keyframes scan{from{top:-120px}to{top:75%}}
 .marquee{overflow:hidden;padding:28px 0;white-space:nowrap}
 .marquee .track{display:inline-flex;gap:48px;will-change:transform}
 .marquee span{font:800 clamp(2.2rem,6vw,4.5rem)/1 var(--display);text-transform:uppercase;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px var(--line)}
@@ -223,3 +223,8 @@ html:active-view-transition-type(back)::view-transition-new(root){animation-name
 @keyframes slide-out-back{to{transform:translateX(18%);opacity:0}}
 @keyframes slide-in-back{from{transform:translateX(-18%);opacity:0}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.fx-on .split > i{transform:none;animation:none}}
+/* let the hero effects dissolve into the section below instead of stopping at a hard edge */
+.hero canvas,.hero .grid{-webkit-mask-image:linear-gradient(#000 45%,transparent 100%);mask-image:linear-gradient(#000 45%,transparent 100%)}
+.hero .scan{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;z-index:-1;background:linear-gradient(transparent,#030304);pointer-events:none}
+.burn{margin-top:-1px}
