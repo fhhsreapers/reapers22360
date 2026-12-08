@@ -93,7 +93,9 @@ function contact(S){const f=$("#cform"),m=$("#msg"),btn=f.querySelector("button"
     const url=S.formspreeId?"https://formspree.io/f/"+S.formspreeId:"https://formsubmit.co/ajax/"+encodeURIComponent(S.email);
     const fd=new FormData(f);fd.delete("website");fd.append("_subject","Website message from "+f.name.value);fd.append("_template","table");fd.append("_captcha","false");fd.append("_replyto",f.email.value);
     btn.disabled=true;btn.firstChild.textContent="Sending… ";m.textContent="";
-    try{const r=await fetch(url,{method:"POST",headers:{Accept:"application/json"},body:fd});const d=await r.json().catch(()=>({}));if(!r.ok||d.success==="false"||d.success===false)throw 0;f.reset();m.textContent="Sent! We'll reply to the email you gave us."}
-    catch{m.className="status err";m.textContent=`That didn't go through. Try again, or email us at ${S.email}.`}
+    try{const r=await fetch(url,{method:"POST",headers:{Accept:"application/json"},body:fd});const d=await r.json().catch(()=>({}));
+      if(/activat/i.test(d.message||"")){m.textContent="Almost there: the team inbox just got a one time activation email. Once someone clicks it, messages will go through.";return}
+      if(!r.ok||d.success==="false"||d.success===false)throw new Error(d.message||("HTTP "+r.status));f.reset();m.textContent="Sent! We'll reply to the email you gave us."}
+    catch(err){console.error("Contact form:",err);m.className="status err";m.textContent=`That didn't go through. Try again, or email us at ${S.email}.`}
     finally{btn.disabled=false;btn.firstChild.textContent="Send message "}}}
 init();
