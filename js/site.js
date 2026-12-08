@@ -65,6 +65,7 @@ async function init(){
     const d=await j("sponsors");$("#sp").innerHTML=d.sponsors.map(s=>`<li><time class="num">${esc(s.tier)}</time><div><h3><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></h3></div><img loading="lazy" src="${esc(s.logo)}" alt="${esc(s.name)} logo"></li>`).join("");
     $("#pkg").href=S.sponsorshipPackage;$("#gfm").href=S.gofundme}
   if(P==="contact")contact(S);
+  document.dispatchEvent(new Event("site:ready"));
   }catch(e){const m=$("main .wrap:last-child")||$("main");m.insertAdjacentHTML("beforeend",empty("Some content didn't load. Refresh the page, or check the data file for a missing comma or quote."))}
 }
 async function gallery(){const g=await j("gallery");const f=$("#filters"),box=$("#gal"),dlg=$("#lb");

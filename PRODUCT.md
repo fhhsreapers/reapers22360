@@ -21,8 +21,9 @@ Official website of FIRST Tech Challenge Team 22360, the Reapers, at Forest Hill
 - Custom domain: undecided; none purchased.
 
 ## Brand Commitments
-- Name "Reapers" and team number 22360.
+- Name "Reapers" and team number 22360. Motto: "Sow, STEM, reap the future."
 - Team colors red, black, and white (black dominant, red as accent, white sparing).
+- Owner direction: Unbounded headings, rounded "bubbly" shapes, lots of motion and visual effects (VFX/GFX).
 - Official logo exists but has not been supplied; a placeholder is in use.
 - Robot name for the current season: Lil' Grim.
 
