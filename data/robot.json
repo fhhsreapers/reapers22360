@@ -1,0 +1,5 @@
+{"name":"Lil' Grim","intro":"Placeholder description of this season's robot.","photo":"images/placeholder.svg",
+"cad":[{"caption":"CAD render","photo":"images/placeholder.svg"},{"caption":"CAD render","photo":"images/placeholder.svg"}],
+"iterations":[{"version":"v1","text":"First design and what we learned."},{"version":"v2","text":"What changed and why."},{"version":"v3","text":"Current design."}],
+"mechanical":["Drivetrain feature","Intake feature","Scoring mechanism"],
+"programming":["Autonomous routine","Odometry and localization","Driver-assist features"]}

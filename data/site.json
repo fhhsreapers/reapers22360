@@ -1,0 +1,25 @@
+{
+  "teamName": "Reapers",
+  "teamNumber": "22360",
+  "school": "Forest Hills High School",
+  "tagline": "Student-led robotics. Built to compete. Built to inspire.",
+  "email": "team@example.com",
+  "formspreeId": "",
+  "sponsorsEnabled": false,
+  "heroVideo": "",
+  "heroPoster": "images/placeholder.svg",
+  "teamPhoto": "images/placeholder.svg",
+  "mission": "The Reapers are a student-led FIRST Tech Challenge team from Forest Hills High School. We design, build, and program competition robots, and we share what we learn with our community. (Placeholder text: replace with the team's own words.)",
+  "socials": [
+    {"label": "Instagram", "url": "https://instagram.com/"},
+    {"label": "YouTube", "url": "https://youtube.com/"},
+    {"label": "LinkedIn", "url": "https://linkedin.com/"}
+  ],
+  "extraLinks": [
+    {"label": "Newsletter", "url": "#"},
+    {"label": "Comics", "url": "#"},
+    {"label": "Podcast", "url": "#"}
+  ],
+  "gofundme": "#",
+  "sponsorshipPackage": "#"
+}
