@@ -35,7 +35,7 @@ function splitTitle(el){
 
 /* 3. Scroll reveals with variety: headings wipe, images un-mask, rows rise in a stagger */
 function reveals(){
-  const sel=[".sh h2",".log li",".roster figure",".spec tr",".frame",".gal button",".rev tr","#season","#cur",".contacts li",".actions"];
+  const sel=[".pillar",".num-item",".podcard",".cta h2",".sh h2",".log li",".roster figure",".spec tr",".frame",".gal button",".rev tr","#season","#cur",".contacts li",".actions"];
   const els=document.querySelectorAll(sel.join(","));
   // clip-path hides an element from IntersectionObserver, so clipped items are watched through a stand-in
   const owner=new Map();
@@ -89,6 +89,21 @@ function scrollFx(){
   addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});upd();
 }
 
-function run(){hero();const h1=document.querySelector(".hero h1");if(h1)splitTitle(h1);const ph=document.querySelector(".head h1");if(ph)splitTitle(ph);reveals();mission();marquee();counts();tilt();scrollFx()}
+/* 9. Size motion: the motto grows in as it scrolls through, the giant robot name slides sideways */
+function sizeFx(){
+  const big=[...document.querySelectorAll(".statement .big")],giant=document.querySelector(".giant");if(!big.length&&!giant)return;
+  let tk=false;const upd=()=>{tk=false;const vh=innerHeight;
+    big.forEach((el,i)=>{const r=el.getBoundingClientRect();const p=Math.max(0,Math.min(1,(vh-r.top)/(vh*.8)));const sc=.55+.45*(1-(1-p)**3);el.style.transform=`scale(${sc}) translateX(${(i?1:-1)*(1-p)*8}%)`;el.style.opacity=.25+.75*p});
+    if(giant){const r=giant.getBoundingClientRect();const c=(r.top-vh/2)/vh;giant.style.transform=`translateX(${c*-12}%)`}};
+  addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
+}
+/* 10. Big number count ups on the home page */
+function bigCounts(){
+  document.querySelectorAll(".bignum").forEach(el=>{const raw=el.textContent,mt=raw.match(/^(\D*)([\d,]+)(.*)$/);if(!mt)return;const pre=mt[1],post=mt[3],end=+mt[2].replace(/,/g,"");const plain=el.hasAttribute("data-plain");const start=plain?end-40:0;
+    const fmt=n=>plain?String(n):n.toLocaleString();el.textContent=pre+fmt(start)+post;
+    new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();const tick=n=>{const p=Math.min(1,(n-t0)/1500);el.textContent=pre+fmt(Math.round(start+(end-start)*(1-(1-p)**4)))+post;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},{threshold:.4}).observe(el)});
+}
+
+function run(){hero();const h1=document.querySelector(".hero h1");if(h1)splitTitle(h1);const ph=document.querySelector(".head h1");if(ph)splitTitle(ph);reveals();mission();marquee();counts();tilt();scrollFx();sizeFx();bigCounts()}
 document.addEventListener("site:ready",run,{once:true});
 })();

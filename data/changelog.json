@@ -1,0 +1,92 @@
+{
+  "current": "0.14",
+  "versions": [
+    {
+      "version": "0.14",
+      "date": "2026-12-08",
+      "changes": [
+        "Contact form now uses a more reliable sending service, with an email button if a send ever fails",
+        "Home page: big motto section that grows as you scroll, number counters, What we do cards (Sustain, Reach, Connect), robot teaser, podcast card, and a get in touch banner",
+        "More scroll motion and size changes",
+        "Version number and change log in the footer"
+      ]
+    },
+    {
+      "version": "0.13",
+      "date": "2026-12-08",
+      "changes": [
+        "Contact form: clearer Your name and Your email labels"
+      ]
+    },
+    {
+      "version": "0.12",
+      "date": "2026-12-08",
+      "changes": [
+        "Removed all guessed text, captions and photo pairings; placeholders instead",
+        "Contact form sends from the site",
+        "Mentors in their own section on the Team page; full team photo uncropped",
+        "New footer",
+        "No em dashes or hyphens in site text",
+        "Home background photo removed for a future video",
+        "More motion: hero glow, parallax photos, tucking menu bar"
+      ]
+    },
+    {
+      "version": "0.11",
+      "date": "2026-12-08",
+      "changes": [
+        "Team email added; clearer photo names; full team photo on Team page"
+      ]
+    },
+    {
+      "version": "0.10",
+      "date": "2026-12-08",
+      "changes": [
+        "Real content: logo, roster, photos, socials, Think Award, outreach, robot, podcast",
+        "Toned down the techy hero effects"
+      ]
+    },
+    {
+      "version": "0.9",
+      "date": "2026-12-07",
+      "changes": [
+        "Hero effects fade into the next section; fixes for cached old versions"
+      ]
+    },
+    {
+      "version": "0.8",
+      "date": "2026-12-07",
+      "changes": [
+        "Hero title changed to 22360 REAPERS"
+      ]
+    },
+    {
+      "version": "0.7",
+      "date": "2026-12-07",
+      "changes": [
+        "Deeper red and black; quick letter slide titles; sliding page transitions"
+      ]
+    },
+    {
+      "version": "0.6",
+      "date": "2026-12-07",
+      "changes": [
+        "Unbounded headings, rounded shapes, motto, and visual effects"
+      ]
+    },
+    {
+      "version": "0.5",
+      "date": "2026-12-07",
+      "changes": [
+        "Redesign away from a generic look"
+      ]
+    },
+    {
+      "version": "0.1",
+      "date": "2026-12-07",
+      "changes": [
+        "First build of the new site"
+      ]
+    }
+  ]
+}

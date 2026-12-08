@@ -42,3 +42,6 @@ Upload a short, muted MP4 (under ~10 MB) to `images`, then set `"heroVideo": "im
 
 ### Season "Now" rows
 In `data/seasons.json`, each line in `"status"` is written as `"Label: value"` (for example `"Next event: League Meet 2, Jan 10"`). The part before the colon becomes the label.
+
+### Version number
+The footer shows the site version. Click it to see what changed in each update. The list lives in `data/changelog.json`.

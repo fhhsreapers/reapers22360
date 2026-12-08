@@ -31,7 +31,8 @@ function chrome(S){
    <nav class="fcol" aria-label="Pages"><small>Pages</small>${pages.map(p=>`<a href="${p[0]}">${p[1]}</a>`).join("")}</nav>
    <div class="fcol"><small>Follow</small>${links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
    <div class="fcol"><small>Contact</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a><a href="contact.html">Send us a message</a></div>
-  </div><div class="wrap fbase"><span>© ${new Date().getFullYear()} ${esc(S.teamName)} ${esc(S.teamNumber)}</span><span>FIRST Tech Challenge</span></div></footer>`);
+  </div><div class="wrap fbase"><span>© ${new Date().getFullYear()} ${esc(S.teamName)} ${esc(S.teamNumber)}</span><details class="ver" id="ver"><summary>Version</summary><div class="verlist"></div></details></div></footer>`);
+  j("changelog").then(c=>{const v=$("#ver");v.querySelector("summary").textContent="v"+c.current;v.querySelector(".verlist").innerHTML=c.versions.map(x=>`<div><b>v${esc(x.version)}</b> <span>${esc(x.date)}</span><ul>${x.changes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}).catch(()=>{});
   const tb=$("#theme");const setIcon=()=>{tb.innerHTML=document.documentElement.dataset.theme==="dark"?ICON.sun:ICON.moon};setIcon();
   tb.onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;localStorage.setItem("theme",t);setIcon()};
   const bg=$("#burger"),nav=$("#links");bg.onclick=()=>{const o=nav.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
@@ -51,6 +52,8 @@ async function init(){
     $("#lede").textContent=S.tagline;if(S.heroPoster)$("#heroPhoto").style.backgroundImage=`url("${S.heroPoster}")`;$("#mission").textContent=S.mission;$("#teamPhoto").src=ph(S.teamPhoto);
     const [h,se]=await Promise.all([j("highlights"),j("seasons")]);
     $("#season").innerHTML=`<h2>${esc(se.current.name)}</h2><p style="color:var(--mute);margin-top:12px">${esc(se.current.game)}</p><p>${esc(se.current.summary)}</p><table class="spec">${se.current.status.map(s=>{const [a,...b]=s.split(":");return b.length?`<tr><th>${esc(a)}</th><td>${esc(b.join(":"))}</td></tr>`:`<tr><td colspan="2">${esc(s)}</td></tr>`}).join("")}</table>`;
+    j("robot").then(r=>{$("#rteaser").innerHTML=r.mechanical.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join("")}).catch(()=>{});
+    if(S.podcast){$("#hpod").textContent=S.podcast.text;$("#hpodlink").href=S.podcast.url}
     $("#recent").innerHTML=h.items.slice(0,3).map(i=>logRow(i,shortDate(i.date))).join("")||empty("No highlights yet.");
   }
   if(P==="about"){const t=await j("team");const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
@@ -88,14 +91,19 @@ async function gallery(){const g=await j("gallery");const f=$("#filters"),box=$(
   dlg.onclick=e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close()}}
 function contact(S){const f=$("#cform"),m=$("#msg"),btn=f.querySelector("button");
   $("#clist").innerHTML=[{label:"Email",url:"mailto:"+S.email,show:S.email},...S.socials,...S.extraLinks].filter(l=>l.url&&l.url!=="#").map(l=>`<li><a href="${esc(l.url)}"${l.url.startsWith("mailto")?"":' target="_blank" rel="noopener"'}>${esc(l.label)}<span>${esc(l.show||l.url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</span></a></li>`).join("");
-  f.onsubmit=async e=>{e.preventDefault();if(f.website.value)return;m.className="status";
-    // Sends straight from the site. Uses Formspree if a form ID is set in data/site.json, otherwise FormSubmit to the team email.
-    const url=S.formspreeId?"https://formspree.io/f/"+S.formspreeId:"https://formsubmit.co/ajax/"+encodeURIComponent(S.email);
-    const fd=new FormData(f);fd.delete("website");fd.append("_subject","Website message from "+f.name.value);fd.append("_template","table");fd.append("_captcha","false");fd.append("_replyto",f.email.value);
+  f.onsubmit=async e=>{e.preventDefault();if(f.website.value)return;m.className="status";$("#mailfb")?.remove();
+    // Sends straight from the site. Uses Web3Forms if an access key is set in data/site.json,
+    // else Formspree if a form ID is set, else FormSubmit. If sending fails, offers an email button instead.
+    let url,body,headers={Accept:"application/json"};const subj="Website message from "+f.name.value;
+    if(S.web3formsKey){url="https://api.web3forms.com/submit";headers["Content-Type"]="application/json";body=JSON.stringify({access_key:S.web3formsKey,subject:subj,from_name:"Reapers website",name:f.name.value,email:f.email.value,message:f.message.value})}
+    else if(S.formspreeId){url="https://formspree.io/f/"+S.formspreeId;body=new FormData(f);body.delete("website");body.append("_subject",subj)}
+    else{url="https://formsubmit.co/ajax/"+S.email;body=new FormData(f);body.delete("website");body.append("_subject",subj);body.append("_template","table");body.append("_captcha","false")}
     btn.disabled=true;btn.firstChild.textContent="Sending… ";m.textContent="";
-    try{const r=await fetch(url,{method:"POST",headers:{Accept:"application/json"},body:fd});const d=await r.json().catch(()=>({}));
+    try{const r=await fetch(url,{method:"POST",headers,body});const d=await r.json().catch(()=>({}));
       if(/activat/i.test(d.message||"")){m.textContent="Almost there: the team inbox just got a one time activation email. Once someone clicks it, messages will go through.";return}
       if(!r.ok||d.success==="false"||d.success===false)throw new Error(d.message||("HTTP "+r.status));f.reset();m.textContent="Sent! We'll reply to the email you gave us."}
-    catch(err){console.error("Contact form:",err);m.className="status err";m.textContent=`That didn't go through. Try again, or email us at ${S.email}.`}
+    catch(err){console.error("Contact form:",err);m.className="status err";m.textContent="That didn't go through. You can send it by email instead:";
+      const href=`mailto:${S.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(f.message.value+"\n\nReply to: "+f.email.value)}`;
+      m.insertAdjacentHTML("afterend",`<p id="mailfb"><a class="btn line" href="${href}">Email ${esc(S.email)}</a></p>`)}
     finally{btn.disabled=false;btn.firstChild.textContent="Send message "}}}
 init();
