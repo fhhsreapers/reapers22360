@@ -101,8 +101,7 @@ function mission(){
   const p=document.getElementById("mission");if(!p||!p.textContent)return;
   p.innerHTML=p.textContent.split(/(\s+)/).map(w=>/\s/.test(w)?w:`<span class="w">${w.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</span>`).join("");
   const ws=[...p.querySelectorAll(".w")];
-  const upd=()=>{const r=p.getBoundingClientRect();const prog=(innerHeight*.85-r.top)/(r.height+innerHeight*.35);const n=Math.round(Math.max(0,Math.min(1,prog))*ws.length);ws.forEach((w,i)=>w.classList.toggle("lit",i<n))};
-  addEventListener("scroll",upd,{passive:true});upd();
+  onSmooth((y,off)=>{const r=p.getBoundingClientRect();const prog=(innerHeight*.85-r.top-off)/(r.height+innerHeight*.35);const n=Math.round(Math.max(0,Math.min(1,prog))*ws.length);ws.forEach((w,i)=>w.classList.toggle("lit",i<n))});
 }
 
 /* 5. Marquee: loops, and speeds up with scroll velocity */
@@ -111,7 +110,7 @@ function marquee(){
   tr.innerHTML+=tr.innerHTML+tr.innerHTML;let x=0,v=0,lastY=scrollY,lt=0,w=tr.scrollWidth/3,vis=true;
   addEventListener("resize",()=>w=tr.scrollWidth/3);new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(tr.parentElement);
   const loop=now=>{requestAnimationFrame(loop);const k=Math.min(3,(now-(lt||now))/16.7);lt=now;if(!vis||document.hidden)return;
-    const dy=scrollY-lastY;lastY=scrollY;v+=(dy*.6-v)*.1;x-=(1+Math.abs(v))*k;if(-x>w)x+=w;
+    const dy=scrollY-lastY;lastY=scrollY;v+=(dy*.6-v)*.04*k;x-=(1+Math.abs(v))*k;if(-x>w)x+=w;
     tr.style.transform=`translate3d(${x}px,0,0) skewX(${Math.max(-12,Math.min(12,-v*.6))}deg)`};
   requestAnimationFrame(loop);
 }
@@ -133,24 +132,33 @@ function tilt(){
 
 
 /* 8. Scroll motion: hero parallax, photo parallax, nav that tucks away on scroll down */
+/* Smoothed scroll: scroll driven effects follow an eased copy of the scroll
+   position, so bursty mouse wheel scrolling glides to a stop instead of
+   jumping and halting. */
+const smooth={y:scrollY,fns:[],run:false,last:0};
+function onSmooth(fn){smooth.fns.push(fn);fn(smooth.y,0);if(!smooth.bound){smooth.bound=true;
+  const tick=now=>{const dt=Math.min(64,now-(smooth.last||now));smooth.last=now;
+    const d=scrollY-smooth.y;smooth.y+=d*(1-Math.exp(-dt/140));if(Math.abs(d)<.3)smooth.y=scrollY;
+    const off=scrollY-smooth.y;for(const f of smooth.fns)f(smooth.y,off);
+    if(smooth.y!==scrollY)requestAnimationFrame(tick);else{smooth.run=false;smooth.last=0}};
+  const kick=()=>{if(!smooth.run){smooth.run=true;requestAnimationFrame(tick)}};
+  addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick)}}
 function scrollFx(){
   const hero=document.querySelector(".hero"),hw=hero&&hero.querySelector(".wrap"),badge=hero&&hero.querySelector(".badge");
   const par=[...document.querySelectorAll(".frame img,.log img")];par.forEach(i=>i.classList.add("par"));
-  const nav=document.querySelector(".nav");let lastY=scrollY,ticking=false;
-  const upd=()=>{ticking=false;const y=scrollY,vh=innerHeight;
-    if(hw){const k=Math.min(1,y/vh);hw.style.transform=`translate3d(0,${y*.35}px,0)`;hw.style.opacity=1-k*1.1;if(badge)badge.style.transform=`rotate(${y*.08}deg)`}
-    for(const i of par){const r=i.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const c=(r.top+r.height/2-vh/2)/vh;i.style.transform=`translate3d(0,${c*-40}px,0) scale(1.12)`}
-    if(nav){const d=y-lastY;if(y>200&&d>4)nav.classList.add("tuck");else if(d<-4||y<200)nav.classList.remove("tuck")}lastY=y};
-  addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});upd();
+  onSmooth((y,off)=>{const vh=innerHeight;
+    if(hw&&y<vh*1.2){const k=Math.min(1,y/vh);hw.style.transform=`translate3d(0,${y*.35}px,0)`;hw.style.opacity=Math.max(0,1-k*1.1);if(badge)badge.style.transform=`rotate(${y*.08}deg)`}
+    for(const i of par){const r=i.parentElement.getBoundingClientRect();const top=r.top+off;if(top+r.height<0||top>vh)continue;const c=(top+r.height/2-vh/2)/vh;i.style.transform=`translate3d(0,${c*-40}px,0) scale(1.12)`}});
+  const nav=document.querySelector(".nav");let lastY=scrollY;
+  if(nav)addEventListener("scroll",()=>{const y=scrollY,d=y-lastY;if(y>200&&d>4)nav.classList.add("tuck");else if(d<-4||y<200)nav.classList.remove("tuck");lastY=y},{passive:true});
 }
 
 /* 9. Size motion: the motto grows in as it scrolls through,  */
 function sizeFx(){
   const big=[...document.querySelectorAll(".statement .big")],giant=document.querySelector(".giant");if(!big.length&&!giant)return;
-  let tk=false;const upd=()=>{tk=false;const vh=innerHeight;if(giant){const r=giant.getBoundingClientRect();const c=(r.top-vh/2)/vh;giant.style.transform=`translate3d(${c*-3}%,0,0)`}
-    big.forEach((el,i)=>{const r=el.getBoundingClientRect();const p=Math.max(0,Math.min(1,(vh-r.top)/(vh*.8)));const sc=.55+.45*(1-(1-p)**3);el.style.transform=`scale(${sc}) translateX(${(i?1:-1)*(1-p)*8}%)`;el.style.opacity=.25+.75*p});
-    };
-  addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
+  onSmooth((y,off)=>{const vh=innerHeight;
+    if(giant){const r=giant.getBoundingClientRect();const top=r.top+off;if(top<vh&&top+r.height>0){const c=(top-vh/2)/vh;giant.style.transform=`translate3d(${c*-3}%,0,0)`}}
+    big.forEach((el,i)=>{const r=el.getBoundingClientRect();const top=r.top+off;const p=Math.max(0,Math.min(1,(vh-top)/(vh*.8)));const sc=.55+.45*(1-(1-p)**3);el.style.transform=`scale(${sc}) translateX(${(i?1:-1)*(1-p)*8}%)`;el.style.opacity=.25+.75*p})});
 }
 /* 10. Big number count ups on the home page */
 function bigCounts(){

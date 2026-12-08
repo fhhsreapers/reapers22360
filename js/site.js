@@ -53,7 +53,7 @@ async function init(){
     const [h,se]=await Promise.all([j("highlights"),j("seasons")]);
     $("#season").innerHTML=`<h2>${esc(se.current.name)}</h2><p style="color:var(--mute);margin-top:12px">${esc(se.current.game)}</p><p>${esc(se.current.summary)}</p><table class="spec">${se.current.status.map(s=>{const [a,...b]=s.split(":");return b.length?`<tr><th>${esc(a)}</th><td>${esc(b.join(":"))}</td></tr>`:`<tr><td colspan="2">${esc(s)}</td></tr>`}).join("")}</table>`;
     j("robot").then(r=>{$("#rteaser").innerHTML=r.mechanical.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join("")}).catch(()=>{});
-    if(S.podcast){$("#hpod").textContent=S.podcast.text;$("#hpodlink").href=S.podcast.url}
+    if(S.podcast){const ep=S.podcast.latestEpisode;$("#hpod").textContent=S.podcast.text;const a=$("#hpodlink");if(ep&&ep.youtubeId){a.href="https://www.youtube.com/watch?v="+ep.youtubeId;a.firstChild.textContent="Watch "+ep.label+" "}else a.href=S.podcast.url}
     $("#recent").innerHTML=h.items.slice(0,3).map(i=>logRow(i,shortDate(i.date))).join("")||empty("No highlights yet.");
   }
   if(P==="about"){const t=await j("team");const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
@@ -66,7 +66,10 @@ async function init(){
     $("#iter").innerHTML=r.iterations.map(i=>`<tr><td>${esc(i.version)}</td><td>${esc(i.text)}</td></tr>`).join("");
     $("#mech").innerHTML=r.mechanical.map(x=>`<tr><td>${esc(x)}</td></tr>`).join("");$("#prog").innerHTML=r.programming.map(x=>`<tr><td>${esc(x)}</td></tr>`).join("")}
   if(P==="outreach"){const d=await j("outreach");$("#stats").innerHTML=`<caption>Season impact</caption>`+d.stats.map(s=>`<tr><th>${esc(s.label)}</th><td class="n">${esc(typeof s.value==="number"?s.value.toLocaleString():s.value)}</td></tr>`).join("");
-    if(S.podcast){$("#podtext").textContent=S.podcast.text;$("#podlink").href=S.podcast.url;$("#podimg").src=ph(S.podcast.photo)}
+    if(S.podcast){const ep=S.podcast.latestEpisode;$("#podtext").textContent=S.podcast.text;$("#podlink").href=S.podcast.url;$("#podimg").src=ph(S.podcast.photo);
+      if(ep&&ep.youtubeId){const id=encodeURIComponent(ep.youtubeId),fig=$("#podimg").closest("figure");
+        fig.outerHTML=`<figure class="frame yt" style="margin:0"><button type="button" class="ytplay" aria-label="Play ${esc(S.podcast.name)}, ${esc(ep.label)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" onerror="this.style.visibility='hidden'"><span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button><figcaption><span>${esc(S.podcast.name)}</span><span>${esc(ep.label)}</span></figcaption></figure>`;
+        $(".ytplay").addEventListener("click",e=>{const b=e.currentTarget;b.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(S.podcast.name)}, ${esc(ep.label)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`})}}
     $("#events").innerHTML=d.events.map(e=>logRow(e,shortDate(e.date))).join("")||empty("No events logged yet.")}
   if(P==="awards"){const a=await j("awards");$("#awards").innerHTML=a.awards.map(x=>logRow(x,esc(x.season))).join("")||empty("No results logged yet.")}
   if(P==="gallery")await gallery();
@@ -99,7 +102,7 @@ function contact(S){const f=$("#cform"),m=$("#msg"),btn=f.querySelector("button"
     else if(S.formspreeId){url="https://formspree.io/f/"+S.formspreeId;body=new FormData(f);body.delete("website");body.append("_subject",subj)}
     else{url="https://formsubmit.co/ajax/"+S.email;body=new FormData(f);body.delete("website");body.append("_subject",subj);body.append("_template","table");body.append("_captcha","false")}
     btn.disabled=true;btn.firstChild.textContent="Sending… ";m.textContent="";
-    try{const r=await fetch(url,{method:"POST",headers,body});const d=await r.json().catch(()=>({}));
+    try{const ac=new AbortController();const to=setTimeout(()=>ac.abort(),12000);const r=await fetch(url,{method:"POST",headers,body,signal:ac.signal});clearTimeout(to);const d=await r.json().catch(()=>({}));
       if(/activat/i.test(d.message||"")){m.textContent="Almost there: the team inbox just got a one time activation email. Once someone clicks it, messages will go through.";return}
       if(!r.ok||d.success==="false"||d.success===false)throw new Error(d.message||("HTTP "+r.status));f.reset();m.textContent="Sent! We'll reply to the email you gave us."}
     catch(err){console.error("Contact form:",err);m.className="status err";m.textContent="That didn't go through. You can send it by email instead:";

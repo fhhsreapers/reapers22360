@@ -1,6 +1,18 @@
 {
-  "current": "0.18",
+  "current": "0.19",
   "versions": [
+    {
+      "version": "0.19",
+      "date": "2026-12-08",
+      "changes": [
+        "Scroll effects now glide to a stop instead of stopping instantly (motto, hero, logo spin, mission words, photos)",
+        "Lil' Grim title is brighter and easier to see",
+        "Contact form gives up after 12 seconds and offers the email button instead of hanging",
+        "Podcast Episode 1 now plays on the Outreach page, and the home podcast card links to it",
+        "Podcast removed from the Follow list and the Contact page, since it lives on the YouTube channel",
+        "Test video in the home hero, made from team photos, until the real video is ready"
+      ]
+    },
     {
       "version": "0.18",
       "date": "2026-12-08",

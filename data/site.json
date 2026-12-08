@@ -7,8 +7,8 @@
   "formspreeId": "",
   "web3formsKey": "",
   "sponsorsEnabled": false,
-  "heroVideo": "",
-  "heroPoster": "",
+  "heroVideo": "video/hero-test.mp4",
+  "heroPoster": "video/hero-test-poster.jpg",
   "teamPhoto": "images/team-photo.jpg",
   "mission": "Mission statement coming soon.",
   "socials": [
@@ -31,10 +31,6 @@
   ],
   "extraLinks": [
     {
-      "label": "Podcast: Panic! At the Pit",
-      "url": "https://www.youtube.com/@reapers22360"
-    },
-    {
       "label": "Newsletter",
       "url": "#"
     },
@@ -49,6 +45,10 @@
     "name": "Panic! At the Pit",
     "text": "Our YouTube podcast on the unspoken challenges of student led robotics teams, with firsthand experiences and practical advice for the FIRST community. New episode coming soon.",
     "url": "https://www.youtube.com/@reapers22360",
-    "photo": ""
+    "photo": "",
+    "latestEpisode": {
+      "label": "Episode 1",
+      "youtubeId": "OVXcjvURJ_k"
+    }
   }
 }
