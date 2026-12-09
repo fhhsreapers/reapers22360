@@ -3,7 +3,7 @@
   "members": [
     {
       "name": "Vincent Zheng",
-      "role": "Captain · Programmer",
+      "role": "Captain · Lead Programmer",
       "bio": "",
       "photo": ""
     },
@@ -15,13 +15,19 @@
     },
     {
       "name": "Ethan Wang",
-      "role": "Lead Programmer",
+      "role": "Programmer",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Sofia Mon",
+      "role": "Outreach Lead",
       "bio": "",
       "photo": ""
     },
     {
       "name": "Serina Lin",
-      "role": "Lead Outreach",
+      "role": "Outreach",
       "bio": "",
       "photo": ""
     },
@@ -81,12 +87,6 @@
     },
     {
       "name": "Selina He",
-      "role": "Outreach",
-      "bio": "",
-      "photo": ""
-    },
-    {
-      "name": "Sofia Mon",
       "role": "Outreach",
       "bio": "",
       "photo": ""

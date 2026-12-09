@@ -1,6 +1,15 @@
 {
-  "current": "0.23",
+  "current": "0.24",
   "versions": [
+    {
+      "version": "0.24",
+      "date": "2026-12-08",
+      "changes": [
+        "Gallery now has 460+ photos from this season, sorted by event: Qualifier 3, NYSCI, FH Library, P.S. 220, Robot build",
+        "Gallery loads small previews and shows more as you go, so it stays fast",
+        "Fixed team roles: Sofia is Outreach Lead, Vincent is Captain and Lead Programmer"
+      ]
+    },
     {
       "version": "0.23",
       "date": "2026-12-08",

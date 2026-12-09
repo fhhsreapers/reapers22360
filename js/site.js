@@ -85,7 +85,11 @@ async function init(){
   }catch(e){const m=$("main .wrap:last-child")||$("main");m.insertAdjacentHTML("beforeend",empty("Some content didn't load. Refresh the page, or check the data file for a missing comma or quote."))}
 }
 async function gallery(){const g=await j("gallery");const f=$("#filters"),box=$("#gal"),dlg=$("#lb");
-  const draw=c=>{box.innerHTML=g.photos.filter(p=>c==="All"||p.category===c).map(p=>`<button type="button" data-src="${esc(p.src)}" data-cap="${esc(p.caption)}"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.caption||"Reapers photo")}">${p.caption?`<span>${esc(p.caption)}</span>`:""}</button>`).join("")||empty("No photos in this category yet.")};
+  const STEP=48;let list=[],shown=0;const more=document.createElement("button");more.type="button";more.className="btn line galmore";box.after(more);
+  const card=p=>`<button type="button" data-src="${esc(p.src)}" data-cap="${esc(p.caption)}"><img loading="lazy" decoding="async" src="${esc(p.thumb||p.src)}" alt="${esc(p.caption||"Reapers photo")}">${p.caption?`<span>${esc(p.caption)}</span>`:""}</button>`;
+  const page=()=>{box.insertAdjacentHTML("beforeend",list.slice(shown,shown+STEP).map(card).join(""));shown=Math.min(shown+STEP,list.length);more.hidden=shown>=list.length;more.textContent=`Show more photos (${list.length-shown} left)`};
+  more.onclick=page;
+  const draw=c=>{list=g.photos.filter(p=>c==="All"||p.category===c);shown=0;box.innerHTML=list.length?"":empty("No photos in this category yet.");page()};
   if(!g.categories.length)f.style.display="none";
   f.innerHTML=["All",...g.categories].map((c,i)=>`<button type="button" aria-pressed="${!i}">${esc(c)}</button>`).join("");
   f.onclick=e=>{const b=e.target.closest("button");if(!b)return;f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(b.textContent)};
