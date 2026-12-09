@@ -1,6 +1,17 @@
 {
-  "current": "0.29",
+  "current": "0.30",
   "versions": [
+    {
+      "version": "0.30",
+      "date": "2026-12-08",
+      "changes": [
+        "New Outreach impact dashboard",
+        "Mission statement on the home page",
+        "Team page: captain and leads on top, then tabs for Engineers, Programmers and Outreach",
+        "Awards can be expanded with Read more",
+        "Sharper portfolio images, fixed the cut off shooter V2 image, removed the Sep 11 entry"
+      ]
+    },
     {
       "version": "0.29",
       "date": "2026-12-08",

@@ -60,18 +60,27 @@ async function init(){
     if(t.groupPhoto)$("#members").insertAdjacentHTML("beforebegin",`<figure class="groupshot"><img src="${esc(t.groupPhoto)}" alt="The Reapers team"></figure>`);
     const card=m=>`<figure>${m.photo?`<img loading="lazy" src="${esc(m.photo)}" alt="${esc(m.name)}">`:`<div class="mono" aria-hidden="true">${esc(ini(m.name))}</div>`}<figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span>${m.bio?`<p>${esc(m.bio)}</p>`:""}</figcaption></figure>`;
     const isM=m=>/mentor/i.test(m.role),men=t.members.filter(isM),stu=t.members.filter(m=>!isM(m));
-    $("#members").innerHTML=(men.length?`<div class="sh"><h2>Mentors</h2></div><div class="roster">${men.map(card).join("")}</div>`:"")+`<div class="sh" style="margin-top:72px"><h2>Students</h2></div><div class="roster">${stu.map(card).join("")}</div>`}
+    const isL=m=>/lead|captain/i.test(m.role),leads=stu.filter(isL),rest=stu.filter(m=>!isL(m));
+    const G=[["Engineers","Engineer"],["Programmers","Programmer"],["Outreach","Outreach"]].map(([n,k])=>[n,rest.filter(m=>m.role.split("·")[0].trim()===k)]).filter(g=>g[1].length);
+    const other=rest.filter(m=>!G.some(g=>g[1].includes(m)));if(other.length)G.push(["Members",other]);
+    $("#members").innerHTML=(men.length?`<div class="sh"><h2>Mentors</h2></div><div class="roster">${men.map(card).join("")}</div>`:"")+(leads.length?`<div class="sh" style="margin-top:72px"><h2>Captain and leads</h2></div><div class="roster">${leads.map(card).join("")}</div>`:"")+`<div class="sh" style="margin-top:72px"><h2>The team</h2></div><div class="pills big-tabs" role="tablist">${G.map((g,i)=>`<button type="button" role="tab" data-i="${i}" aria-pressed="${!i}">${esc(g[0])} <b>${g[1].length}</b></button>`).join("")}</div><div class="roster grp pf-show">${G[0]?G[0][1].map(card).join(""):""}</div>`;
+    const tabs=$("#members .big-tabs"),grp=$("#members .grp");
+    tabs.onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;tabs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));grp.classList.remove("pf-show");void grp.offsetWidth;grp.innerHTML=G[+b.dataset.i][1].map(card).join("");grp.querySelectorAll("figure").forEach(f=>f.classList.add("in"));grp.classList.add("pf-show")}}
   if(P==="robot"){const r=await j("robot");$("#rname").textContent=r.name;$("#rintro").textContent=r.intro;$("#rphoto").src=ph(r.photo);$("#rphoto").alt=r.name;
     await portfolio().catch(e=>console.error(e));
     $("#iter").innerHTML=r.iterations.map(i=>`<tr><td>${esc(i.version)}</td><td>${esc(i.text)}</td></tr>`).join("");
     $("#mech").innerHTML=r.mechanical.map(x=>`<tr><td>${esc(x)}</td></tr>`).join("");$("#prog").innerHTML=r.programming.map(x=>`<tr><td>${esc(x)}</td></tr>`).join("")}
-  if(P==="outreach"){const d=await j("outreach");$("#stats").innerHTML=`<caption>Season impact</caption>`+d.stats.map(s=>`<tr><th>${esc(s.label)}</th><td class="n">${esc(typeof s.value==="number"?s.value.toLocaleString():s.value)}</td></tr>`).join("");
+  if(P==="outreach"){const d=await j("outreach");$("#stats").innerHTML=`<h2>Our Outreach Impact</h2><p>2026/27 Season</p><div class="imp-grid">${d.stats.map(s=>`<div><b class="bignum">${esc(String(s.value))}</b><span>${esc(s.label)}</span></div>`).join("")}</div>`;
     if(S.podcast){const ep=S.podcast.latestEpisode;$("#podtext").textContent=S.podcast.text;$("#podlink").href=S.podcast.url;$("#podimg").src=ph(S.podcast.photo);
       if(ep&&ep.youtubeId){const id=encodeURIComponent(ep.youtubeId),fig=$("#podimg").closest("figure");
         fig.outerHTML=`<figure class="frame yt" style="margin:0"><button type="button" class="ytplay" aria-label="Play ${esc(S.podcast.name)}, ${esc(ep.label)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" onerror="this.style.visibility='hidden'"><span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></figure>`;
         $(".ytplay").addEventListener("click",e=>{const b=e.currentTarget;b.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(S.podcast.name)}, ${esc(ep.label)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`})}}
     $("#events").innerHTML=d.events.map(e=>logRow(e,shortDate(e.date))).join("")||empty("No events logged yet.")}
-  if(P==="awards"){const a=await j("awards");$("#awards").innerHTML=a.awards.map(x=>logRow(x,esc(x.season))).join("")||empty("No results logged yet.")}
+  if(P==="awards"){const a=await j("awards");const box=$("#awards");
+    box.innerHTML=a.awards.map((x,i)=>`<li class="aw"><time class="num">${esc(x.season)}</time><div>${x.result?`<span class="res">${esc(x.result)}</span>`:""}<h3>${esc(x.title||x.event)}</h3><p>${esc(x.text)}</p>
+      <button type="button" class="btn line awbtn" aria-expanded="false" aria-controls="aw${i}">Read more <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="awmore" id="aw${i}"><div>${(x.story&&x.story.length?x.story:["The full story of this award is coming soon."]).map(t=>`<p>${esc(t)}</p>`).join("")}</div></div></div>${x.photo?`<img loading="lazy" src="${esc(x.photo)}" alt="${esc(x.title||x.event)}">`:"<span></span>"}</li>`).join("")||empty("No results logged yet.");
+    box.onclick=e=>{const b=e.target.closest(".awbtn");if(!b)return;const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);b.closest(".aw").classList.toggle("open",o);b.firstChild.textContent=o?"Show less ":"Read more "}}
   if(P==="gallery")await gallery();
   if(P==="seasons"){const s=await j("seasons");$("#cur").innerHTML=`<h2>${esc(s.current.name)}</h2><p style="color:var(--mute);margin-top:12px">${esc(s.current.game)}</p><p>${esc(s.current.summary)}</p>`;
     $("#curstat").innerHTML=s.current.status.map(x=>{const [a,...b]=x.split(":");return `<tr><th>${esc(b.length?a:"")}</th><td>${esc(b.length?b.join(":"):x)}</td></tr>`}).join("");

@@ -1,20 +1,40 @@
 {
   "stats": [
     {
-      "value": "$3,000",
-      "label": "Raised this season"
-    },
-    {
       "value": "100+",
-      "label": "Visitors at NYSCI STEM Night"
+      "label": "NYSCI visitors engaged"
     },
     {
-      "value": "50,000+",
-      "label": "Social media views"
+      "value": "30",
+      "label": "Students taught coding"
+    },
+    {
+      "value": "20",
+      "label": "FTC students mentored"
+    },
+    {
+      "value": "30+",
+      "label": "Library workshop participants"
     },
     {
       "value": "3",
-      "label": "Countries connected with"
+      "label": "Countries connected"
+    },
+    {
+      "value": "50+",
+      "label": "Newsletter subscribers"
+    },
+    {
+      "value": "6",
+      "label": "Professional and student mentors"
+    },
+    {
+      "value": "4",
+      "label": "Original STEM comics"
+    },
+    {
+      "value": "50K+",
+      "label": "Social media views"
     }
   ],
   "events": [
