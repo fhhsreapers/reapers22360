@@ -1,6 +1,17 @@
 {
-  "current": "0.40",
+  "current": "0.41",
   "versions": [
+    {
+      "version": "0.41",
+      "date": "2026-12-09",
+      "changes": [
+        "Team page title is Meet the team; Natasha back in Outreach",
+        "Energy card on the Robot page restyled",
+        "Season recap placeholders removed",
+        "Light mode home hero is light",
+        "Outreach section opened from the home page flashes so it's easy to spot"
+      ]
+    },
     {
       "version": "0.40",
       "date": "2026-12-09",
