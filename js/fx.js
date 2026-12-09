@@ -152,10 +152,10 @@ function scrollFx(){
 
 /* 9. Size motion: the motto grows in as it scrolls through,  */
 function sizeFx(){
-  const big=[...document.querySelectorAll(".statement .big")],giant=document.querySelector(".giant");if(!big.length&&!giant)return;
+  const big=[...document.querySelectorAll(".statement .big")],mx=big.map(()=>0),giant=document.querySelector(".giant");if(!big.length&&!giant)return;
   onSmooth((y,off)=>{const vh=innerHeight;
     if(giant){const r=giant.getBoundingClientRect();const top=r.top+off;if(top<vh&&top+r.height>0){const c=(top-vh/2)/vh;giant.style.transform=`translate3d(${c*-3}%,0,0)`}}
-    big.forEach((el,i)=>{const r=el.getBoundingClientRect();const top=r.top+off;const p=Math.max(0,Math.min(1,(vh-top)/(vh*.8)));const sc=.55+.45*(1-(1-p)**3);el.style.transform=`scale(${sc}) translateX(${(i?1:-1)*(1-p)*8}%)`;el.style.opacity=.25+.75*p})});
+    big.forEach((el,i)=>{if(mx[i]>=1)return;const r=el.getBoundingClientRect();const top=r.top+off;const p=mx[i]=Math.max(mx[i],Math.max(0,Math.min(1,(vh-top)/(vh*.8))));const sc=.55+.45*(1-(1-p)**3);el.style.transform=`scale(${sc}) translateX(${(i?1:-1)*(1-p)*8}%)`;el.style.opacity=.25+.75*p})});
 }
 /* 10. Big number count ups on the home page */
 function bigCounts(){

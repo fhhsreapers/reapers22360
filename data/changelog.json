@@ -1,6 +1,13 @@
 {
-  "current": "0.39",
+  "current": "0.40",
   "versions": [
+    {
+      "version": "0.40",
+      "date": "2026-12-09",
+      "changes": [
+        "Motto grows in once and then stays put instead of shrinking again when you scroll back"
+      ]
+    },
     {
       "version": "0.39",
       "date": "2026-12-09",
