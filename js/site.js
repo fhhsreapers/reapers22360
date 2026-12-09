@@ -18,7 +18,7 @@ document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark";
 const shortDate=d=>{if(!d)return "";const [y,m]=String(d||"").split("-");const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1];return M?`${M} ${y}`:esc(d)};
 
 function chrome(S){
-  const pages=PAGES.filter(p=>S.sponsorsEnabled||p[0]!=="sponsors.html");
+  const pages=PAGES.filter(p=>S.sponsorsEnabled||p[0]!=="sponsors.html");if(!S.sponsorsEnabled)document.querySelectorAll('a.pillar[href="sponsors.html"]').forEach(a=>a.href="outreach.html");
     document.body.insertAdjacentHTML("afterbegin",`<header class="nav"><div class="wrap">
    <a class="brand" href="index.html"><img src="images/logo.png" alt=""><b>${esc(S.teamName)}</b><span class="num">FTC ${esc(S.teamNumber)}</span></a>
    <nav class="links" id="links" aria-label="Main">${pages.map(p=>`<a href="${p[0]}"${p[0]===cur?' aria-current="page"':""}>${p[1]}</a>`).join("")}</nav>
@@ -31,7 +31,13 @@ function chrome(S){
    <nav class="fcol" aria-label="Pages"><small>Pages</small>${pages.map(p=>`<a href="${p[0]}">${p[1]}</a>`).join("")}</nav>
    <div class="fcol"><small>Follow</small>${links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
    <div class="fcol"><small>Contact</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a><a href="contact.html">Send us a message</a></div>
-  </div><div class="wrap fbase"><span>© ${new Date().getFullYear()} ${esc(S.teamName)} ${esc(S.teamNumber)}</span><details class="ver" id="ver"><summary>Version</summary><div class="verlist"></div></details></div></footer>`);
+  </div><div class="wrap fbase"><span>© ${new Date().getFullYear()} ${esc(S.teamName)} ${esc(S.teamNumber)}</span><span class="verwrap"><form class="vcode" hidden><input type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Code" placeholder="····"></form><details class="ver" id="ver"><summary aria-label="Version">v</summary><div class="verlist"></div></details></span></div></footer>`);
+  {const v=$("#ver"),sm=v.querySelector("summary"),fm=document.querySelector(".vcode"),ip=fm.querySelector("input");
+    const H="3688042a5b1b80b9e8a845bf41d5d65125f57101176157111a81bbff158d1605",hash=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("reapers:"+s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+    const ok=()=>sessionStorage.getItem("verok")==="1";
+    sm.addEventListener("click",e=>{if(ok())return;e.preventDefault();fm.hidden=!fm.hidden;if(!fm.hidden){ip.value="";ip.focus()}});
+    fm.addEventListener("submit",async e=>{e.preventDefault();if(await hash(ip.value)===H){sessionStorage.setItem("verok","1");fm.hidden=true;v.open=true}else{fm.classList.remove("no");void fm.offsetWidth;fm.classList.add("no");ip.value=""}});
+    ip.addEventListener("input",()=>{if(ip.value.length>=4)fm.requestSubmit()});}
   j("changelog").then(c=>{const v=$("#ver");v.querySelector("summary").textContent="v"+c.current;v.querySelector(".verlist").innerHTML=c.versions.map(x=>`<div><b>v${esc(x.version)}</b> <span>${esc(x.date)}</span><ul>${x.changes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}).catch(()=>{});
   const tb=$("#theme");const setIcon=()=>{tb.innerHTML=document.documentElement.dataset.theme==="dark"?ICON.sun:ICON.moon};setIcon();
   tb.onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;localStorage.setItem("theme",t);setIcon()};

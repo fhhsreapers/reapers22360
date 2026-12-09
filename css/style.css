@@ -177,8 +177,8 @@ footer{margin-top:clamp(60px,8vw,110px)}
 @keyframes scan{from{top:-120px}to{top:75%}}
 .marquee{overflow:hidden;padding:28px 0;white-space:nowrap}
 .marquee .track{display:inline-flex;gap:48px;will-change:transform}
-.marquee span{font:800 clamp(2.2rem,6vw,4.5rem)/1 var(--display);text-transform:uppercase;letter-spacing:-.02em;color:var(--ink)}
-.marquee span:nth-child(3n+2){color:var(--red);-webkit-text-stroke:0}
+.marquee span{font:800 clamp(1.8rem,4.6vw,3.6rem)/1 var(--display);text-transform:uppercase;letter-spacing:-.02em;color:color-mix(in srgb,var(--ink) 20%,transparent)}
+.marquee span:nth-child(3n+2){color:color-mix(in srgb,var(--red) 55%,transparent);-webkit-text-stroke:0}
 .mission .w{opacity:.28;transition:opacity .5s ease}
 .mission .w.lit{opacity:1}
 .fx-on [data-in]{opacity:0;transform:translateY(24px);transition:opacity .45s var(--ease),transform .55s var(--ease);transition-delay:var(--d,0s)}
@@ -574,3 +574,41 @@ body{position:relative}
 .tcols{align-items:stretch}
 .tcol .sh h2{white-space:nowrap;font-size:clamp(.85rem,1.6vw,1.25rem)}
 .tbridge{padding-top:28px}.tbridge .bline{top:42px}.tbridge .bend{top:22px}
+
+/* v0.38 quieter giant, interactive numbers and pillars, version code */
+.giant{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--red)!important;opacity:.9}
+.num-item,.pillar{box-shadow:none}
+.num-item{position:relative;overflow:hidden;cursor:pointer;isolation:isolate;outline:none}
+.num-item::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--red);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.num-item:hover::before,.num-item:focus-visible::before{transform:none}
+.num-item:hover,.num-item:focus-visible{border-color:var(--red);box-shadow:0 14px 28px -14px rgba(0,0,0,.6)}
+.num-item:hover span,.num-item:focus-visible span{color:#fff}
+.num-item:hover b,.num-item:focus-visible b{color:#fff}
+.num-item.pop b{animation:npop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes npop{0%{transform:scale(.86)}60%{transform:scale(1.06)}100%{transform:none}}
+a.pillar{display:block;color:inherit;text-decoration:none;padding-bottom:30px}
+.pillar .pico{width:52px;height:52px;color:var(--red-ink);margin-bottom:18px;display:block}
+.pillar .pico *{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;transform-box:fill-box;transform-origin:center}
+.pillar[data-k=sus] .g2{transform-origin:right bottom}.pillar[data-k=sus] .g3{transform-origin:left bottom}
+.pillar[data-k=sus]:hover .g2,.pillar[data-k=sus]:focus-visible .g2{transform:rotate(-14deg) scale(1.12)}
+.pillar[data-k=sus]:hover .g3,.pillar[data-k=sus]:focus-visible .g3{transform:rotate(12deg) scale(1.15)}
+.pillar[data-k=rea]:hover .r1,.pillar[data-k=rea]:focus-visible .r1{animation:ripple 1.2s ease-out infinite}
+.pillar[data-k=rea]:hover .r2,.pillar[data-k=rea]:focus-visible .r2{animation:ripple 1.2s .3s ease-out infinite}
+@keyframes ripple{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.15);opacity:0}}
+.pillar[data-k=con] path{stroke-dasharray:40;stroke-dashoffset:0}
+.pillar[data-k=con]:hover path,.pillar[data-k=con]:focus-visible path{animation:link .9s ease-out both}
+.pillar[data-k=con]:hover .l2{animation-delay:.15s}.pillar[data-k=con]:hover .l3{animation-delay:.3s}
+@keyframes link{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+.pillar .pgo{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:600;color:var(--red-ink)}
+.pillar .pgo svg{width:16px;height:16px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pillar:hover .pgo svg,.pillar:focus-visible .pgo svg{transform:translateX(6px)}
+.pillar:hover,.pillar:focus-visible{border-color:var(--red);box-shadow:0 18px 34px -18px rgba(0,0,0,.65)}
+.ver summary{border-color:transparent;opacity:.35;padding:4px 6px}.ver summary:hover{opacity:.7}
+.ver[open] summary{opacity:1}
+.vcode{display:inline-block;margin-left:6px}.vcode[hidden]{display:none}
+.vcode input{width:64px;padding:3px 8px;font:500 .8rem var(--mono);letter-spacing:.2em;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px;outline:none}
+.vcode input:focus{border-color:var(--mute)}
+.vcode.no{animation:vshake .35s}
+@keyframes vshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.verwrap{display:inline-flex;align-items:center;gap:6px}.vcode{margin-left:0}
+.num-item b{font-size:clamp(1.8rem,3.4vw,2.9rem)}
