@@ -1,6 +1,17 @@
 {
-  "current": "0.19",
+  "current": "0.20",
   "versions": [
+    {
+      "version": "0.20",
+      "date": "2026-12-08",
+      "changes": [
+        "New photos from the team Drive: Qualifier 3, NYSCI outreach, and robot build",
+        "Gallery now has filters: Qualifier 3, NYSCI, Robot build",
+        "Robot page shows the competition robot at Qualifier 3",
+        "Sharper team group photo",
+        "Home hero test video now uses Qualifier 3 photos"
+      ]
+    },
     {
       "version": "0.19",
       "date": "2026-12-08",

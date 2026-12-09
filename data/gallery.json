@@ -1,6 +1,75 @@
 {
-  "categories": [],
+  "categories": [
+    "Qualifier 3",
+    "NYSCI",
+    "Robot build"
+  ],
   "photos": [
+    {
+      "src": "images/q3-robot.jpg",
+      "caption": "",
+      "category": "Qualifier 3"
+    },
+    {
+      "src": "images/q3-team.jpg",
+      "caption": "",
+      "category": "Qualifier 3"
+    },
+    {
+      "src": "images/q3-pit.jpg",
+      "caption": "",
+      "category": "Qualifier 3"
+    },
+    {
+      "src": "images/q3-3.jpg",
+      "caption": "",
+      "category": "Qualifier 3"
+    },
+    {
+      "src": "images/q3-1.jpg",
+      "caption": "",
+      "category": "Qualifier 3"
+    },
+    {
+      "src": "images/q3-2.jpg",
+      "caption": "",
+      "category": "Qualifier 3"
+    },
+    {
+      "src": "images/q3-4.jpg",
+      "caption": "",
+      "category": "Qualifier 3"
+    },
+    {
+      "src": "images/nysci-1.jpg",
+      "caption": "",
+      "category": "NYSCI"
+    },
+    {
+      "src": "images/nysci-4.jpg",
+      "caption": "",
+      "category": "NYSCI"
+    },
+    {
+      "src": "images/nysci-2.jpg",
+      "caption": "",
+      "category": "NYSCI"
+    },
+    {
+      "src": "images/nysci-3.jpg",
+      "caption": "",
+      "category": "NYSCI"
+    },
+    {
+      "src": "images/build-1.jpg",
+      "caption": "",
+      "category": "Robot build"
+    },
+    {
+      "src": "images/build-2.jpg",
+      "caption": "",
+      "category": "Robot build"
+    },
     {
       "src": "images/award-think.jpg",
       "caption": "",
