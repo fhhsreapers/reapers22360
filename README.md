@@ -46,3 +46,6 @@ In `data/seasons.json`, each line in `"status"` is written as `"Label: value"` (
 
 ### Version number
 The footer shows the site version. Click it to see what changed in each update. The list lives in `data/changelog.json`.
+
+## GoFundMe
+Set `"gofundme"` in `data/site.json` to the full https link. Update `"gofundmeRaised"` and `"gofundmeGoal"` (plain numbers, no $ or commas) whenever the total changes, and the meter on Home and Sponsors follows. Leave the goal at 0 to show the card without a meter.

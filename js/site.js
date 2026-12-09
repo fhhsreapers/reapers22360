@@ -13,6 +13,7 @@ const ICON={
  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-9-9a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c-2 4.5-9 9-9 9z"/></svg>',
  arrow:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'};
 document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark";
 const shortDate=d=>{if(!d)return "";const [y,m]=String(d||"").split("-");const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1];return M?`${M} ${y}`:esc(d)};
@@ -22,6 +23,7 @@ function chrome(S){
     document.body.insertAdjacentHTML("afterbegin",`<header class="nav"><div class="wrap">
    <a class="brand" href="index.html"><img src="images/logo.png" alt=""><b>${esc(S.teamName)}</b><span class="num">FTC ${esc(S.teamNumber)}</span></a>
    <nav class="links" id="links" aria-label="Main">${pages.map(p=>`<a href="${p[0]}"${p[0]===cur?' aria-current="page"':""}>${p[1]}</a>`).join("")}</nav>
+   ${gfmOn(S)?`<a class="donate" href="${esc(S.gofundme)}" target="_blank" rel="noopener">${ICON.heart}<span>Donate</span></a>`:""}
    <button class="tool" id="theme" aria-label="Switch light or dark mode"></button>
    <button class="tool" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links">${ICON.menu}</button>
   </div><div class="progress" aria-hidden="true"></div></header>`);
@@ -62,8 +64,21 @@ async function heroReel(list){
     top.src=ps[n%ps.length];const go=()=>c.classList.toggle("flip");top.decode?top.decode().then(go,go):go();
     n++;turn++;new Image().src=ps[n%ps.length]},3200);
 }
+/* GoFundMe card: shows only once data/site.json has a real gofundme link.
+   gofundmeRaised and gofundmeGoal (plain numbers) turn on the progress bar. */
+const gfmOn=S=>!!(S.gofundme&&S.gofundme!=="#"&&/^https:\/\//.test(S.gofundme));
+function gfund(S){if(!gfmOn(S))return;const r=+S.gofundmeRaised||0,g=+S.gofundmeGoal||0,has=g>0;const pct=has?Math.min(100,r/g*100):0;const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+  document.querySelectorAll("[data-gfund]").forEach(box=>{box.innerHTML=`<div class="wrap"><div class="gf">
+    <div class="gf-t"><h2>Help fuel our season</h2><p>Parts, tournament fees, and outreach all run on support from people like you.</p>
+    <a class="btn gf-btn" href="${esc(S.gofundme)}" target="_blank" rel="noopener">${ICON.heart}Donate on GoFundMe</a></div>
+    ${has?`<div class="gf-m" style="--p:${pct.toFixed(2)}"><div class="gf-num"><b data-to="${r}">$0</b><span>raised of ${money(g)} goal</span></div>
+    <div class="gf-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${r}" aria-label="${money(r)} raised of ${money(g)}"><i></i><em>${Math.round(pct)}%</em></div>
+    <div class="gf-ticks" aria-hidden="true"><span>$0</span><span>${money(g/2)}</span><span>${money(g)}</span></div></div>`:""}
+  </div></div>`;box.hidden=false;
+  const m=box.querySelector(".gf-m");if(!m)return;const b=m.querySelector("b");
+  new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();m.classList.add("go");const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/1400),q=1-Math.pow(1-k,3);b.textContent=money(r*q);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.3}).observe(m)})}
 async function init(){
-  const S=await j("site");chrome(S);
+  const S=await j("site");chrome(S);gfund(S);
   document.title=`${document.title} · ${S.teamName} ${S.teamNumber}`;
   const P=document.body.dataset.page;
   try{
