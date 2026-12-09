@@ -90,9 +90,9 @@ function reveals(){
   const els=document.querySelectorAll(sel.join(","));
   // clip-path hides an element from IntersectionObserver, so clipped items are watched through a stand-in
   const owner=new Map();
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){(owner.get(e.target)||[]).forEach(t=>t.classList.add("in"));owner.delete(e.target);io.unobserve(e.target)}}),{threshold:.1,rootMargin:"0px 0px -6% 0px"});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){(owner.get(e.target)||[]).forEach(t=>t.classList.add("in"));owner.delete(e.target);io.unobserve(e.target)}}),{threshold:0,rootMargin:"0px 0px 8% 0px"});
   const watch=(el,via)=>{if(!owner.has(via)){owner.set(via,[]);io.observe(via)}owner.get(via).push(el)};
-  els.forEach(el=>{if(el.closest(".hero")||el.dataset.in!==undefined)return;el.dataset.in="";const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty("--d",Math.min(sib,6)*.07+"s");
+  els.forEach(el=>{if(el.closest(".hero")||el.dataset.in!==undefined)return;el.dataset.in="";const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty("--d",Math.min(sib,4)*.04+"s");
     const clipped=el.matches("h1,h2,.frame,img");watch(el,clipped?el.parentElement:el)});
 }
 
@@ -118,7 +118,7 @@ function marquee(){
 /* 6. Count-ups for stats */
 function counts(){
   document.querySelectorAll(".spec td.n").forEach(td=>{const raw=td.textContent,mt=raw.match(/^(\D*)([\d,]+)(.*)$/);if(!mt)return;const pre=mt[1],post=mt[3],end=+mt[2].replace(/,/g,"");if(!end)return;td.textContent=pre+"0"+post;
-    new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();const tick=n=>{const p=Math.min(1,(n-t0)/1400);td.textContent=pre+Math.round(end*(1-(1-p)**4)).toLocaleString()+post;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}).observe(td)});
+    new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();const tick=n=>{const p=Math.min(1,(n-t0)/800);td.textContent=pre+Math.round(end*(1-(1-p)**4)).toLocaleString()+post;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}).observe(td)});
 }
 
 /* 7. 3D tilt on photos, magnetic buttons */
@@ -161,7 +161,7 @@ function sizeFx(){
 function bigCounts(){
   document.querySelectorAll(".bignum").forEach(el=>{const raw=el.textContent,mt=raw.match(/^(\D*)([\d,]+)(.*)$/);if(!mt)return;const pre=mt[1],post=mt[3],end=+mt[2].replace(/,/g,"");const plain=el.hasAttribute("data-plain");const start=plain?end-40:0;
     const fmt=n=>plain?String(n):n.toLocaleString();el.textContent=pre+fmt(start)+post;
-    new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();const tick=n=>{const p=Math.min(1,(n-t0)/1500);el.textContent=pre+fmt(Math.round(start+(end-start)*(1-(1-p)**4)))+post;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},{threshold:.4}).observe(el)});
+    new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const t0=performance.now();const tick=n=>{const p=Math.min(1,(n-t0)/850);el.textContent=pre+fmt(Math.round(start+(end-start)*(1-(1-p)**4)))+post;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},{threshold:0}).observe(el)});
 }
 
 function run(){backdrop();hero();const h1=document.querySelector(".hero h1");if(h1)splitTitle(h1);const ph=document.querySelector(".head h1");if(ph)splitTitle(ph);reveals();mission();marquee();counts();tilt();scrollFx();sizeFx();bigCounts()}

@@ -68,17 +68,17 @@ async function init(){
     const [h,se]=await Promise.all([j("highlights"),j("seasons")]);
     $("#season").innerHTML=`<h2>${esc(se.current.name)}</h2><p style="color:var(--mute);margin-top:12px">${esc(se.current.game)}</p><p>${esc(se.current.summary)}</p><table class="spec">${se.current.status.map(s=>{const [a,...b]=s.split(":");return b.length?`<tr><th>${esc(a)}</th><td>${esc(b.join(":"))}</td></tr>`:`<tr><td colspan="2">${esc(s)}</td></tr>`}).join("")}</table>`;
     j("robot").then(r=>{$("#rteaser").innerHTML=r.mechanical.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join("")}).catch(()=>{});
-    if(S.podcast){const ep=S.podcast.latestEpisode;$("#hpod").textContent=S.podcast.text;const a=$("#hpodlink");if(ep&&ep.youtubeId){a.href="https://www.youtube.com/watch?v="+ep.youtubeId;a.firstChild.textContent="Watch "+ep.label+" "}else a.href=S.podcast.url}
+    if(S.podcast){const ep=S.podcast.latestEpisode;$("#hpod").textContent=S.podcast.text;const a=$("#hpodlink");if(ep&&ep.youtubeId){a.href="https://www.youtube.com/watch?v="+ep.youtubeId;a.firstChild.textContent="Watch on YouTube "}else a.href=S.podcast.url}
     $("#recent").innerHTML=h.items.slice(0,3).map(i=>logRow(i,shortDate(i.date))).join("")||empty("No highlights yet.");
   }
   if(P==="about"){const t=await j("team");const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
     if(t.groupPhoto)$("#members").insertAdjacentHTML("beforebegin",`<figure class="groupshot"><img src="${esc(t.groupPhoto)}" alt="The Reapers team"></figure>`);
     const card=m=>`<figure>${m.photo?`<img loading="lazy" src="${esc(m.photo)}" alt="${esc(m.name)}">`:`<div class="mono" aria-hidden="true">${esc(ini(m.name))}</div>`}<figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span>${m.bio?`<p>${esc(m.bio)}</p>`:""}</figcaption></figure>`;
     const isM=m=>/mentor/i.test(m.role),men=t.members.filter(isM),stu=t.members.filter(m=>!isM(m));
-    const isL=m=>/lead|captain/i.test(m.role),leads=stu.filter(isL),rest=stu.filter(m=>!isL(m));
+    const isL=m=>/lead|captain/i.test(m.role),leads=stu.filter(isL),dual=stu.filter(m=>!isL(m)&&m.role.includes("·")),rest=stu.filter(m=>!isL(m)&&!dual.includes(m));
     const G=[["Engineers","Engineer"],["Programmers","Programmer"],["Outreach","Outreach"]].map(([n,k])=>[n,rest.filter(m=>m.role.split("·")[0].trim()===k)]).filter(g=>g[1].length);
     const other=rest.filter(m=>!G.some(g=>g[1].includes(m)));if(other.length)G.push(["Members",other]);
-    $("#members").innerHTML=(men.length?`<div class="sh tc"><h2>Mentors</h2></div><div class="roster ctr">${men.map(card).join("")}</div>`:"")+(leads.length?`<div class="sh tc" style="margin-top:72px"><h2>Captain and leads</h2></div><div class="roster ctr">${leads.map(card).join("")}</div>`:"")+(G.length?`<div class="tcols" style="--n:${G.length}">${G.map(g=>`<div class="tcol"><div class="sh tc"><h2>${esc(g[0])}</h2></div><div class="roster stack">${g[1].map(card).join("")}</div></div>`).join("")}</div>`:"")}
+    $("#members").innerHTML=(men.length?`<div class="sh tc"><h2>Mentors</h2></div><div class="roster ctr">${men.map(card).join("")}</div>`:"")+(leads.length?`<div class="sh tc" style="margin-top:72px"><h2>Captain and leads</h2></div><div class="roster ctr">${leads.map(card).join("")}</div>`:"")+(G.length?`<div class="tcols" style="--n:${G.length}">${G.map(g=>`<div class="tcol"><div class="sh tc"><h2>${esc(g[0])}</h2></div><div class="roster stack">${g[1].map(card).join("")}</div></div>`).join("")}</div>`:"")+(dual.length?`<div class="tbridge"><div class="bline" aria-hidden="true"></div><span class="bend l" aria-hidden="true">Engineers</span><span class="bend r" aria-hidden="true">Outreach</span><span class="btag">On two teams</span><div class="roster">${dual.map(card).join("")}</div></div>`:"")}
   if(P==="robot"){const r=await j("robot");$("#rname").textContent=r.name;$("#rintro").textContent=r.intro;$("#rphoto").src=ph(r.photo);$("#rphoto").alt=r.name;
     await portfolio().catch(e=>console.error(e));
     $("#iter").innerHTML=r.iterations.map(i=>`<tr><td>${esc(i.version)}</td><td>${esc(i.text)}</td></tr>`).join("");

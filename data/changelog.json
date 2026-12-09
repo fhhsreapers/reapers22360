@@ -1,6 +1,16 @@
 {
-  "current": "0.36",
+  "current": "0.37",
   "versions": [
+    {
+      "version": "0.37",
+      "date": "2026-12-09",
+      "changes": [
+        "Team page: dividers between Engineers, Programmers and Outreach, Natasha shown on a bridge between Engineers and Outreach",
+        "Home banner text is solid so it reads in dark mode",
+        "Scroll animations and number count ups start sooner and finish faster",
+        "Podcast buttons say Watch on YouTube"
+      ]
+    },
     {
       "version": "0.36",
       "date": "2026-12-08",
