@@ -124,9 +124,6 @@ function counts(){
 /* 7. 3D tilt on photos, magnetic buttons */
 function tilt(){
   if(!fine)return;
-  document.querySelectorAll(".frame,.gal button,.roster img").forEach(el=>{el.classList.add("tilt");
-    el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();const px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${px*8}deg) rotateX(${-py*8}deg) scale(1.02)`});
-    el.addEventListener("pointerleave",()=>el.style.transform="")});
   document.querySelectorAll(".btn").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener("pointerleave",()=>b.style.transform="")});
 }
 
@@ -145,7 +142,7 @@ function onSmooth(fn){smooth.fns.push(fn);fn(smooth.y,0);if(!smooth.bound){smoot
   addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick)}}
 function scrollFx(){
   const hero=document.querySelector(".hero"),hw=hero&&hero.querySelector(".wrap"),badge=hero&&hero.querySelector(".badge");
-  const par=[...document.querySelectorAll(".frame img,.log img")];par.forEach(i=>i.classList.add("par"));
+  const par=[];
   onSmooth((y,off)=>{const vh=innerHeight;
     if(hw&&y<vh*1.2){const k=Math.min(1,y/vh);hw.style.transform=`translate3d(0,${y*.35}px,0)`;hw.style.opacity=Math.max(0,1-k*1.1);if(badge)badge.style.transform=`rotate(${y*.08}deg)`}
     for(const i of par){const r=i.parentElement.getBoundingClientRect();const top=r.top+off;if(top+r.height<0||top>vh)continue;const c=(top+r.height/2-vh/2)/vh;i.style.transform=`translate3d(0,${c*-40}px,0) scale(1.12)`}});

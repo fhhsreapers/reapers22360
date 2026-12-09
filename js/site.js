@@ -48,7 +48,7 @@ async function init(){
   const P=document.body.dataset.page;
   try{
   if(P==="home"){
-    if(S.heroVideo)$(".hero").insertAdjacentHTML("afterbegin",`<video autoplay muted loop playsinline poster="${esc(S.heroPoster)}"><source src="${esc(S.heroVideo)}" type="video/mp4"></video>`);
+    if(S.heroVideo)$(".hero").classList.add("has-video"),$(".hero").insertAdjacentHTML("afterbegin",`<video autoplay muted loop playsinline poster="${esc(S.heroPoster)}"><source src="${esc(S.heroVideo)}" type="video/mp4"></video>`);
     $("#lede").textContent=S.tagline;if(S.heroPoster)$("#heroPhoto").style.backgroundImage=`url("${S.heroPoster}")`;$("#mission").textContent=S.mission;$("#teamPhoto").src=ph(S.teamPhoto);
     const [h,se]=await Promise.all([j("highlights"),j("seasons")]);
     $("#season").innerHTML=`<h2>${esc(se.current.name)}</h2><p style="color:var(--mute);margin-top:12px">${esc(se.current.game)}</p><p>${esc(se.current.summary)}</p><table class="spec">${se.current.status.map(s=>{const [a,...b]=s.split(":");return b.length?`<tr><th>${esc(a)}</th><td>${esc(b.join(":"))}</td></tr>`:`<tr><td colspan="2">${esc(s)}</td></tr>`}).join("")}</table>`;
@@ -100,7 +100,9 @@ function contact(S){const f=$("#cform"),m=$("#msg"),btn=f.querySelector("button"
     let url,body,headers={Accept:"application/json"};const subj="Website message from "+f.name.value;
     if(S.web3formsKey){url="https://api.web3forms.com/submit";headers["Content-Type"]="application/json";body=JSON.stringify({access_key:S.web3formsKey,subject:subj,from_name:"Reapers website",name:f.name.value,email:f.email.value,message:f.message.value})}
     else if(S.formspreeId){url="https://formspree.io/f/"+S.formspreeId;body=new FormData(f);body.delete("website");body.append("_subject",subj)}
-    else{url="https://formsubmit.co/ajax/"+S.email;body=new FormData(f);body.delete("website");body.append("_subject",subj);body.append("_template","table");body.append("_captcha","false")}
+    else{/* no sending service set up yet: open the visitor's email app right away instead of waiting on a service that may be down */
+      location.href=`mailto:${S.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(f.message.value+"\n\nFrom: "+f.name.value+"\nReply to: "+f.email.value)}`;
+      m.textContent="Opening your email app with the message filled in. Just press send there.";return}
     btn.disabled=true;btn.firstChild.textContent="Sending… ";m.textContent="";
     try{const ac=new AbortController();const to=setTimeout(()=>ac.abort(),12000);const r=await fetch(url,{method:"POST",headers,body,signal:ac.signal});clearTimeout(to);const d=await r.json().catch(()=>({}));
       if(/activat/i.test(d.message||"")){m.textContent="Almost there: the team inbox just got a one time activation email. Once someone clicks it, messages will go through.";return}

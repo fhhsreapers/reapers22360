@@ -1,4 +1,4 @@
-@import url("fonts.css?v=1796779871");
+@import url("fonts.css?v=1796781078");
 :root{
   --paper:#050506;--sheet:#0c0d0f;--ink:#eef0f2;--mute:#a3a8b1;--hair:#212329;--line:#33363e;
   --red:#b3101e;--red-ink:#ff5363;--on-red:#fff;--grid:rgba(227,38,58,.13);
@@ -345,3 +345,18 @@ body{position:relative}
 .yt .pbtn svg{width:32px;height:32px;margin-left:4px}
 .yt .ytplay:hover .pbtn{transform:scale(1.1)}
 .yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+
+/* v0.21: photos never clip or move */
+.frame{overflow:hidden}
+.frame img,.log img,.groupshot img{transform:none!important}
+#teamPhoto{aspect-ratio:3/2;object-position:center 40%}
+.frame figcaption{position:relative;z-index:1;background:var(--sheet)}
+.log li{overflow:visible}
+.frame:hover{box-shadow:none}
+.gal button:hover img{transform:none}
+
+/* when the hero has a video, keep effects out of its way */
+.hero.has-video .aurora{display:none}
+.hero.has-video canvas{opacity:.35}
+.hero.has-video .shade{background:linear-gradient(180deg,rgba(3,3,4,.25) 0%,rgba(3,3,4,.05) 45%,rgba(3,3,4,.85) 100%)}
+.hero.has-video::after{height:22%}

@@ -1,6 +1,15 @@
 {
-  "current": "0.20",
+  "current": "0.21",
   "versions": [
+    {
+      "version": "0.21",
+      "date": "2026-12-08",
+      "changes": [
+        "Photos no longer clip or move around, and no more tilt when you hover over them",
+        "Contact form opens your email app right away (until the sending key is added) instead of hanging",
+        "Home hero cleared and ready for the real video, with effects that tone down when a video is there"
+      ]
+    },
     {
       "version": "0.20",
       "date": "2026-12-08",
