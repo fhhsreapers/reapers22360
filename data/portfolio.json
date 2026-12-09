@@ -1,0 +1,72 @@
+{
+  "overview": {
+    "image": "images/eng/overview.jpg",
+    "parts": [
+      {"name": "Turret shooter V1.51", "x": 58, "y": 24, "text": ["Designed a rotating turret shooter powered by a 2 servo system.", "The turret allows the robot to adjust its shooting direction while maintaining a stable and consistent launching mechanism."]},
+      {"name": "Intake", "x": 62, "y": 58, "text": ["Designed a roller based intake system to collect pollen from the field and guide it into the robot.", "Multiple rotating rollers help pull the pollen inward and transfer it toward the shooter for scoring."]},
+      {"name": "Chassis", "x": 22, "y": 46, "text": ["Serves as the main structural framework, connecting and supporting the robot's mechanical components.", "Provides mounting points for the intake, turret, drivetrain, and electronics.", "Designed to maintain structural stability while keeping components securely integrated."]}
+    ]
+  },
+  "subsystems": [
+    {"name": "Turret", "image": "images/eng/sub-turret.jpg", "points": ["A rotating turret mechanism using a gear driven system to allow the shooter to aim in multiple directions across the field.", "Gusseted angle mounts were incorporated into the design to provide additional structural support and reduce the risk of breakage."]},
+    {"name": "Intake", "image": "images/eng/sub-intake.jpg", "points": ["A multi roller intake system to efficiently collect pollen from the field and transfer it into the robot.", "The intake uses multiple rotating rollers powered by a motor and belt system to pull pollen inward and guide it to the turret.", "The intake also provides structural integrity between the two sides of the robot by connecting and supporting the chassis."]},
+    {"name": "Drivetrain", "image": "images/eng/sub-drive.jpg", "points": ["A system of components that transfers power from a motor to the drive wheels, allowing the robot to move.", "Integrated into the chassis to maintain stability and support the robot during movement."]}
+  ],
+  "timeline": [
+    {"date": "2026-09-09", "image": "images/eng/d0909.jpg", "text": "Established the initial drivetrain layout, positioning the motors and wheels to create a functional drive system."},
+    {"date": "2026-09-11", "image": "images/eng/d0911.jpg", "text": "Modified the side plates to provide better structural support and alignment for the drivetrain components."},
+    {"date": "2026-09-13", "image": "images/eng/d0913.jpg", "text": "Finalized the drivetrain assembly, refining the component placement and preparing it for integration into the robot chassis."},
+    {"date": "2026-09-14", "image": "images/eng/d0914.jpg", "text": "Combined the chassis, drivetrain, and mechanical components into one assembly to check component placement and overall fit."},
+    {"date": "2026-09-16", "image": "images/eng/d0916.jpg", "text": "Developed the turret mechanism, focusing on the hood angle and ball compression system while keeping the assembly compact."},
+    {"date": "2026-09-18", "image": "images/eng/d0918.jpg", "text": "Adjusted the turret's flywheel and roller placement to improve component spacing and fit."},
+    {"date": "2026-09-20", "image": "images/eng/d0920.jpg", "text": "Designed a top plate to provide a stable mounting surface for the turret and support its integration into the chassis."},
+    {"date": "2026-09-22", "image": "images/eng/d0922.jpg", "text": "Created a preliminary intake ramp to guide game elements into the robot, establishing a base design for future refinement."},
+    {"date": "2026-09-24", "image": "images/eng/d0924.jpg", "text": "Designed the intake using multiple rotating rollers to collect game elements and guide them into the robot. Additional rollers were incorporated to increase contact with the game elements and create a more consistent intake process."},
+    {"date": "2026-09-26", "image": "images/eng/d0926.jpg", "text": "Modified the turret structure to improve support for the shooter and its surrounding components."},
+    {"date": "2026-09-28", "image": "images/eng/d0928.jpg", "text": "Refined the turret mounting layout to improve component alignment and simplify assembly."},
+    {"date": "2026-09-30", "image": "images/eng/d0930.jpg", "text": "Updated the turret's rotating assembly and mounting geometry to improve clearance between components."},
+    {"date": "2026-10-02", "image": "images/eng/d1002.jpg", "text": "Redesigned the intake ramp with a revised shape to better guide game elements toward the intake rollers."},
+    {"date": "2026-10-04", "image": "images/eng/d1004.jpg", "text": "Integrated the intake roller system into the chassis to establish the path for collecting and transferring game elements."},
+    {"date": "2026-10-07", "image": "images/eng/d1007.jpg", "text": "Changed the wheel belt ratio from 24t:16t to 24t:24t to increase speed but sacrifice torque."},
+    {"date": "2026-10-11", "image": "images/eng/d1011.jpg", "text": "Designed separate shooter components for Nectar and Pollen as part of Robot Iteration 2, transitioning from the original single turret design to a two turret configuration."},
+    {"date": "2026-10-15", "image": "images/eng/d1015.jpg", "text": "Added gusseted angle mounts to the turret to mount the Limelight instead of relying on the mount being fully 3D printed."},
+    {"date": "2026-10-17", "image": "images/eng/d1017.jpg", "text": "Used 2 servos instead of 1 motor to spin the turret for precise accuracy and speed, saving 1 motor."},
+    {"date": "2026-10-19", "image": "images/eng/d1019.jpg", "text": "Mounted the midtake ramp, using 192mm REX standoffs to add structure and hold the robot together."},
+    {"date": "2026-10-21", "image": "images/eng/d1021.jpg", "text": "Added mounting space for the Expansion Hub and other electronics, organizing the robot's control components within the chassis."},
+    {"date": "2026-10-24", "image": "images/eng/d1024.jpg", "text": "Refined the turret hood, flywheel mounting, and support components to improve fit and integration with the rotating base."},
+    {"date": "2026-10-27", "image": "images/eng/d1027.jpg", "text": "Refined the turret's servo driven rotation system to improve positioning and maintain a compact mounting arrangement."},
+    {"date": "2026-11-02", "image": "images/eng/d1102.jpg", "text": "Completed the first full robot assembly (V1), featuring a single turret focused on scoring Pollen rather than Nectar."},
+    {"date": "2026-11-03", "image": "images/eng/d1103.jpg", "tag": "Real build", "text": "Physically made V1 of the robot based on our CAD designs. We began putting together the chassis and attaching the different mechanisms, including the intake and upper assembly. This allowed us to see how our designs translated into a physical build and identify areas that needed adjustments. We also began evaluating the placement of components to ensure everything fit together properly and functioned as intended."},
+    {"date": "2026-11-15", "image": "images/eng/d1115.jpg", "tag": "Real build", "text": "Developed Robot V1.5 by refining the physical assembly of V1. We adjusted the component placement and improved the integration of the chassis, intake, and turret. This version allowed us to address issues found during the initial build and improve the robot's overall fit and functionality before finalizing the competition design."},
+    {"date": "2026-11-28", "image": "images/eng/d1128.jpg", "tag": "Final design", "text": "Completed the final robot design for competition by incorporating the improvements made throughout the design process. We integrated the updated turret, intake, and chassis into one complete assembly. This allowed us to finalize the robot's configuration and prepare it for competition testing."}
+  ],
+  "shooter": {
+    "image": "images/eng/shooter-arc.jpg",
+    "note": "Size of arcs not to scale.",
+    "pros": ["Our shooter has many key advantages that make it stand out. It prominently only uses one motor.", "Due to the hard motor limitation placed on FTC robots, saving one motor on the shooter grants the freedom to repurpose the motor, further increasing our efficiency.", "With one motor the shooter is rigid, consistent, accurate, and just as effective as many two motor outtake designs."],
+    "versions": [
+      {"name": "V1.51", "image": "images/eng/sv1.jpg", "text": "The first turret iteration used a dual wheel shooter design. However, the initial setup lacked sufficient structural support and required further refinement to improve its overall stability."},
+      {"name": "V2", "image": "images/eng/sv2.jpg", "text": "After redesigning the mounting structure and gear system, the second iteration provided a more compact and integrated assembly. The updated design improved component placement and support."},
+      {"name": "V3", "image": "images/eng/sv3.jpg", "text": "The final iteration incorporated an orange hood and refined gear placement, creating a more integrated shooter assembly. These changes helped improve the overall organization and functionality of the turret."}
+    ]
+  },
+  "physics": {
+    "question": "How much of the flywheel's energy is transferred to the ball, and can we increase compression to transfer more?",
+    "steps": [
+      {"title": "Find rotational speed of the 72mm Rhino flywheel", "given": ["Revolutions per minute of attached motor: 6000 rpm (source: goBILDA)"], "math": ["6000 rpm × (1 minute / 60 seconds) = 100 rev/s", "ω = 100 rev/s × 2π = 200π rad/s"]},
+      {"title": "Find energy of the 72mm Rhino flywheel", "given": ["Radius of flywheel: 36mm = 0.036 m (source: goBILDA)", "Weight of flywheel + goBILDA wheel: about 580 g = 0.58 kg (source: goBILDA and scale)"], "math": ["KE_rot = ½ I ω²,  I = ½ m r²", "KE_rot = (½)(½)(0.58 kg)(0.036 m)²(200π rad/s)²", "KE_rot = 71.19 J"]},
+      {"title": "Find translational energy of the artifact", "given": ["Maximum height of artifact relative to floor: about 1.8 m at minimum hood angle of 25° (source: testing and video review)", "Height of outtake above ground: 0.285 m (source: CAD measurement of robot)", "Acceleration due to gravity: 9.81 m/s²"], "math": ["Vertical speed: v² = 0² + 2(9.81)(1.7 − 0.285),  v² = 27.76,  v = 5.29 m/s", "Horizontal: Vx = Vy tan(25°) = 5.29 tan(25°) = 2.47 m/s", "Speed: (5.29)² + (2.47)² = c²,  c² = 34.09,  c = 5.84 m/s", "KE = ½ m v² = ½(0.075)(5.84)² = 1.28 J"]},
+      {"title": "Find rotational energy of the artifact", "given": ["Rotational speed of artifact: 8 rev/s (source: video review)", "Moment of inertia of a thin hollow sphere of uniform density: I = ⅔ m r²"], "math": ["ω = 8 rev/s × 2π = 16π rad/s", "KE_rot = (½)(⅔)(0.075)(0.0635)²(16π)²", "KE_rot = 0.25 J", "Total energy of artifact: 1.28 + 0.25 = 1.53 J"]}
+    ],
+    "flywheel": 71.19,
+    "ball": 1.53,
+    "efficiency": 2.15,
+    "launch": {"angle": 25, "vy": 5.29, "vx": 2.47, "y0": 0.285},
+    "conclusion": "Only a small portion of the flywheel's energy is transferred to the ball, even in an ideal scenario. Some energy is lost to air resistance, heat, sound, chassis flex, and ball slip. The flywheel's quick recovery time shows we have room to increase compression, allowing us to shoot multiple balls consistently in a short time. Testing confirmed this. We'll use this data to further tune and program our robot. To improve accuracy with changing hood angles (25° to 50°), we can plot distance and height, then create a function to calculate the ball's energy at each angle."
+  },
+  "control": [
+    {"title": "What we currently have", "image": "images/eng/field.jpg", "text": "For the TeleOp period, we are planning on working with our teammates to score as many points as we can in the designated time period by having a shooter that can shoot more than one artifact at a time. We set up a PIDF system that controls the velocity of our 6000 rpm motor to shoot more consistently. For endgame, we plan to park in the parking zone to earn additional points."},
+    {"title": "PIDF revision", "image": "images/eng/pidf.jpg", "text": "For our first iteration of Lil' Grim, we discovered the lengthy mandatory delay between each shot from the rpm loss. With the new addition of a flywheel, we combined both feedforward and feedback to ensure the velocity is kept constant instead of over and undershooting."},
+    {"title": "Odometry", "image": "images/eng/odo.jpg", "text": "For the 30 second autonomous mode, we aim for at least a twelve point lead to give an advantage for the match. With the new current design, we can do so regardless of our alliance team's bot design, allowing us to score from both close and far range. We will use similar odometry from previous iterations of the bot, however, combined with the new rotating turret for faster speeds of scoring."}
+  ]
+}

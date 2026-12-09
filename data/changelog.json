@@ -1,6 +1,14 @@
 {
-  "current": "0.27",
+  "current": "0.28",
   "versions": [
+    {
+      "version": "0.28",
+      "date": "2026-12-08",
+      "changes": [
+        "New interactive engineering portfolio on the Robot page: clickable robot overview, subsystem tabs, a playable design process timeline, shooter versions, physics breakdown, and control",
+        "Removed the small captions under photos"
+      ]
+    },
     {
       "version": "0.27",
       "date": "2026-12-08",

@@ -62,13 +62,13 @@ async function init(){
     const isM=m=>/mentor/i.test(m.role),men=t.members.filter(isM),stu=t.members.filter(m=>!isM(m));
     $("#members").innerHTML=(men.length?`<div class="sh"><h2>Mentors</h2></div><div class="roster">${men.map(card).join("")}</div>`:"")+`<div class="sh" style="margin-top:72px"><h2>Students</h2></div><div class="roster">${stu.map(card).join("")}</div>`}
   if(P==="robot"){const r=await j("robot");$("#rname").textContent=r.name;$("#rintro").textContent=r.intro;$("#rphoto").src=ph(r.photo);$("#rphoto").alt=r.name;
-    $("#cad").innerHTML=r.cad.map(c=>`<figure class="frame" style="margin:0"><img loading="lazy" src="${esc(c.photo)}" alt="${esc(c.caption)}"><figcaption><span>${esc(c.caption)}</span></figcaption></figure>`).join("");
+    await portfolio().catch(e=>console.error(e));
     $("#iter").innerHTML=r.iterations.map(i=>`<tr><td>${esc(i.version)}</td><td>${esc(i.text)}</td></tr>`).join("");
     $("#mech").innerHTML=r.mechanical.map(x=>`<tr><td>${esc(x)}</td></tr>`).join("");$("#prog").innerHTML=r.programming.map(x=>`<tr><td>${esc(x)}</td></tr>`).join("")}
   if(P==="outreach"){const d=await j("outreach");$("#stats").innerHTML=`<caption>Season impact</caption>`+d.stats.map(s=>`<tr><th>${esc(s.label)}</th><td class="n">${esc(typeof s.value==="number"?s.value.toLocaleString():s.value)}</td></tr>`).join("");
     if(S.podcast){const ep=S.podcast.latestEpisode;$("#podtext").textContent=S.podcast.text;$("#podlink").href=S.podcast.url;$("#podimg").src=ph(S.podcast.photo);
       if(ep&&ep.youtubeId){const id=encodeURIComponent(ep.youtubeId),fig=$("#podimg").closest("figure");
-        fig.outerHTML=`<figure class="frame yt" style="margin:0"><button type="button" class="ytplay" aria-label="Play ${esc(S.podcast.name)}, ${esc(ep.label)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" onerror="this.style.visibility='hidden'"><span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button><figcaption><span>${esc(S.podcast.name)}</span><span>${esc(ep.label)}</span></figcaption></figure>`;
+        fig.outerHTML=`<figure class="frame yt" style="margin:0"><button type="button" class="ytplay" aria-label="Play ${esc(S.podcast.name)}, ${esc(ep.label)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" onerror="this.style.visibility='hidden'"><span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></figure>`;
         $(".ytplay").addEventListener("click",e=>{const b=e.currentTarget;b.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(S.podcast.name)}, ${esc(ep.label)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`})}}
     $("#events").innerHTML=d.events.map(e=>logRow(e,shortDate(e.date))).join("")||empty("No events logged yet.")}
   if(P==="awards"){const a=await j("awards");$("#awards").innerHTML=a.awards.map(x=>logRow(x,esc(x.season))).join("")||empty("No results logged yet.")}
@@ -116,3 +116,73 @@ function contact(S){const f=$("#cform"),m=$("#msg"),btn=f.querySelector("button"
       m.insertAdjacentHTML("afterend",`<p id="mailfb"><a class="btn line" href="${href}">Email ${esc(S.email)}</a></p>`)}
     finally{btn.disabled=false;btn.firstChild.textContent="Send message "}}}
 init();
+
+/* Engineering portfolio (robot page). Content lives in data/portfolio.json */
+async function portfolio(){const d=await j("portfolio");
+  const pressed=(list,i)=>list.forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));
+  const swap=(el,html)=>{el.classList.remove("pf-show");void el.offsetWidth;el.innerHTML=html;el.classList.add("pf-show")};
+  /* Overview with hotspots */
+  const o=d.overview,ov=$("#pfOverview");
+  ov.innerHTML=`<div class="ov pf-card"><div class="ov-img pf-white"><img src="${esc(o.image)}" alt="Lil' Grim, full CAD model">${o.parts.map((p,i)=>`<button type="button" class="hot" data-i="${i}" style="left:${p.x}%;top:${p.y}%" aria-label="${esc(p.name)}"><span>${i+1}</span></button>`).join("")}</div>
+    <div class="ov-side"><div class="pills">${o.parts.map((p,i)=>`<button type="button" data-i="${i}"><b>${i+1}</b> ${esc(p.name)}</button>`).join("")}</div><div class="ov-panel pf-show" aria-live="polite"></div></div></div>`;
+  const ovb=[...ov.querySelectorAll("[data-i]")],ovp=ov.querySelector(".ov-panel");
+  const ovSet=i=>{pressed(ovb,i);const p=o.parts[i];swap(ovp,`<h3>${esc(p.name)}</h3>${p.text.map(t=>`<p>${esc(t)}</p>`).join("")}`)};
+  ov.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)ovSet(+b.dataset.i)});ovSet(0);
+  /* Subsystems tabs */
+  const sb=$("#pfSubs");
+  sb.innerHTML=`<div class="pf-card"><div class="pills big" role="tablist">${d.subsystems.map((s,i)=>`<button type="button" role="tab" data-i="${i}">${esc(s.name)}</button>`).join("")}</div><div class="sub pf-show"></div></div>`;
+  const sbb=[...sb.querySelectorAll("[data-i]")],sbp=sb.querySelector(".sub");
+  const sbSet=i=>{pressed(sbb,i);const s=d.subsystems[i];swap(sbp,`<div><h3>${esc(s.name)}</h3><ul class="pf-list">${s.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div><figure class="pf-white"><img src="${esc(s.image)}" alt="${esc(s.name)} CAD"></figure>`)};
+  sb.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)sbSet(+b.dataset.i)});sbSet(0);
+  d.subsystems.forEach(s=>{new Image().src=s.image});
+  /* Design process timeline */
+  const T=d.timeline,tl=$("#pfTimeline"),M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const dt=s=>{const [y,m,dd]=s.split("-").map(Number);return{y,m,d:dd,long:`${M[m-1]} ${dd}, ${y}`,short:`${M[m-1].slice(0,3)} ${dd}`}};
+  let lastM=0;
+  tl.innerHTML=`<div class="tl pf-card" tabindex="0" aria-label="Design process timeline. Use left and right arrow keys."><div class="tl-stage"><figure class="tl-img pf-white"><img alt=""></figure><div class="tl-text"><div class="tl-meta"><span class="tl-n"></span><span class="tl-tag"></span></div><h3 class="tl-date"></h3><p class="tl-p"></p>
+    <div class="tl-ctrl"><button type="button" class="tool tl-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="tool tl-play" aria-label="Play"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path class="ic" d="M8 5v14l11-7z"/></svg></button><button type="button" class="tool tl-next" aria-label="Next step"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
+    <div class="tl-bar"><i></i></div><div class="tl-rail"><ol class="tl-track">${T.map((t,i)=>{const x=dt(t.date);const lab=x.m!==lastM?`<em>${M[x.m-1]}</em>`:"";lastM=x.m;return`<li>${lab}<button type="button" data-i="${i}" aria-label="${esc(x.long)}">${esc(x.short)}</button></li>`}).join("")}</ol></div></div>`;
+  const box=tl.querySelector(".tl"),stage=tl.querySelector(".tl-stage"),img=tl.querySelector(".tl-img img"),rail=tl.querySelector(".tl-rail"),chips=[...tl.querySelectorAll(".tl-track button")],bar=tl.querySelector(".tl-bar i"),play=tl.querySelector(".tl-play");
+  let cur=-1,timer=0,dir=1;
+  const go=(i,user)=>{i=(i+T.length)%T.length;if(i===cur)return;dir=i>cur?1:-1;cur=i;if(user)stop();const t=T[i],x=dt(t.date);
+    stage.style.setProperty("--dir",dir);stage.classList.remove("pf-show");void stage.offsetWidth;
+    img.src=t.image;img.alt=`Design process, ${x.long}`;tl.querySelector(".tl-n").textContent=`${String(i+1).padStart(2,"0")} / ${T.length}`;
+    const tg=tl.querySelector(".tl-tag");tg.textContent=t.tag||"CAD";tg.classList.toggle("real",!!t.tag);
+    tl.querySelector(".tl-date").textContent=x.long;tl.querySelector(".tl-p").textContent=t.text;stage.classList.add("pf-show");
+    chips.forEach((c,k)=>{c.setAttribute("aria-pressed",k===i);c.classList.toggle("past",k<i)});bar.style.transform=`scaleX(${(i+1)/T.length})`;
+    const c=chips[i];rail.scrollTo({left:c.offsetLeft-rail.clientWidth/2+c.offsetWidth/2,behavior:"smooth"});
+    if(T[i+1])new Image().src=T[i+1].image};
+  const stop=()=>{clearInterval(timer);timer=0;play.setAttribute("aria-label","Play");play.querySelector(".ic").setAttribute("d","M8 5v14l11-7z");box.classList.remove("playing")};
+  const start=()=>{timer=setInterval(()=>go(cur+1),4200);play.setAttribute("aria-label","Pause");play.querySelector(".ic").setAttribute("d","M7 5h4v14H7zM13 5h4v14h-4z");box.classList.add("playing")};
+  play.onclick=()=>timer?stop():start();
+  tl.querySelector(".tl-prev").onclick=()=>go(cur-1,1);tl.querySelector(".tl-next").onclick=()=>go(cur+1,1);
+  rail.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i,1)});
+  box.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(cur+1,1)}if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1,1)}});
+  let sx=null;stage.addEventListener("pointerdown",e=>{sx=e.clientX});stage.addEventListener("pointerup",e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40)go(cur+(e.clientX<sx?1:-1),1);sx=null});
+  new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&timer)stop()}),{threshold:0}).observe(box);
+  go(0);
+  /* Shooter */
+  const sh=d.shooter,sv=$("#pfShooter"),vc=["#e0192b","#3b4fd8","#22a35a"];
+  sv.innerHTML=`<div class="two pf-gap"><figure class="pf-white pf-card arc"><img src="${esc(sh.image)}" alt="Current shooter with launch arcs"><span class="chip">${esc(sh.note)}</span></figure><div class="pf-card pf-pad"><h3>Pros</h3><ul class="pf-list">${sh.pros.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></div>
+    <div class="pf-card ver"><div class="ver-head"><h3>Comparison</h3><div class="pills">${sh.versions.map((v,i)=>`<button type="button" data-i="${i}" style="--vc:${vc[i%3]}">${esc(v.name)}</button>`).join("")}</div></div><div class="sub pf-show"></div></div>`;
+  const vb=[...sv.querySelectorAll(".ver [data-i]")],vp=sv.querySelector(".ver .sub");
+  const vSet=i=>{pressed(vb,i);const v=sh.versions[i];swap(vp,`<div><span class="vbadge" style="--vc:${vc[i%3]}">${esc(v.name)}</span><p>${esc(v.text)}</p></div><figure class="pf-white"><img src="${esc(v.image)}" alt="Shooter ${esc(v.name)} CAD"></figure>`)};
+  sv.addEventListener("click",e=>{const b=e.target.closest(".ver [data-i]");if(b)vSet(+b.dataset.i)});vSet(0);sh.versions.forEach(v=>{new Image().src=v.image});
+  /* Physics */
+  const ph=d.physics,pv=$("#pfPhysics"),L=ph.launch,g=9.81;
+  const tEnd=(L.vy+Math.sqrt(L.vy*L.vy+2*g*L.y0))/g,xEnd=L.vx*tEnd,apex=L.y0+L.vy*L.vy/(2*g);
+  const W=320,H=190,sx2=W/(xEnd*1.08),sy=(H-30)/(apex*1.15),P=t=>[14+L.vx*t*sx2,H-14-(L.y0+L.vy*t-g*t*t/2)*sy];
+  let path="";for(let k=0;k<=40;k++){const [x,y]=P(tEnd*k/40);path+=(k?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}
+  const [ax,ay]=P(L.vy/g),[ox,oy]=P(0);
+  pv.innerHTML=`<div class="pf-card pf-pad rq"><span class="kick">Research question</span><p>${esc(ph.question)}</p></div>
+    <div class="two pf-gap"><div class="steps">${ph.steps.map((s,i)=>`<details class="pf-card step"${i?"":" open"}><summary><b>${i+1}</b>${esc(s.title)}</summary><div class="step-body"><ul class="given">${s.given.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><div class="math">${s.math.map(t=>`<div>${esc(t)}</div>`).join("")}</div></div></details>`).join("")}</div>
+    <div class="pf-gap-col"><div class="pf-card pf-pad energy"><span class="kick">Where the energy goes</span><div class="eb"><span>Flywheel</span><div class="track"><i style="--w:1"></i></div><b>${ph.flywheel} J</b></div><div class="eb"><span>Artifact</span><div class="track"><i class="ball" style="--w:${ph.ball/ph.flywheel}"></i></div><b>${ph.ball} J</b></div><div class="eff"><b data-eff="${ph.efficiency}">0.00%</b><span>of the flywheel's energy reaches the ball</span></div></div>
+    <div class="pf-card pf-pad launch"><div class="ver-head"><span class="kick">The ${L.angle}° shot</span><button type="button" class="btn line lbtn">Launch</button></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Path of the ball from the outtake to the apex at about ${apex.toFixed(1)} meters"><line x1="0" y1="${H-14}" x2="${W}" y2="${H-14}" class="gl"/><path d="${path}" class="arcp"/><line x1="${ox}" y1="${H-14}" x2="${ox}" y2="${oy}" class="dim"/><line x1="${ax}" y1="${H-14}" x2="${ax}" y2="${ay}" class="dim"/><text x="${ax+6}" y="${ay+4}">apex ${apex.toFixed(1)} m</text><text x="${ox+6}" y="${oy+4}">${L.y0} m</text><circle r="7" class="lball" cx="${ox}" cy="${oy}"/></svg><p class="small">Path drawn from the numbers in step 3 (${L.vy} m/s up, ${L.vx} m/s across), without air resistance.</p></div></div></div>
+    <div class="pf-card pf-pad"><h3>Conclusion</h3><p>${esc(ph.conclusion)}</p></div>`;
+  const ballEl=pv.querySelector(".lball"),en=pv.querySelector(".energy");
+  const launch=()=>{const t0=performance.now(),dur=tEnd*1000*1.6;const f=n=>{const k=Math.min((n-t0)/dur,1),[x,y]=P(tEnd*k);ballEl.setAttribute("cx",x);ballEl.setAttribute("cy",y);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  pv.querySelector(".lbtn").onclick=launch;
+  new IntersectionObserver((es,io)=>es.forEach(e=>{if(!e.isIntersecting)return;io.disconnect();en.classList.add("go");const b=en.querySelector("[data-eff]"),v=+b.dataset.eff,t0=performance.now();const f=n=>{const k=Math.min((n-t0)/1400,1),e2=1-Math.pow(1-k,3);b.textContent=(v*e2).toFixed(2)+"%";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(launch,500)}),{threshold:.4}).observe(en);
+  /* Control */
+  $("#pfControl").innerHTML=`<div class="ctl">${d.control.map(c=>`<article class="pf-card"><figure class="${/field/.test(c.image)?"dark":"pf-white"}"><img loading="lazy" src="${esc(c.image)}" alt="${esc(c.title)}"></figure><div class="pf-pad"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div></article>`).join("")}</div>`;
+}

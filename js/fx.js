@@ -86,7 +86,7 @@ function splitTitle(el){
 
 /* 3. Scroll reveals with variety: headings wipe, images un-mask, rows rise in a stagger */
 function reveals(){
-  const sel=[".pillar",".num-item",".podcard",".cta h2",".sh h2",".log li",".roster figure",".spec tr",".frame",".gal button",".rev tr","#season","#cur",".contacts li",".actions"];
+  const sel=[".pf-card",".pillar",".num-item",".podcard",".cta h2",".sh h2",".log li",".roster figure",".spec tr",".frame",".gal button",".rev tr","#season","#cur",".contacts li",".actions"];
   const els=document.querySelectorAll(sel.join(","));
   // clip-path hides an element from IntersectionObserver, so clipped items are watched through a stand-in
   const owner=new Map();
