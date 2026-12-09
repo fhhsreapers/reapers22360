@@ -1,14 +1,22 @@
 {
-  "current": "0.42",
+  "current": "0.44",
   "versions": [
     {
-      "version": "0.42",
+      "version": "0.44",
       "date": "2026-12-09",
       "changes": [
         "Security: pages now carry a content security policy, so only the site's own scripts can run",
         "Security: links from data files only allow web, email and site links",
         "Security: repo notes and tool folders are no longer published on the live site",
         "Justin shown as Justin W. on the Team page"
+      ]
+    },
+    {
+      "version": "0.43",
+      "date": "2026-12-09",
+      "changes": [
+        "Think Award story added under Read more",
+        "Phone layout pass: photo cards visible in the hero, swipeable What we do cards, two column gallery with scrolling filters, centered odd team cards, stacked event details, tidier footer"
       ]
     },
     {
