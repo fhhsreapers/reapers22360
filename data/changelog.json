@@ -1,6 +1,15 @@
 {
-  "current": "0.32",
+  "current": "0.33",
   "versions": [
+    {
+      "version": "0.33",
+      "date": "2026-12-08",
+      "changes": [
+        "Outreach categories rewritten with full write ups, stats and international partner teams",
+        "Robot description added",
+        "Click the Reapers logo on the home page for a little surprise"
+      ]
+    },
     {
       "version": "0.32",
       "date": "2026-12-08",

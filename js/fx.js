@@ -167,3 +167,9 @@ function bigCounts(){
 function run(){backdrop();hero();const h1=document.querySelector(".hero h1");if(h1)splitTitle(h1);const ph=document.querySelector(".head h1");if(ph)splitTitle(ph);reveals();mission();marquee();counts();tilt();scrollFx();sizeFx();bigCounts()}
 document.addEventListener("site:ready",run,{once:true});
 })();
+/* v0.33 easter egg: click the home logo for a spin */
+(()=>{const b=document.querySelector(".hero .badge");if(!b||!b.animate)return;let n=0,t=0,busy=null;
+b.addEventListener("click",()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;const big=n>=5;if(big)n=0;
+  if(busy)busy.cancel();
+  busy=b.animate(big?[{rotate:"0deg",scale:1},{rotate:"-25deg",scale:.85,offset:.12},{rotate:"1080deg",scale:1.25,offset:.8},{rotate:"1080deg",scale:1}]:[{rotate:"0deg",scale:1},{rotate:"-20deg",scale:.9,offset:.18},{rotate:"380deg",scale:1.12,offset:.75},{rotate:"360deg",scale:1}],{duration:big?1600:900,easing:"cubic-bezier(.3,.7,.2,1)"});
+  busy.onfinish=()=>busy=null})})();

@@ -1,6 +1,6 @@
 {
   "name": "Lil' Grim",
-  "intro": "Robot description coming soon.",
+  "intro": "Our second iteration for Qualifier 2 robot consists of a custom wood plated chassis with a bare motor dead axle mecanum wheel drivetrain with odometry pods. It includes a high speed transfer system and underhand shooter. The most unique part of our robot is its 360 degree auto tracking turret that locks onto targets for rapid accurate scoring.",
   "photo": "images/q3-robot.jpg",
   "cad": [
     {

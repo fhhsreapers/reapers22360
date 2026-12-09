@@ -506,3 +506,26 @@ body{position:relative}
 .fimgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 clamp(20px,3vw,32px) clamp(20px,3vw,32px)}
 .fimgs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-sm);background:#fff}
 @media(max-width:800px){.fund{grid-template-columns:1fr}.cat-b .log{margin-left:0}}
+/* v0.33 outreach items, logo spin */
+.oi-wrap{display:flex;flex-direction:column;gap:18px;padding:4px 8px 30px 60px}
+.cat-d{color:var(--mute);margin:0 0 4px;font-size:1.05rem;max-width:62ch}
+.oi{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;border:1px solid var(--line);background:var(--sheet);border-radius:calc(var(--r) + 6px);padding:clamp(20px,3vw,30px);opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.cat.open .oi{opacity:1;transform:none}
+.cat.open .oi:nth-child(3){transition-delay:.08s}.cat.open .oi:nth-child(4){transition-delay:.16s}.cat.open .oi:nth-child(5){transition-delay:.24s}
+.oi.has-ph{grid-template-columns:1.25fr 1fr}
+.oi h3{margin:0 0 10px}
+.oi-t>p{color:var(--mute);margin:0}
+.oi-t .ph-note{font-style:italic;opacity:.75}
+.oi-ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-sm)}
+.oi-st{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:16px 0 0}
+.oi-st li{padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--ink);font:500 .88rem var(--mono)}
+.oi-tm{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.oi-tm li{border:1px solid var(--hair);border-radius:var(--r-sm);padding:16px}
+.oi-tm b{display:block;font-family:var(--display);font-size:.95rem}
+.oi-tm .cty{display:inline-block;margin:6px 0 8px;font:500 .8rem var(--mono);color:var(--red-ink);text-transform:uppercase;letter-spacing:.06em}
+.oi-tm p{margin:0;color:var(--mute);font-size:.95rem}
+.oi-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:16px}
+.oi-g img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-sm)}
+.oi .btn{margin-top:18px}
+@media(max-width:800px){.oi-wrap{padding-left:8px}.oi.has-ph{grid-template-columns:1fr}.oi-ph{order:-1}}
+.hero .badge{cursor:pointer;-webkit-tap-highlight-color:transparent}
