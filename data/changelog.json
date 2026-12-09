@@ -1,6 +1,13 @@
 {
-  "current": "0.46",
+  "current": "0.47",
   "versions": [
+    {
+      "version": "0.47",
+      "date": "2026-12-09",
+      "changes": [
+        "GoFundMe link live: $430 raised of $1,250"
+      ]
+    },
     {
       "version": "0.46",
       "date": "2026-12-09",

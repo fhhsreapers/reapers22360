@@ -39,7 +39,7 @@
       "url": "#"
     }
   ],
-  "gofundme": "#",
+  "gofundme": "https://www.gofundme.com/f/support-ftc-team-reapers-22360-build-the-future-of-stem",
   "sponsorshipPackage": "#",
   "podcast": {
     "name": "Panic! At the Pit",
@@ -111,6 +111,6 @@
     "images/small-group-3.jpg",
     "images/small-group-1.jpg"
   ],
-  "gofundmeRaised": 0,
-  "gofundmeGoal": 0
+  "gofundmeRaised": 430,
+  "gofundmeGoal": 1250
 }
