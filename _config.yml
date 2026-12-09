@@ -1,0 +1,8 @@
+# GitHub Pages build settings.
+# Jekyll already skips dot folders (.claude, .impeccable, .git); these keep repo notes off the live site too.
+exclude:
+  - README.md
+  - PRODUCT.md
+  - HANDOFF.md
+  - CLAUDE.md
+  - _config.yml
