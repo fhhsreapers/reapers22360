@@ -6,7 +6,12 @@
       "result": "Think Award Winner",
       "text": "John Dewey High School, Brooklyn.",
       "photo": "images/award-think.jpg",
-      "story": []
+      "story": [
+        "REAPERs #22360 is proud to announce that we have received the FIRST Tech Challenge (FTC) Think Award! The Think Award recognizes teams that demonstrate a strong engineering process and effectively document their journey throughout the season. It highlights the creativity, problem-solving, research, and continuous improvement that go into designing and developing a robot.",
+        "Throughout the season, our team worked to document every stage of our engineering process in our engineering portfolio. We recorded our initial CAD designs, multiple robot iterations, mechanical adjustments, and the development of key components, including our drivetrain, intake, and turret. We also documented the challenges we encountered, design limitations, and the solutions we implemented to improve our robot. By comparing different designs and recording our progress, we were able to showcase how our ideas evolved from initial concepts into a completed competition robot.",
+        "During the judging process, we presented our engineering portfolio and introduced the judges to our robot, explaining its mechanical systems, design choices, and the reasoning behind our modifications. We demonstrated how our team approached engineering challenges, learned from unsuccessful designs, and continuously refined our robot throughout the season.",
+        "Receiving the Think Award is a meaningful accomplishment for REAPERs #22360 as it recognizes the dedication, collaboration, and engineering work that went into our season. This achievement reflects not only the robot we built, but also the thought, effort, and problem-solving behind every step of its development."
+      ]
     }
   ]
 }

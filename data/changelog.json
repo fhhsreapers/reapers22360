@@ -1,6 +1,14 @@
 {
-  "current": "0.41",
+  "current": "0.43",
   "versions": [
+    {
+      "version": "0.43",
+      "date": "2026-12-09",
+      "changes": [
+        "Think Award story added under Read more",
+        "Phone layout pass: photo cards visible in the hero, swipeable What we do cards, two column gallery with scrolling filters, centered odd team cards, stacked event details, tidier footer"
+      ]
+    },
     {
       "version": "0.41",
       "date": "2026-12-09",
