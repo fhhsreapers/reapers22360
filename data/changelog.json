@@ -1,6 +1,13 @@
 {
-  "current": "0.34",
+  "current": "0.35",
   "versions": [
+    {
+      "version": "0.35",
+      "date": "2026-12-08",
+      "changes": [
+        "Home hero shows a floating photo reel from the gallery until the hero video is ready"
+      ]
+    },
     {
       "version": "0.34",
       "date": "2026-12-08",

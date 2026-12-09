@@ -42,6 +42,20 @@ const logRow=(i,meta)=>`<li><time class="num">${meta||""}</time><div>${i.result?
 const ph=s=>s||"images/placeholder.svg";
 const empty=t=>`<p class="empty">${t}</p>`;
 
+/* Hero photo reel: fills the hero only while data/site.json has no heroVideo.
+   Set heroVideo and this switches off by itself; the layout stays the same. */
+async function heroReel(){
+  const h=$(".hero");if(!h)return;let g;try{g=await j("gallery")}catch(e){return}
+  const ps=g.photos.map(p=>p.src).filter(Boolean);for(let i=ps.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[ps[i],ps[k]]=[ps[k],ps[i]]}
+  if(ps.length<4)return;h.classList.add("has-reel");
+  const r=document.createElement("div");r.className="hreel";r.setAttribute("aria-hidden","true");
+  r.innerHTML=[0,1,2].map(i=>`<div class="hcard c${i}"><img alt="" src="${esc(ps[i])}"><img alt=""></div>`).join("");
+  h.querySelector(".shade").before(r);
+  let n=3,turn=0;new Image().src=ps[n];
+  setInterval(()=>{if(document.hidden)return;const c=r.children[turn%3],[a,b]=c.querySelectorAll("img"),top=c.classList.contains("flip")?a:b;
+    top.src=ps[n%ps.length];const go=()=>c.classList.toggle("flip");top.decode?top.decode().then(go,go):go();
+    n++;turn++;new Image().src=ps[n%ps.length]},3200);
+}
 async function init(){
   const S=await j("site");chrome(S);
   document.title=`${document.title} · ${S.teamName} ${S.teamNumber}`;
@@ -49,6 +63,7 @@ async function init(){
   try{
   if(P==="home"){
     if(S.heroVideo)$(".hero").classList.add("has-video"),$(".hero").insertAdjacentHTML("afterbegin",`<video autoplay muted loop playsinline poster="${esc(S.heroPoster)}"><source src="${esc(S.heroVideo)}" type="video/mp4"></video>`);
+    else heroReel();
     $("#lede").textContent=S.tagline;if(S.heroPoster)$("#heroPhoto").style.backgroundImage=`url("${S.heroPoster}")`;$("#mission").textContent=S.mission;$("#teamPhoto").src=ph(S.teamPhoto);
     const [h,se]=await Promise.all([j("highlights"),j("seasons")]);
     $("#season").innerHTML=`<h2>${esc(se.current.name)}</h2><p style="color:var(--mute);margin-top:12px">${esc(se.current.game)}</p><p>${esc(se.current.summary)}</p><table class="spec">${se.current.status.map(s=>{const [a,...b]=s.split(":");return b.length?`<tr><th>${esc(a)}</th><td>${esc(b.join(":"))}</td></tr>`:`<tr><td colspan="2">${esc(s)}</td></tr>`}).join("")}</table>`;
