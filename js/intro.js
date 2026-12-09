@@ -1,0 +1,2 @@
+/* First visit logo intro (home page). Runs right after the #intro element so returning visitors never see it flash. */
+try{if(sessionStorage.seenIntro)document.getElementById("intro").remove();else{document.documentElement.classList.add("intro-on");sessionStorage.seenIntro=1;const done=()=>{const i=document.getElementById("intro");if(!i)return;i.classList.add("out");document.documentElement.classList.remove("intro-on");setTimeout(()=>i.remove(),900)};addEventListener("load",()=>setTimeout(done,350));setTimeout(done,2600)}}catch(e){}
