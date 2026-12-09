@@ -1,6 +1,13 @@
 {
-  "current": "0.43",
+  "current": "0.45",
   "versions": [
+    {
+      "version": "0.45",
+      "date": "2026-12-09",
+      "changes": [
+        "Faces of P.S. 220 students softly blurred; team members left clear"
+      ]
+    },
     {
       "version": "0.43",
       "date": "2026-12-09",
