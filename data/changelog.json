@@ -1,6 +1,14 @@
 {
-  "current": "0.38",
+  "current": "0.39",
   "versions": [
+    {
+      "version": "0.39",
+      "date": "2026-12-09",
+      "changes": [
+        "Reach and Connect cards open their own section on the Outreach page",
+        "Outreach impact numbers use the team red"
+      ]
+    },
     {
       "version": "0.38",
       "date": "2026-12-09",

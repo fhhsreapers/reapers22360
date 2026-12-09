@@ -612,3 +612,6 @@ a.pillar{display:block;color:inherit;text-decoration:none;padding-bottom:30px}
 @keyframes vshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .verwrap{display:inline-flex;align-items:center;gap:6px}.vcode{margin-left:0}
 .num-item b{font-size:clamp(1.8rem,3.4vw,2.9rem)}
+.imp-grid b{color:#e0141f}[data-theme=light] .imp-grid b{color:var(--red)}
+.cat{scroll-margin-top:90px}
+.impact>p{margin-left:auto;margin-right:auto;text-align:center}
