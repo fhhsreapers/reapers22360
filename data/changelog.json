@@ -1,6 +1,13 @@
 {
-  "current": "0.35",
+  "current": "0.36",
   "versions": [
+    {
+      "version": "0.36",
+      "date": "2026-12-08",
+      "changes": [
+        "Hero photo reel now uses a hand picked set of 58 photos (heroReel in data/site.json)"
+      ]
+    },
     {
       "version": "0.35",
       "date": "2026-12-08",
