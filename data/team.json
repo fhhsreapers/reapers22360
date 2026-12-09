@@ -14,20 +14,8 @@
       "photo": ""
     },
     {
-      "name": "Ethan Wang",
-      "role": "Programmer",
-      "bio": "",
-      "photo": ""
-    },
-    {
       "name": "Sofia Mon",
       "role": "Outreach Lead",
-      "bio": "",
-      "photo": ""
-    },
-    {
-      "name": "Serina Lin",
-      "role": "Outreach",
       "bio": "",
       "photo": ""
     },
@@ -62,6 +50,12 @@
       "photo": ""
     },
     {
+      "name": "Ethan Wang",
+      "role": "Programmer",
+      "bio": "",
+      "photo": ""
+    },
+    {
       "name": "Justin Wang",
       "role": "Programmer",
       "bio": "",
@@ -70,6 +64,12 @@
     {
       "name": "Frank Cajamarca",
       "role": "Programmer",
+      "bio": "",
+      "photo": ""
+    },
+    {
+      "name": "Serina Lin",
+      "role": "Outreach",
       "bio": "",
       "photo": ""
     },
