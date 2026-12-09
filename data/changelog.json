@@ -1,6 +1,15 @@
 {
-  "current": "0.31",
+  "current": "0.32",
   "versions": [
+    {
+      "version": "0.32",
+      "date": "2026-12-08",
+      "changes": [
+        "Sponsors page is live: Gene Haas Foundation, The Intuitive Foundation, Fabworks and FRCtees, plus fundraising",
+        "Outreach is now 5 categories you can open",
+        "Team page shows everyone: leads, then engineers, programmers and outreach"
+      ]
+    },
     {
       "version": "0.31",
       "date": "2026-12-08",

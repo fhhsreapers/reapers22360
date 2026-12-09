@@ -1,4 +1,4 @@
-@import url("fonts.css?v=1796784987");
+@import url("fonts.css?v=1796785526");
 :root{
   --paper:#050506;--sheet:#0c0d0f;--ink:#eef0f2;--mute:#a3a8b1;--hair:#212329;--line:#33363e;
   --red:#b3101e;--red-ink:#ff5363;--on-red:#fff;--grid:rgba(227,38,58,.13);
@@ -477,3 +477,32 @@ body{position:relative}
 .awmore p{margin:16px 0 0;color:var(--ink)}
 .tl-img img{image-rendering:auto}
 .roster img[src$="logo.png"]{object-fit:contain;padding:16%;background:var(--sheet);filter:none}
+/* v0.32 outreach categories, sponsors */
+.cats{border-top:1px solid var(--line)}
+.cat{border-bottom:1px solid var(--line)}
+.cat-h{width:100%;display:flex;align-items:center;gap:22px;padding:26px 8px;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit;transition:background-color .3s var(--ease)}
+.cat-h:hover{background:color-mix(in srgb,var(--red) 7%,transparent)}
+.cat-h .ci{width:30px;height:30px;flex:none;color:var(--red)}
+.cat-h span{display:flex;flex-direction:column;gap:4px;flex:1}
+.cat-h b{font:700 clamp(1.1rem,2vw,1.4rem)/1.2 var(--display);text-transform:uppercase}
+.cat-h small{color:var(--mute);font-size:1rem}
+.cat-h .chev{color:var(--mute);transition:transform .4s var(--ease)}
+.cat.open .chev{transform:rotate(90deg);color:var(--red)}
+.cat-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.cat-b>div{overflow:hidden}
+.cat.open .cat-b{grid-template-rows:1fr}
+.cat-b .log{border-top:0;margin:0 0 18px 60px}
+.collab{margin-top:56px;padding:clamp(28px,5vw,56px);text-align:center}
+.collab p{color:var(--mute);margin:12px 0 24px}
+.spg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.spc{padding:28px;display:flex;flex-direction:column;gap:10px}
+.spc .gift{font:800 clamp(2rem,4vw,2.8rem)/1 var(--display);color:var(--red-ink)}
+.spc h3{margin:6px 0 0}.spc h3 a{color:inherit}.spc p{color:var(--mute);margin:0}
+.code{margin-top:auto;align-self:flex-start;display:inline-flex;gap:10px;align-items:center;border:1px dashed var(--red);background:transparent;color:var(--ink);border-radius:999px;padding:10px 16px;font:500 .9rem var(--mono);cursor:pointer}
+.code b{color:var(--red-ink)}.code span{opacity:.7}
+.fund{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.raised{display:block;font:800 clamp(2.4rem,5vw,3.6rem)/1 var(--display);color:var(--red-ink);margin:4px 0 14px}.raised small{font-size:.4em;color:var(--mute)}
+.fcard p{color:var(--mute);margin:0}
+.fimgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 clamp(20px,3vw,32px) clamp(20px,3vw,32px)}
+.fimgs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-sm);background:#fff}
+@media(max-width:800px){.fund{grid-template-columns:1fr}.cat-b .log{margin-left:0}}

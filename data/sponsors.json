@@ -1,1 +1,45 @@
-{"sponsors":[{"name":"Sponsor Name","tier":"Gold","logo":"images/placeholder.svg","url":"#"},{"name":"Sponsor Name","tier":"Silver","logo":"images/placeholder.svg","url":"#"}]}
+{
+  "sponsors": [
+    {
+      "name": "Gene Haas Foundation",
+      "gift": "$2,000",
+      "detail": "Donation"
+    },
+    {
+      "name": "The Intuitive Foundation",
+      "gift": "$250",
+      "detail": "Credit to our FIRST account"
+    },
+    {
+      "name": "Fabworks",
+      "gift": "5% off",
+      "detail": "Discount up to $250 per order, and 5% back to our team (up to $250 per order).",
+      "code": "FTC22360"
+    },
+    {
+      "name": "FRCtees",
+      "gift": "$50",
+      "detail": "Credit on our jerseys"
+    }
+  ],
+  "fundraising": [
+    {
+      "title": "Restaurant fundraisers",
+      "raised": "$500+",
+      "text": "Partnered with Raising Cane's, Chipotle, and Panda Express, with Chipotle alone generating $245. Promoted through school announcements, social media, and word of mouth.",
+      "images": [
+        "images/fund-chipotle.jpg",
+        "images/fund-canes.jpg"
+      ]
+    },
+    {
+      "title": "Student led fundraising",
+      "raised": "$200+",
+      "text": "Student led bake sales built our budgeting, marketing, and sales skills. Future plans include STEM workshops, merchandise, raffles, and joint events with our sister team.",
+      "images": [
+        "images/fund-bake-1.jpg",
+        "images/fund-bake-2.jpg"
+      ]
+    }
+  ]
+}

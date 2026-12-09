@@ -74,5 +74,48 @@
       "text": "Connections with teams in 3 countries on 3 continents, and a shared Discord server with our sister team Overclock and the Unofficial FTC Discord: 40+ members, 30+ resources exchanged.",
       "photo": ""
     }
+  ],
+  "categories": [
+    {
+      "name": "STEM Education",
+      "sub": "Hands on learning for younger students",
+      "icon": "cap",
+      "events": [
+        "P.S. 220 Scratch Workshops",
+        "Public Library LEGO Workshops"
+      ]
+    },
+    {
+      "name": "Robotics Mentorship",
+      "sub": "Supporting the next generation",
+      "icon": "people",
+      "events": [
+        "Halsey FTC Team Mentorship"
+      ]
+    },
+    {
+      "name": "Community Engagement",
+      "sub": "Bringing FIRST to our community",
+      "icon": "heart",
+      "events": [
+        "NYSCI STEM Night"
+      ]
+    },
+    {
+      "name": "Global Connections",
+      "sub": "Collaborating across borders",
+      "icon": "globe",
+      "events": [
+        "Global connections"
+      ]
+    },
+    {
+      "name": "Digital Outreach",
+      "sub": "Inspiring beyond the classroom",
+      "icon": "screen",
+      "events": [
+        "Reapers Report, comics, and Panic! At the Pit"
+      ]
+    }
   ]
 }
