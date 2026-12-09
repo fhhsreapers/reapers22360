@@ -1,6 +1,13 @@
 {
-  "current": "0.22",
+  "current": "0.23",
   "versions": [
+    {
+      "version": "0.23",
+      "date": "2026-12-08",
+      "changes": [
+        "New main team photo"
+      ]
+    },
     {
       "version": "0.22",
       "date": "2026-12-08",
