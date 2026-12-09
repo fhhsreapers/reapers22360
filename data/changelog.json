@@ -1,6 +1,14 @@
 {
-  "current": "0.28",
+  "current": "0.29",
   "versions": [
+    {
+      "version": "0.29",
+      "date": "2026-12-08",
+      "changes": [
+        "Team headshots added",
+        "Cleaner Robot page header"
+      ]
+    },
     {
       "version": "0.28",
       "date": "2026-12-08",
