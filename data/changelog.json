@@ -1,6 +1,13 @@
 {
-  "current": "0.26",
+  "current": "0.27",
   "versions": [
+    {
+      "version": "0.27",
+      "date": "2026-12-08",
+      "changes": [
+        "Next event: NYC Qualifier 8 on January 16, 2027 at Francis Lewis High School"
+      ]
+    },
     {
       "version": "0.26",
       "date": "2026-12-08",
