@@ -63,7 +63,7 @@ async function init(){
     const isL=m=>/lead|captain/i.test(m.role),leads=stu.filter(isL),rest=stu.filter(m=>!isL(m));
     const G=[["Engineers","Engineer"],["Programmers","Programmer"],["Outreach","Outreach"]].map(([n,k])=>[n,rest.filter(m=>m.role.split("·")[0].trim()===k)]).filter(g=>g[1].length);
     const other=rest.filter(m=>!G.some(g=>g[1].includes(m)));if(other.length)G.push(["Members",other]);
-    $("#members").innerHTML=(men.length?`<div class="sh"><h2>Mentors</h2></div><div class="roster">${men.map(card).join("")}</div>`:"")+(leads.length?`<div class="sh" style="margin-top:72px"><h2>Captain and leads</h2></div><div class="roster">${leads.map(card).join("")}</div>`:"")+G.map(g=>`<div class="sh" style="margin-top:72px"><h2>${esc(g[0])}</h2></div><div class="roster">${g[1].map(card).join("")}</div>`).join("")}
+    $("#members").innerHTML=(men.length?`<div class="sh tc"><h2>Mentors</h2></div><div class="roster ctr">${men.map(card).join("")}</div>`:"")+(leads.length?`<div class="sh tc" style="margin-top:72px"><h2>Captain and leads</h2></div><div class="roster ctr">${leads.map(card).join("")}</div>`:"")+(G.length?`<div class="tcols" style="--n:${G.length}">${G.map(g=>`<div class="tcol"><div class="sh tc"><h2>${esc(g[0])}</h2></div><div class="roster stack">${g[1].map(card).join("")}</div></div>`).join("")}</div>`:"")}
   if(P==="robot"){const r=await j("robot");$("#rname").textContent=r.name;$("#rintro").textContent=r.intro;$("#rphoto").src=ph(r.photo);$("#rphoto").alt=r.name;
     await portfolio().catch(e=>console.error(e));
     $("#iter").innerHTML=r.iterations.map(i=>`<tr><td>${esc(i.version)}</td><td>${esc(i.text)}</td></tr>`).join("");

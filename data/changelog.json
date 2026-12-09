@@ -1,6 +1,13 @@
 {
-  "current": "0.33",
+  "current": "0.34",
   "versions": [
+    {
+      "version": "0.34",
+      "date": "2026-12-08",
+      "changes": [
+        "Team page: mentors and leads centered, then engineers, programmers and outreach side by side"
+      ]
+    },
     {
       "version": "0.33",
       "date": "2026-12-08",

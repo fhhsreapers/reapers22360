@@ -529,3 +529,15 @@ body{position:relative}
 .oi .btn{margin-top:18px}
 @media(max-width:800px){.oi-wrap{padding-left:8px}.oi.has-ph{grid-template-columns:1fr}.oi-ph{order:-1}}
 .hero .badge{cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* v0.34 team layout: centered mentors and leads, three equal columns */
+#members .sh.tc{justify-content:center;text-align:center}
+.roster.ctr{display:flex;flex-wrap:wrap;justify-content:center;gap:48px 28px}
+.roster.ctr figure{width:min(260px,100%)}
+.roster.ctr figcaption,.roster.stack figcaption{text-align:center}
+.roster.ctr figcaption::before,.roster.stack figcaption::before{margin-left:auto;margin-right:auto}
+.tcols{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:28px;margin-top:72px;align-items:start}
+.tcol{border-top:1px solid var(--line);padding-top:8px}
+.roster.stack{display:flex;flex-direction:column;align-items:center;gap:40px}
+.roster.stack figure{width:min(240px,100%)}
+@media(max-width:800px){.tcols{grid-template-columns:1fr;gap:56px}.roster.ctr{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 16px}.roster.ctr figure{width:auto}.roster.stack{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 16px;align-items:start}.roster.stack figure{width:auto}}
+.tcol .sh h2{font-size:clamp(1.1rem,2.2vw,1.7rem)}
