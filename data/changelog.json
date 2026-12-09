@@ -1,6 +1,13 @@
 {
-  "current": "0.21",
+  "current": "0.22",
   "versions": [
+    {
+      "version": "0.22",
+      "date": "2026-12-08",
+      "changes": [
+        "Contact form now sends straight from the site to the team email"
+      ]
+    },
     {
       "version": "0.21",
       "date": "2026-12-08",
