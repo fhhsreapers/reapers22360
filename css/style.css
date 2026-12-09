@@ -1,4 +1,4 @@
-@import url("fonts.css?v=1796784651");
+@import url("fonts.css?v=1796784987");
 :root{
   --paper:#050506;--sheet:#0c0d0f;--ink:#eef0f2;--mute:#a3a8b1;--hair:#212329;--line:#33363e;
   --red:#b3101e;--red-ink:#ff5363;--on-red:#fff;--grid:rgba(227,38,58,.13);
@@ -441,10 +441,10 @@ body{position:relative}
 .math div{white-space:nowrap}.math div:last-child{color:var(--red-ink);font-weight:700}
 .eb{display:grid;grid-template-columns:70px 1fr 70px;gap:12px;align-items:center;margin:14px 0;font-size:.9rem}
 .eb b{font-family:var(--mono);text-align:right}
-.track{height:14px;border-radius:999px;background:var(--hair);overflow:hidden}
-.track i{display:block;height:100%;border-radius:999px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease)}
-.track i.ball{background:#f2c400;min-width:6px}
-.energy.go .track i{transform:scaleX(var(--w))}
+.eb .track{height:14px;border-radius:999px;background:var(--hair);overflow:hidden}
+.eb .track i{display:block;height:100%;border-radius:999px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease)}
+.eb .track i.ball{background:#f2c400;min-width:6px}
+.energy.go .eb .track i{transform:scaleX(var(--w))}
 .eff{display:flex;gap:14px;align-items:baseline;margin-top:18px;flex-wrap:wrap}
 .eff b{font:700 clamp(2.4rem,5vw,3.4rem)/1 var(--display,inherit);color:var(--red-ink)}.eff span{color:var(--mute)}
 .launch svg{width:100%;height:auto;margin-top:10px;overflow:visible}

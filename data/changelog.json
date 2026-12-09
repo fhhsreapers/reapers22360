@@ -1,6 +1,16 @@
 {
-  "current": "0.30",
+  "current": "0.31",
   "versions": [
+    {
+      "version": "0.31",
+      "date": "2026-12-08",
+      "changes": [
+        "Fixed the scrolling banner on the home page",
+        "Photos for P.S. 220, the library workshop and NYSCI events",
+        "Selina's headshot",
+        "Removed the 25 degree shot animation"
+      ]
+    },
     {
       "version": "0.30",
       "date": "2026-12-08",

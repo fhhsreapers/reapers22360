@@ -179,19 +179,12 @@ async function portfolio(){const d=await j("portfolio");
   sv.addEventListener("click",e=>{const b=e.target.closest(".ver [data-i]");if(b)vSet(+b.dataset.i)});vSet(0);sh.versions.forEach(v=>{new Image().src=v.image});
   /* Physics */
   const ph=d.physics,pv=$("#pfPhysics"),L=ph.launch,g=9.81;
-  const tEnd=(L.vy+Math.sqrt(L.vy*L.vy+2*g*L.y0))/g,xEnd=L.vx*tEnd,apex=L.y0+L.vy*L.vy/(2*g);
-  const W=320,H=190,sx2=W/(xEnd*1.08),sy=(H-30)/(apex*1.15),P=t=>[14+L.vx*t*sx2,H-14-(L.y0+L.vy*t-g*t*t/2)*sy];
-  let path="";for(let k=0;k<=40;k++){const [x,y]=P(tEnd*k/40);path+=(k?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}
-  const [ax,ay]=P(L.vy/g),[ox,oy]=P(0);
-  pv.innerHTML=`<div class="pf-card pf-pad rq"><span class="kick">Research question</span><p>${esc(ph.question)}</p></div>
+    pv.innerHTML=`<div class="pf-card pf-pad rq"><span class="kick">Research question</span><p>${esc(ph.question)}</p></div>
     <div class="two pf-gap"><div class="steps">${ph.steps.map((s,i)=>`<details class="pf-card step"${i?"":" open"}><summary><b>${i+1}</b>${esc(s.title)}</summary><div class="step-body"><ul class="given">${s.given.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><div class="math">${s.math.map(t=>`<div>${esc(t)}</div>`).join("")}</div></div></details>`).join("")}</div>
-    <div class="pf-gap-col"><div class="pf-card pf-pad energy"><span class="kick">Where the energy goes</span><div class="eb"><span>Flywheel</span><div class="track"><i style="--w:1"></i></div><b>${ph.flywheel} J</b></div><div class="eb"><span>Artifact</span><div class="track"><i class="ball" style="--w:${ph.ball/ph.flywheel}"></i></div><b>${ph.ball} J</b></div><div class="eff"><b data-eff="${ph.efficiency}">0.00%</b><span>of the flywheel's energy reaches the ball</span></div></div>
-    <div class="pf-card pf-pad launch"><div class="ver-head"><span class="kick">The ${L.angle}° shot</span><button type="button" class="btn line lbtn">Launch</button></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Path of the ball from the outtake to the apex at about ${apex.toFixed(1)} meters"><line x1="0" y1="${H-14}" x2="${W}" y2="${H-14}" class="gl"/><path d="${path}" class="arcp"/><line x1="${ox}" y1="${H-14}" x2="${ox}" y2="${oy}" class="dim"/><line x1="${ax}" y1="${H-14}" x2="${ax}" y2="${ay}" class="dim"/><text x="${ax+6}" y="${ay+4}">apex ${apex.toFixed(1)} m</text><text x="${ox+6}" y="${oy+4}">${L.y0} m</text><circle r="7" class="lball" cx="${ox}" cy="${oy}"/></svg><p class="small">Path drawn from the numbers in step 3 (${L.vy} m/s up, ${L.vx} m/s across), without air resistance.</p></div></div></div>
+    <div class="pf-gap-col"><div class="pf-card pf-pad energy"><span class="kick">Where the energy goes</span><div class="eb"><span>Flywheel</span><div class="track"><i style="--w:1"></i></div><b>${ph.flywheel} J</b></div><div class="eb"><span>Artifact</span><div class="track"><i class="ball" style="--w:${ph.ball/ph.flywheel}"></i></div><b>${ph.ball} J</b></div><div class="eff"><b data-eff="${ph.efficiency}">0.00%</b><span>of the flywheel's energy reaches the ball</span></div></div></div></div>
     <div class="pf-card pf-pad"><h3>Conclusion</h3><p>${esc(ph.conclusion)}</p></div>`;
-  const ballEl=pv.querySelector(".lball"),en=pv.querySelector(".energy");
-  const launch=()=>{const t0=performance.now(),dur=tEnd*1000*1.6;const f=n=>{const k=Math.min((n-t0)/dur,1),[x,y]=P(tEnd*k);ballEl.setAttribute("cx",x);ballEl.setAttribute("cy",y);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-  pv.querySelector(".lbtn").onclick=launch;
-  new IntersectionObserver((es,io)=>es.forEach(e=>{if(!e.isIntersecting)return;io.disconnect();en.classList.add("go");const b=en.querySelector("[data-eff]"),v=+b.dataset.eff,t0=performance.now();const f=n=>{const k=Math.min((n-t0)/1400,1),e2=1-Math.pow(1-k,3);b.textContent=(v*e2).toFixed(2)+"%";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(launch,500)}),{threshold:.4}).observe(en);
+  const en=pv.querySelector(".energy");
+  new IntersectionObserver((es,io)=>es.forEach(e=>{if(!e.isIntersecting)return;io.disconnect();en.classList.add("go");const b=en.querySelector("[data-eff]"),v=+b.dataset.eff,t0=performance.now();const f=n=>{const k=Math.min((n-t0)/1400,1),e2=1-Math.pow(1-k,3);b.textContent=(v*e2).toFixed(2)+"%";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.4}).observe(en);
   /* Control */
   $("#pfControl").innerHTML=`<div class="ctl">${d.control.map(c=>`<article class="pf-card"><figure class="${/field/.test(c.image)?"dark":"pf-white"}"><img loading="lazy" src="${esc(c.image)}" alt="${esc(c.title)}"></figure><div class="pf-pad"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div></article>`).join("")}</div>`;
 }
