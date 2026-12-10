@@ -224,7 +224,7 @@ async function portfolio(){const d=await j("portfolio");
   const dps=v=>(String(v).split(".")[1]||"").length;
   pv.innerHTML=`<div class="phx">
     <div class="phx-q"><span class="phx-bub">The big question</span><p>${esc(ph.question)}</p></div>
-    <div class="phx-toy pf-card">
+    ${ph.showToy?`    <div class="phx-toy pf-card">
       <div class="phx-stage" aria-hidden="true"><svg viewBox="-25 -40 400 380" class="phx-svg"><rect x="20" y="295" width="300" height="30" rx="15" class="s-plate"/><path d="M17.2 279.5A170 170 0 0 1 106.3 47.4C176.3 27.4 288 135 288 205L288 299L23.2 299Z" class="s-side"/><path d="M31.6 272.5A154 154 0 0 1 112.3 62.2" class="s-hood"/><circle cx="31.6" cy="272.5" r="7" class="s-cap"/><circle cx="112.3" cy="62.2" r="7" class="s-cap"/><g class="s-ml"><path d="M223.9 128.0A94 94 0 0 1 260.8 180.7"/><path d="M262.6 221.3A94 94 0 0 1 230.4 277.0"/></g><g class="s-fw"><circle cx="170" cy="205" r="78" class="s-tire"/><g class="s-tr"><path d="M246.0 205.0L239.0 205.0"/><path d="M241.4 231.0L234.8 228.6"/><path d="M228.2 253.9L222.9 249.4"/><path d="M208.0 270.8L204.5 264.8"/><path d="M183.2 279.8L182.0 273.0"/><path d="M156.8 279.8L158.0 273.0"/><path d="M132.0 270.8L135.5 264.8"/><path d="M111.8 253.9L117.1 249.4"/><path d="M98.6 231.0L105.2 228.6"/><path d="M94.0 205.0L101.0 205.0"/><path d="M98.6 179.0L105.2 181.4"/><path d="M111.8 156.1L117.1 160.6"/><path d="M132.0 139.2L135.5 145.2"/><path d="M156.8 130.2L158.0 137.0"/><path d="M183.2 130.2L182.0 137.0"/><path d="M208.0 139.2L204.5 145.2"/><path d="M228.2 156.1L222.9 160.6"/><path d="M241.4 179.0L234.8 181.4"/></g><circle cx="170" cy="205" r="66" class="s-rim"/><g class="s-ws"><path d="M158.0 165.8A41 41 0 0 1 182.0 165.8"/><path d="M203.6 181.5A41 41 0 0 1 211.0 204.3"/><path d="M202.7 229.7A41 41 0 0 1 183.3 243.8"/><path d="M156.7 243.8A41 41 0 0 1 137.3 229.7"/><path d="M129.0 204.3A41 41 0 0 1 136.4 181.5"/></g><circle cx="170" cy="205" r="15" class="s-hub"/><path d="M177.0 205.0L173.5 211.1L166.5 211.1L163.0 205.0L166.5 198.9L173.5 198.9Z" class="s-hex"/></g><g class="s-ball"><g class="s-bspin"><circle r="34" class="s-bf"/><g class="s-bh"><circle r="5"/><circle cx="17.0" cy="0.0" r="4.2"/><circle cx="8.5" cy="14.7" r="4.2"/><circle cx="-8.5" cy="14.7" r="4.2"/><circle cx="-17.0" cy="0.0" r="4.2"/><circle cx="-8.5" cy="-14.7" r="4.2"/><circle cx="8.5" cy="-14.7" r="4.2"/></g></g><path d="M-20 -14A24 24 0 0 1 -4 -26" class="s-hl"/></g></svg>
         <div class="phx-pop" hidden></div>
       </div>
@@ -235,16 +235,17 @@ async function portfolio(){const d=await j("portfolio");
         <button type="button" class="btn phx-go">Hold to spin it up</button>
         <p class="phx-tip">Hold until it hits ${fmt(6000,0)} rpm, then let go to shoot.</p>
       </div>
-    </div>
+    </div>`:""}
     <div class="phx-facts">${(ph.facts||[]).map((f,i)=>`<div class="phx-fact" style="--i:${i}"><b data-v="${f.value}">0</b><small>${esc(f.unit)}</small><span>${esc(f.label)}</span></div>`).join("")}</div>
     <div class="phx-split pf-card">
       <div class="phx-eff"><span class="phx-bub alt">Plot twist</span><b data-eff="${EFF}">0.00%</b><p>of the flywheel's ${fmt(FW,2)} J actually ends up in the ball (${fmt(BALL,2)} J).</p></div>
       <div class="phx-loss"><h3>So where did the rest go?</h3><ul>${(ph.losses||[]).map((l,i)=>`<li style="--i:${i}">${esc(l)}</li>`).join("")}</ul></div>
     </div>
-    <details class="phx-math"><summary><span>Show the math</span><em>for the nerds</em></summary><div class="phx-steps">${ph.steps.map((s,i)=>`<div class="phx-step"><b>${i+1}</b><h4>${esc(s.title)}</h4><ul>${s.given.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><div class="phx-eq">${s.math.map(t=>`<div>${esc(t)}</div>`).join("")}</div></div>`).join("")}</div></details>
+    <div class="phx-math"><h3 class="phx-mh">The math</h3><div class="phx-steps">${ph.steps.map((s,i)=>`<div class="phx-step"><b>${i+1}</b><h4>${esc(s.title)}</h4><ul>${s.given.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><div class="phx-eq">${s.math.map(t=>`<div>${esc(t)}</div>`).join("")}</div></div>`).join("")}</div></div>
     <div class="phx-so"><span class="phx-bub">So what?</span><p>${esc(ph.conclusion)}</p></div>
   </div>`;
-  {
+  /* Flywheel toy: hidden for now (johny, Dec 10). Set physics.showToy true in data/portfolio.json to bring it back */
+  if(pv.querySelector(".phx-toy")){
     const toy=pv.querySelector(".phx-toy"),fw=toy.querySelector(".s-fw"),ball=toy.querySelector(".s-ball"),bspin=toy.querySelector(".s-bspin"),ml=toy.querySelector(".s-ml"),fill=toy.querySelector(".phx-fill"),rpmEl=toy.querySelector(".phx-rpm"),jEl=toy.querySelector(".phx-j"),go=toy.querySelector(".phx-go"),tip=toy.querySelector(".phx-tip"),pop=toy.querySelector(".phx-pop");
     // geometry matches the drawing: wheel center, ball path radius, rest and exit angles
     const CX=170,CY=205,RP=112,A0=-190,A1=-112,D2R=Math.PI/180,ex=Math.cos(A1*D2R),ey=Math.sin(A1*D2R),tx=-ey,ty=ex;

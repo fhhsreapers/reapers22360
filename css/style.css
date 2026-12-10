@@ -807,3 +807,4 @@ a.pillar{display:block;color:inherit;text-decoration:none;padding-bottom:30px}
 .s-bf{fill:#f7c600;stroke:#050506;stroke-width:4}.s-bh{fill:#c29a00}.s-hl{fill:none;stroke:#fff6c8;stroke-width:4;stroke-linecap:round;opacity:.85}
 [data-theme=light] .s-side{fill:#3a3d45}
 .phx-go:disabled{opacity:.6;cursor:default}
+.phx-mh{font:700 clamp(1.2rem,2vw,1.5rem)/1.15 var(--display);text-transform:none;letter-spacing:-.01em;margin:0;padding:22px 22px 18px}

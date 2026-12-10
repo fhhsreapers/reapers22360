@@ -306,7 +306,8 @@
       "Sound",
       "Chassis flex",
       "Ball slip"
-    ]
+    ],
+    "showToy": false
   },
   "control": []
 }

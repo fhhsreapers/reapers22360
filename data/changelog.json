@@ -1,6 +1,13 @@
 {
-  "current": "0.56",
+  "current": "0.57",
   "versions": [
+    {
+      "version": "0.57",
+      "date": "2026-12-10",
+      "changes": [
+        "Flywheel toy hidden for now (kept in the code, turn on with physics.showToy in data/portfolio.json); the math is now always shown"
+      ]
+    },
     {
       "version": "0.56",
       "date": "2026-12-10",
