@@ -222,13 +222,11 @@ async function portfolio(){const d=await j("portfolio");
   const ph=d.physics,pv=$("#pfPhysics"),FW=ph.flywheel,BALL=ph.ball,EFF=ph.efficiency;
   const fmt=(v,dp)=>Number(v).toLocaleString(undefined,{minimumFractionDigits:dp,maximumFractionDigits:dp});
   const dps=v=>(String(v).split(".")[1]||"").length;
-  const spokes=[0,60,120,180,240,300].map(a=>`<circle cx="${100+52*Math.cos(a*Math.PI/180)}" cy="${100+52*Math.sin(a*Math.PI/180)}" r="13" />`).join("");
   pv.innerHTML=`<div class="phx">
     <div class="phx-q"><span class="phx-bub">The big question</span><p>${esc(ph.question)}</p></div>
     <div class="phx-toy pf-card">
       <div class="phx-stage" aria-hidden="true">
-        <svg viewBox="0 0 400 300" class="phx-svg"><path class="phx-hood" d="M150 60 Q 300 40 330 170" /><g class="phx-fw" style="transform-origin:150px 190px"><g transform="translate(50 90)"><circle cx="100" cy="100" r="92" class="fw-o"/><circle cx="100" cy="100" r="74" class="fw-i"/><g class="fw-h">${spokes}</g><circle cx="100" cy="100" r="16" class="fw-hub"/></g></g>
-        <g class="phx-ball"><circle cx="270" cy="112" r="34" /><path d="M244 100 Q270 118 296 100 M244 124 Q270 106 296 124" /></g></svg>
+        <img class="phx-l phx-sh" src="images/phx/shooter.webp" alt=""><img class="phx-l phx-wh" src="images/phx/wheel.webp" alt=""><img class="phx-l phx-bl" src="images/phx/ball.webp" alt="">
         <div class="phx-pop" hidden></div>
       </div>
       <div class="phx-ctl">
@@ -248,10 +246,10 @@ async function portfolio(){const d=await j("portfolio");
     <div class="phx-so"><span class="phx-bub">So what?</span><p>${esc(ph.conclusion)}</p></div>
   </div>`;
   {
-    const toy=pv.querySelector(".phx-toy"),fw=toy.querySelector(".phx-fw"),ball=toy.querySelector(".phx-ball"),fill=toy.querySelector(".phx-fill"),rpmEl=toy.querySelector(".phx-rpm"),jEl=toy.querySelector(".phx-j"),go=toy.querySelector(".phx-go"),tip=toy.querySelector(".phx-tip"),pop=toy.querySelector(".phx-pop");
+    const toy=pv.querySelector(".phx-toy"),fw=toy.querySelector(".phx-wh"),ball=toy.querySelector(".phx-bl"),fill=toy.querySelector(".phx-fill"),rpmEl=toy.querySelector(".phx-rpm"),jEl=toy.querySelector(".phx-j"),go=toy.querySelector(".phx-go"),tip=toy.querySelector(".phx-tip"),pop=toy.querySelector(".phx-pop");
     let charge=0,hold=false,ang=0,raf=0,last=0,fired=false,reload=0;
     const say=t=>{tip.textContent=t};
-    const shoot=()=>{fired=true;toy.classList.remove("full");ball.classList.remove("fly");void ball.getBBox();ball.classList.add("fly");
+    const shoot=()=>{fired=true;toy.classList.remove("full");ball.classList.remove("fly");void ball.offsetWidth;ball.classList.add("fly");
       pop.hidden=false;pop.innerHTML=`<b>${fmt(BALL,2)} J</b><span>made it into the ball</span>`;pop.classList.remove("in");void pop.offsetWidth;pop.classList.add("in");
       say(`Only ${fmt(EFF,2)}% of that energy went into the shot. Spin it again?`);go.textContent="Spin it again";
       reload=setTimeout(()=>{ball.classList.remove("fly");ball.classList.add("load");setTimeout(()=>ball.classList.remove("load"),500)},1700)};

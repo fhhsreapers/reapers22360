@@ -1,6 +1,13 @@
 {
-  "current": "0.52",
+  "current": "0.53",
   "versions": [
+    {
+      "version": "0.53",
+      "date": "2026-12-10",
+      "changes": [
+        "Physics toy now uses a real cutaway of our shooter rendered from the CAD: the actual Rhino flywheel spins up and a true to scale ball launches out"
+      ]
+    },
     {
       "version": "0.52",
       "date": "2026-12-10",
