@@ -610,7 +610,8 @@ a.pillar{display:block;color:inherit;text-decoration:none;padding-bottom:30px}
 .vcode input:focus{border-color:var(--mute)}
 .vcode.no{animation:vshake .35s}
 @keyframes vshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.verwrap{display:inline-flex;align-items:center;gap:6px}.vcode{margin-left:0}
+.verwrap{display:inline-flex;align-items:center;gap:6px}
+.admlink{font:500 .75rem var(--mono);color:inherit;opacity:.35;text-decoration:none;padding:4px 6px}.admlink:hover{opacity:.7}.vcode{margin-left:0}
 .num-item b{font-size:clamp(1.8rem,3.4vw,2.9rem)}
 .imp-grid b{color:#e0141f}[data-theme=light] .imp-grid b{color:var(--red)}
 .cat{scroll-margin-top:90px}

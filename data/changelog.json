@@ -1,6 +1,13 @@
 {
-  "current": "0.52",
+  "current": "0.53",
   "versions": [
+    {
+      "version": "0.53",
+      "date": "2026-12-10",
+      "changes": [
+        "Small Admin link in the footer opens a sign in page with handoff notes for whoever maintains the site next (encrypted, readable only with the admin login)"
+      ]
+    },
     {
       "version": "0.52",
       "date": "2026-12-10",

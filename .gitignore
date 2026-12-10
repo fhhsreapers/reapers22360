@@ -1,2 +1,6 @@
 .claude/settings.local.json
 .impeccable/config.local.json
+
+# admin handoff plaintext never goes in the repo
+HANDOFF.md
+handoff*.md

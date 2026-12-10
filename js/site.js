@@ -33,7 +33,7 @@ function chrome(S){
    <nav class="fcol" aria-label="Pages"><small>Pages</small>${pages.map(p=>`<a href="${p[0]}">${p[1]}</a>`).join("")}</nav>
    <div class="fcol"><small>Follow</small>${links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>
    <div class="fcol"><small>Contact</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a><a href="contact.html">Send us a message</a></div>
-  </div><div class="wrap fbase"><span>© ${new Date().getFullYear()} ${esc(S.teamName)} ${esc(S.teamNumber)}</span><span class="verwrap"><form class="vcode" hidden><input type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Code" placeholder="····"></form><details class="ver" id="ver"><summary aria-label="Version">v</summary><div class="verlist"></div></details></span></div></footer>`);
+  </div><div class="wrap fbase"><span>© ${new Date().getFullYear()} ${esc(S.teamName)} ${esc(S.teamNumber)}</span><span class="verwrap"><a class="admlink" href="admin.html">Admin</a><form class="vcode" hidden><input type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Code" placeholder="····"></form><details class="ver" id="ver"><summary aria-label="Version">v</summary><div class="verlist"></div></details></span></div></footer>`);
   {const v=$("#ver"),sm=v.querySelector("summary"),fm=document.querySelector(".vcode"),ip=fm.querySelector("input");
     const H="3688042a5b1b80b9e8a845bf41d5d65125f57101176157111a81bbff158d1605",hash=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("reapers:"+s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
     const ok=()=>sessionStorage.getItem("verok")==="1";
