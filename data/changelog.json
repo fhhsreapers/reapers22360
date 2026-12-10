@@ -1,6 +1,13 @@
 {
-  "current": "0.53",
+  "current": "0.54",
   "versions": [
+    {
+      "version": "0.54",
+      "date": "2026-12-10",
+      "changes": [
+        "Robot page: removed the Control section (What we currently have, PIDF revision, Odometry)"
+      ]
+    },
     {
       "version": "0.53",
       "date": "2026-12-10",

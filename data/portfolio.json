@@ -308,21 +308,5 @@
       "Ball slip"
     ]
   },
-  "control": [
-    {
-      "title": "What we currently have",
-      "image": "images/eng/field.jpg",
-      "text": "For the TeleOp period, we are planning on working with our teammates to score as many points as we can in the designated time period by having a shooter that can shoot more than one artifact at a time. We set up a PIDF system that controls the velocity of our 6000 rpm motor to shoot more consistently. For endgame, we plan to park in the parking zone to earn additional points."
-    },
-    {
-      "title": "PIDF revision",
-      "image": "images/eng/pidf.jpg",
-      "text": "For our first iteration of Lil' Grim, we discovered the lengthy mandatory delay between each shot from the rpm loss. With the new addition of a flywheel, we combined both feedforward and feedback to ensure the velocity is kept constant instead of over and undershooting."
-    },
-    {
-      "title": "Odometry",
-      "image": "images/eng/odo.jpg",
-      "text": "For the 30 second autonomous mode, we aim for at least a twelve point lead to give an advantage for the match. With the new current design, we can do so regardless of our alliance team's bot design, allowing us to score from both close and far range. We will use similar odometry from previous iterations of the bot, however, combined with the new rotating turret for faster speeds of scoring."
-    }
-  ]
+  "control": []
 }

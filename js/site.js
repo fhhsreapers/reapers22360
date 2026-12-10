@@ -275,5 +275,5 @@ async function portfolio(){const d=await j("portfolio");
     new IntersectionObserver((es,io)=>{if(!es[0].isIntersecting)return;io.disconnect();split.classList.add("go");const b=split.querySelector("[data-eff]");count(b,+b.dataset.eff,2,"%",1400)},{threshold:.35}).observe(split);
   }
   /* Control */
-  $("#pfControl").innerHTML=`<div class="ctl">${d.control.map(c=>`<article class="pf-card"><figure class="${/field/.test(c.image)?"dark":"pf-white"}"><img loading="lazy" src="${esc(c.image)}" alt="${esc(c.title)}"></figure><div class="pf-pad"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div></article>`).join("")}</div>`;
+  if(!(d.control||[]).length)$("#pfControl").closest("section").remove();else $("#pfControl").innerHTML=`<div class="ctl">${d.control.map(c=>`<article class="pf-card"><figure class="${/field/.test(c.image)?"dark":"pf-white"}"><img loading="lazy" src="${esc(c.image)}" alt="${esc(c.title)}"></figure><div class="pf-pad"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div></article>`).join("")}</div>`;
 }
