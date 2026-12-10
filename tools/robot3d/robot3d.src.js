@@ -12,7 +12,7 @@ function start(){
   const stage=box.querySelector(".r3d-stage"),bar=box.querySelector(".r3d-load i"),load=box.querySelector(".r3d-load");
   let renderer;
   try{renderer=new WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"})}catch(e){box.hidden=true;return}
-  let dpr=Math.min(devicePixelRatio||1,1.75);
+  let dpr=Math.min(devicePixelRatio||1,2);
   renderer.setPixelRatio(dpr);renderer.outputColorSpace=SRGBColorSpace;renderer.toneMapping=NeutralToneMapping;renderer.toneMappingExposure=1.35;
   renderer.setClearColor(0x000000,0);
   stage.appendChild(renderer.domElement);
@@ -30,8 +30,12 @@ function start(){
   renderer.domElement.style.touchAction="pan-y"; // phones can still scroll past it
 
   let ready=false,visible=true,raf=0,lastUser=0;
-  function fit(){if(!ready)return;const v=MathUtils.degToRad(cam.fov/2),h=Math.atan(Math.tan(v)*cam.aspect),dist=fit.R/Math.sin(Math.min(v,h))*0.72;
-    const t=new Vector3(0,fit.H*0.5,0);const off=cam.position.clone().sub(ctl.target);if(off.lengthSq()<1e-9)off.set(1,0,1);
+  // Fit the spinning robot: it turns about its vertical axis, so size the view to the cylinder
+  // it sweeps (widest corner radius) so no part ever pokes outside the box at any angle
+  function fit(){if(!ready)return;const v=MathUtils.degToRad(cam.fov/2),h=Math.atan(Math.tan(v)*cam.aspect),e=Math.PI/2-ISO,
+      vh=(fit.H/2)*Math.cos(e)+fit.rh*Math.sin(e),M=1.04,
+      dist=Math.max(vh*M/Math.tan(v),fit.rh*M/Math.tan(h))+fit.rh*0.7;
+    const t=new Vector3(0,fit.H/2,0);const off=cam.position.clone().sub(ctl.target);if(off.lengthSq()<1e-9)off.set(1,0,1);
     off.setLength(dist);ctl.target.copy(t);cam.position.copy(t).add(off);ctl.minDistance=ctl.maxDistance=dist;ctl.update()}
   function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fit();wake()}
   new ResizeObserver(size).observe(stage);
@@ -59,7 +63,7 @@ function start(){
     gr.addColorStop(0,"rgba(0,0,0,.5)");gr.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=gr;x.fillRect(0,0,128,128);
     const sh=new Mesh(new PlaneGeometry(s.x*1.6,s.z*1.6),new MeshBasicMaterial({map:new CanvasTexture(cv),transparent:true,depthWrite:false}));
     sh.rotation.x=-Math.PI/2;sh.position.y=0.001;scene.add(sh);
-    fit.R=s.length()/2;fit.H=s.y;ready=true;
+    fit.rh=Math.hypot(Math.max(-b.min.x+c.x,b.max.x-c.x),Math.max(-b.min.z+c.z,b.max.z-c.z));fit.H=s.y;ready=true;
     cam.position.set(Math.sin(ISO)*Math.SQRT1_2,Math.cos(ISO),Math.sin(ISO)*Math.SQRT1_2);
     size();load.classList.add("done");box.classList.add("r3d-ready");wake();
   },e=>{if(e.total)bar.style.transform=`scaleX(${e.loaded/e.total})`},()=>{box.hidden=true});

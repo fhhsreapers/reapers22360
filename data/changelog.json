@@ -1,6 +1,14 @@
 {
-  "current": "0.49",
+  "current": "0.50",
   "versions": [
+    {
+      "version": "0.50",
+      "date": "2026-12-10",
+      "changes": [
+        "3D Lil' Grim in even higher detail and sharper on high resolution screens",
+        "Robot is framed so it never clips into the note below it while it spins"
+      ]
+    },
     {
       "version": "0.49",
       "date": "2026-12-10",
