@@ -2,7 +2,7 @@
 :root{
   --paper:#050506;--sheet:#0c0d0f;--ink:#eef0f2;--mute:#a3a8b1;--hair:#212329;--line:#33363e;
   --red:#b3101e;--red-ink:#ff5363;--on-red:#fff;--grid:rgba(227,38,58,.13);
-  --display:"Unbounded","Arial Black",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  --display:"Unbounded","Arial Black",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"Rubik",system-ui,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);--r:20px;--r-sm:12px;color-scheme:dark;accent-color:var(--red);
 }
 [data-theme=light]{--paper:#f3f1ec;--sheet:#fbfaf7;--ink:#121316;--mute:#545861;--hair:#d9d5cc;--line:#bdb8ad;--red:#c8102e;--red-ink:#b00d27;--grid:rgba(200,16,46,.11);color-scheme:light}
@@ -709,9 +709,10 @@ a.pillar{display:block;color:inherit;text-decoration:none;padding-bottom:30px}
 @media(max-width:600px){.donate{height:34px;padding:0 12px;margin-right:4px;font-size:.85rem}.gf{border-radius:24px}}
 @media(max-width:600px){.donate span{display:none}.donate{width:34px;padding:0;justify-content:center}}
 /* 3D robot (robot page, beside the intro): no frame, just the bot spinning */
-.rside{display:grid;gap:18px;align-content:start}
+.rintro{grid-template-columns:1fr 1.05fr;align-items:center}
+.rleft{display:grid;gap:clamp(20px,3vw,32px)}
 .r3d{position:relative;margin:0}
-.r3d-stage{position:relative;aspect-ratio:1/1;max-height:560px;margin:0 auto;width:100%;cursor:grab;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .8s var(--ease),transform 1s var(--ease)}
+.r3d-stage{position:relative;aspect-ratio:1/1;max-height:680px;margin:0 auto;width:100%;cursor:grab;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .8s var(--ease),transform 1s var(--ease)}
 .r3d-stage:active{cursor:grabbing}
 .r3d.r3d-ready .r3d-stage{opacity:1;transform:none}
 .r3d-stage canvas{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;outline:none}
@@ -721,3 +722,16 @@ a.pillar{display:block;color:inherit;text-decoration:none;padding-bottom:30px}
 .r3d-load.done{opacity:0;pointer-events:none}
 .r3d-note{margin:2px 0 0;padding:10px 16px;border:1px solid var(--line);border-radius:999px;font-size:.88rem;line-height:1.45;color:var(--mute);width:fit-content;max-width:100%}
 @media (max-width:640px){.r3d-note{border-radius:var(--r-sm)}}
+.r3d-pause{position:absolute;top:8px;right:8px;z-index:2;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--paper) 70%,transparent);color:var(--ink);cursor:pointer;opacity:0;transition:opacity .5s var(--ease),border-color .2s,color .2s,transform .2s var(--ease)}
+.r3d.r3d-ready .r3d-pause{opacity:1}
+.r3d-pause:hover{border-color:var(--red)}.r3d-pause:active{transform:scale(.92)}
+.r3d-pause svg{width:18px;height:18px}.r3d-pause .i-play{display:none}
+.r3d-pause[aria-pressed=true]{border-color:var(--red);color:var(--red-ink)}
+.r3d-pause[aria-pressed=true] .i-play{display:block}.r3d-pause[aria-pressed=true] .i-pause{display:none}
+@media (max-width:820px){.rintro{grid-template-columns:1fr}}
+/* Banner as a tilted red ribbon between sections, full strength, away from the motto */
+.marquee.ribbon{position:relative;z-index:1;margin:clamp(30px,5vw,60px) -3vw;padding:20px 0;background:var(--red);transform:rotate(-2deg);box-shadow:0 18px 40px -18px rgba(179,16,30,.55)}
+.marquee.ribbon span{color:#fff;font-size:clamp(1.5rem,3.6vw,2.8rem);display:inline-flex;align-items:center;gap:48px}
+.marquee.ribbon span:nth-child(3n+2){color:#050506}
+.marquee.ribbon span::after{content:"";width:12px;height:12px;border-radius:50%;background:#fff;opacity:.85}
+.marquee.ribbon .track{gap:48px}

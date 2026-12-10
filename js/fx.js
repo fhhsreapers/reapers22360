@@ -101,7 +101,7 @@ function mission(){
   const p=document.getElementById("mission");if(!p||!p.textContent)return;
   p.innerHTML=p.textContent.split(/(\s+)/).map(w=>/\s/.test(w)?w:`<span class="w">${w.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</span>`).join("");
   const ws=[...p.querySelectorAll(".w")];
-  onSmooth((y,off)=>{const r=p.getBoundingClientRect();const prog=(innerHeight*.85-r.top-off)/(r.height+innerHeight*.35);const n=Math.round(Math.max(0,Math.min(1,prog))*ws.length);ws.forEach((w,i)=>w.classList.toggle("lit",i<n))});
+  onSmooth((y,off)=>{const r=p.getBoundingClientRect();const prog=(innerHeight*1.02-r.top-off)/(innerHeight*.45);const n=Math.round(Math.max(0,Math.min(1,prog))*ws.length);ws.forEach((w,i)=>w.classList.toggle("lit",i<n))});
 }
 
 /* 5. Marquee: loops, and speeds up with scroll velocity */

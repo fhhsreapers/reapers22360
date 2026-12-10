@@ -1,6 +1,17 @@
 {
-  "current": "0.50",
+  "current": "0.51",
   "versions": [
+    {
+      "version": "0.51",
+      "date": "2026-12-10",
+      "changes": [
+        "Robot page: photo and intro on the left, bigger 3D bot on the right",
+        "3D bot can be zoomed, plus a pause button that freezes the spin but still lets you turn and zoom it; unpaused it starts spinning again after a short delay and zooms back out",
+        "New label font (Rubik) replaces the old typewriter style font everywhere, like the 22360 next to the team name",
+        "Mission statement lights up fully by the middle of the screen",
+        "Banner is now a tilted red ribbon below the numbers, full strength and away from the motto"
+      ]
+    },
     {
       "version": "0.50",
       "date": "2026-12-10",

@@ -22,35 +22,40 @@ function start(){
   const fill=new DirectionalLight(0xffffff,1.3);fill.position.set(-2.5,1.5,-1);scene.add(fill);
   const rim=new DirectionalLight(0xff3344,1.4);rim.position.set(-1,1.2,-3);scene.add(rim);
 
-  // Fixed isometric tilt: you can only spin it sideways, no zoom, so it never takes over the page
+  // Fixed isometric tilt: spin sideways and zoom. Pause freezes the spin; unpaused it resumes and zooms back out
   const ISO=MathUtils.degToRad(57);
   const ctl=new OrbitControls(cam,renderer.domElement);
-  ctl.enableDamping=true;ctl.dampingFactor=0.07;ctl.enablePan=false;ctl.enableZoom=false;ctl.rotateSpeed=0.7;
+  ctl.enableDamping=true;ctl.dampingFactor=0.07;ctl.enablePan=false;ctl.enableZoom=true;ctl.zoomSpeed=0.8;ctl.rotateSpeed=0.7;
   ctl.minPolarAngle=ctl.maxPolarAngle=ISO;ctl.autoRotate=true;ctl.autoRotateSpeed=2;
   renderer.domElement.style.touchAction="pan-y"; // phones can still scroll past it
 
-  let ready=false,visible=true,raf=0,lastUser=0;
+  let ready=false,visible=true,raf=0,lastUser=0,paused=false,dirty=true;
+  const pb=box.querySelector(".r3d-pause");
+  pb.addEventListener("click",()=>{paused=!paused;pb.setAttribute("aria-pressed",String(paused));pb.setAttribute("aria-label",paused?"Resume spinning":"Pause spinning");pb.title=paused?"Play":"Pause";lastUser=performance.now();wake()});
   // Fit the spinning robot: it turns about its vertical axis, so size the view to the cylinder
   // it sweeps (widest corner radius) so no part ever pokes outside the box at any angle
   function fit(){if(!ready)return;const v=MathUtils.degToRad(cam.fov/2),h=Math.atan(Math.tan(v)*cam.aspect),e=Math.PI/2-ISO,
       vh=(fit.H/2)*Math.cos(e)+fit.rh*Math.sin(e),M=1.04,
       dist=Math.max(vh*M/Math.tan(v),fit.rh*M/Math.tan(h))+fit.rh*0.7;
     const t=new Vector3(0,fit.H/2,0);const off=cam.position.clone().sub(ctl.target);if(off.lengthSq()<1e-9)off.set(1,0,1);
-    off.setLength(dist);ctl.target.copy(t);cam.position.copy(t).add(off);ctl.minDistance=ctl.maxDistance=dist;ctl.update()}
+    fit.d=dist;ctl.minDistance=dist*0.35;ctl.maxDistance=dist*1.15;off.setLength(dist);ctl.target.copy(t);cam.position.copy(t).add(off);ctl.update();dirty=true}
   function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fit();wake()}
   new ResizeObserver(size).observe(stage);
   new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)wake()},{threshold:0}).observe(box);
   ctl.addEventListener("start",()=>{lastUser=performance.now()});
   ctl.addEventListener("end",()=>{lastUser=performance.now()});
+  renderer.domElement.addEventListener("wheel",()=>{lastUser=performance.now()},{passive:true});
 
   // keep it smooth on slow laptops: drop resolution if frames run long
   let ft=[],tPrev=0;
   function perf(t){if(tPrev){ft.push(t-tPrev);if(ft.length>40){const a=ft.reduce((s,x)=>s+x,0)/ft.length;ft=[];if(a>30&&dpr>0.75){dpr=Math.max(0.75,dpr-0.25);renderer.setPixelRatio(dpr);size()}}}tPrev=t}
   function frame(t){
     raf=0;if(!visible||!ready){tPrev=0;return}
-    const want=!lastUser||t-lastUser>2500?2:0; // spin eases back in after a drag
-    ctl.autoRotateSpeed+=(want-ctl.autoRotateSpeed)*0.035;
-    ctl.update();renderer.render(scene,cam);perf(t);raf=requestAnimationFrame(frame);
+    const idle=!paused&&(!lastUser||t-lastUser>2500); // after the delay: spin eases back in, zoom eases back to default
+    ctl.autoRotateSpeed+=((idle?2:0)-ctl.autoRotateSpeed)*0.035;if(ctl.autoRotateSpeed<0.002)ctl.autoRotateSpeed=0;
+    if(idle){const off=cam.position.clone().sub(ctl.target),d=off.length();if(Math.abs(d-fit.d)>fit.d*0.001){off.setLength(d+(fit.d-d)*0.06);cam.position.copy(ctl.target).add(off);dirty=true}}
+    if(ctl.update()||dirty||ctl.autoRotateSpeed>0){renderer.render(scene,cam);dirty=false;perf(t)}else tPrev=0;
+    raf=requestAnimationFrame(frame);
   }
   function wake(){if(!raf)raf=requestAnimationFrame(frame)}
 
