@@ -277,7 +277,36 @@
       "vx": 2.47,
       "y0": 0.285
     },
-    "conclusion": "Only a small portion of the flywheel's energy is transferred to the ball, even in an ideal scenario. Some energy is lost to air resistance, heat, sound, chassis flex, and ball slip. The flywheel's quick recovery time shows we have room to increase compression, allowing us to shoot multiple balls consistently in a short time. Testing confirmed this. We'll use this data to further tune and program our robot. To improve accuracy with changing hood angles (25° to 50°), we can plot distance and height, then create a function to calculate the ball's energy at each angle."
+    "conclusion": "Only a small portion of the flywheel's energy is transferred to the ball, even in an ideal scenario. Some energy is lost to air resistance, heat, sound, chassis flex, and ball slip. The flywheel's quick recovery time shows we have room to increase compression, allowing us to shoot multiple balls consistently in a short time. Testing confirmed this. We'll use this data to further tune and program our robot. To improve accuracy with changing hood angles (25° to 50°), we can plot distance and height, then create a function to calculate the ball's energy at each angle.",
+    "facts": [
+      {
+        "value": 6000,
+        "unit": "rpm",
+        "label": "Flywheel motor speed"
+      },
+      {
+        "value": 71.19,
+        "unit": "J",
+        "label": "Energy stored in the spinning flywheel"
+      },
+      {
+        "value": 5.84,
+        "unit": "m/s",
+        "label": "Ball speed leaving the shooter"
+      },
+      {
+        "value": 8,
+        "unit": "rev/s",
+        "label": "Ball spin in the air"
+      }
+    ],
+    "losses": [
+      "Air resistance",
+      "Heat",
+      "Sound",
+      "Chassis flex",
+      "Ball slip"
+    ]
   },
   "control": [
     {

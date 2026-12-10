@@ -218,14 +218,62 @@ async function portfolio(){const d=await j("portfolio");
   const vb=[...sv.querySelectorAll(".ver [data-i]")],vp=sv.querySelector(".ver .sub");
   const vSet=i=>{pressed(vb,i);const v=sh.versions[i];swap(vp,`<div><span class="vbadge" style="--vc:${vc[i%3]}">${esc(v.name)}</span><p>${esc(v.text)}</p></div><figure class="pf-white"><img src="${esc(v.image)}" alt="Shooter ${esc(v.name)} CAD"></figure>`)};
   sv.addEventListener("click",e=>{const b=e.target.closest(".ver [data-i]");if(b)vSet(+b.dataset.i)});vSet(0);sh.versions.forEach(v=>{new Image().src=v.image});
-  /* Physics */
-  const ph=d.physics,pv=$("#pfPhysics"),L=ph.launch,g=9.81;
-    pv.innerHTML=`<div class="pf-card pf-pad rq"><span class="kick">Research question</span><p>${esc(ph.question)}</p></div>
-    <div class="two pf-gap"><div class="steps">${ph.steps.map((s,i)=>`<details class="pf-card step"${i?"":" open"}><summary><b>${i+1}</b>${esc(s.title)}</summary><div class="step-body"><ul class="given">${s.given.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><div class="math">${s.math.map(t=>`<div>${esc(t)}</div>`).join("")}</div></div></details>`).join("")}</div>
-    <div class="pf-gap-col"><div class="pf-card pf-pad energy"><h3>Where the energy goes</h3><div class="eb"><div class="eb-h"><span>Flywheel</span><b>${ph.flywheel}<small> J</small></b></div><div class="etrack"><i style="--w:1"></i></div></div><div class="eb"><div class="eb-h"><span>Artifact</span><b>${ph.ball}<small> J</small></b></div><div class="etrack"><i class="ball" style="--w:${ph.ball/ph.flywheel}"></i></div></div><div class="eff"><b data-eff="${ph.efficiency}">0.00%</b><span>of the flywheel's energy reaches the ball</span></div></div></div></div>
-    <div class="pf-card pf-pad"><h3>Conclusion</h3><p>${esc(ph.conclusion)}</p></div>`;
-  const en=pv.querySelector(".energy");
-  new IntersectionObserver((es,io)=>es.forEach(e=>{if(!e.isIntersecting)return;io.disconnect();en.classList.add("go");const b=en.querySelector("[data-eff]"),v=+b.dataset.eff,t0=performance.now();const f=n=>{const k=Math.min((n-t0)/1400,1),e2=1-Math.pow(1-k,3);b.textContent=(v*e2).toFixed(2)+"%";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.4}).observe(en);
+  /* Physics: a playful toy built on the team's real numbers (data/portfolio.json physics) */
+  const ph=d.physics,pv=$("#pfPhysics"),FW=ph.flywheel,BALL=ph.ball,EFF=ph.efficiency;
+  const fmt=(v,dp)=>Number(v).toLocaleString(undefined,{minimumFractionDigits:dp,maximumFractionDigits:dp});
+  const dps=v=>(String(v).split(".")[1]||"").length;
+  const spokes=[0,60,120,180,240,300].map(a=>`<circle cx="${100+52*Math.cos(a*Math.PI/180)}" cy="${100+52*Math.sin(a*Math.PI/180)}" r="13" />`).join("");
+  pv.innerHTML=`<div class="phx">
+    <div class="phx-q"><span class="phx-bub">The big question</span><p>${esc(ph.question)}</p></div>
+    <div class="phx-toy pf-card">
+      <div class="phx-stage" aria-hidden="true">
+        <svg viewBox="0 0 400 300" class="phx-svg"><path class="phx-hood" d="M150 60 Q 300 40 330 170" /><g class="phx-fw" style="transform-origin:150px 190px"><g transform="translate(50 90)"><circle cx="100" cy="100" r="92" class="fw-o"/><circle cx="100" cy="100" r="74" class="fw-i"/><g class="fw-h">${spokes}</g><circle cx="100" cy="100" r="16" class="fw-hub"/></g></g>
+        <g class="phx-ball"><circle cx="270" cy="112" r="34" /><path d="M244 100 Q270 118 296 100 M244 124 Q270 106 296 124" /></g></svg>
+        <div class="phx-pop" hidden></div>
+      </div>
+      <div class="phx-ctl">
+        <div class="phx-read"><span>Flywheel</span><b class="phx-rpm">0</b><small>rpm</small></div>
+        <div class="phx-bar"><i class="phx-fill"></i></div>
+        <div class="phx-read sm"><span>Energy stored</span><b class="phx-j">0.00</b><small>J</small></div>
+        <button type="button" class="btn phx-go">Hold to spin it up</button>
+        <p class="phx-tip">Hold until it hits ${fmt(6000,0)} rpm, then let go to shoot.</p>
+      </div>
+    </div>
+    <div class="phx-facts">${(ph.facts||[]).map((f,i)=>`<div class="phx-fact" style="--i:${i}"><b data-v="${f.value}">0</b><small>${esc(f.unit)}</small><span>${esc(f.label)}</span></div>`).join("")}</div>
+    <div class="phx-split pf-card">
+      <div class="phx-eff"><span class="phx-bub alt">Plot twist</span><b data-eff="${EFF}">0.00%</b><p>of the flywheel's ${fmt(FW,2)} J actually ends up in the ball (${fmt(BALL,2)} J).</p></div>
+      <div class="phx-loss"><h3>So where did the rest go?</h3><ul>${(ph.losses||[]).map((l,i)=>`<li style="--i:${i}">${esc(l)}</li>`).join("")}</ul></div>
+    </div>
+    <details class="phx-math"><summary><span>Show the math</span><em>for the nerds</em></summary><div class="phx-steps">${ph.steps.map((s,i)=>`<div class="phx-step"><b>${i+1}</b><h4>${esc(s.title)}</h4><ul>${s.given.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><div class="phx-eq">${s.math.map(t=>`<div>${esc(t)}</div>`).join("")}</div></div>`).join("")}</div></details>
+    <div class="phx-so"><span class="phx-bub">So what?</span><p>${esc(ph.conclusion)}</p></div>
+  </div>`;
+  {
+    const toy=pv.querySelector(".phx-toy"),fw=toy.querySelector(".phx-fw"),ball=toy.querySelector(".phx-ball"),fill=toy.querySelector(".phx-fill"),rpmEl=toy.querySelector(".phx-rpm"),jEl=toy.querySelector(".phx-j"),go=toy.querySelector(".phx-go"),tip=toy.querySelector(".phx-tip"),pop=toy.querySelector(".phx-pop");
+    let charge=0,hold=false,ang=0,raf=0,last=0,fired=false,reload=0;
+    const say=t=>{tip.textContent=t};
+    const shoot=()=>{fired=true;toy.classList.remove("full");ball.classList.remove("fly");void ball.getBBox();ball.classList.add("fly");
+      pop.hidden=false;pop.innerHTML=`<b>${fmt(BALL,2)} J</b><span>made it into the ball</span>`;pop.classList.remove("in");void pop.offsetWidth;pop.classList.add("in");
+      say(`Only ${fmt(EFF,2)}% of that energy went into the shot. Spin it again?`);go.textContent="Spin it again";
+      reload=setTimeout(()=>{ball.classList.remove("fly");ball.classList.add("load");setTimeout(()=>ball.classList.remove("load"),500)},1700)};
+    const tick=t=>{raf=0;const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+      if(hold&&!fired)charge=Math.min(1,charge+dt/1.6);else charge=Math.max(0,charge-dt*(fired?.6:.9));
+      if(fired&&charge===0&&!hold)fired=false;
+      ang=(ang+charge*charge*2600*dt)%360;fw.style.transform=`rotate(${ang}deg)`;
+      fill.style.transform=`scaleX(${charge*charge})`;rpmEl.textContent=fmt(Math.round(charge*6000/10)*10,0);jEl.textContent=fmt(FW*charge*charge,2);
+      toy.classList.toggle("full",charge>=1&&hold&&!fired);
+      if(charge>0||hold)raf=requestAnimationFrame(tick);else last=0};
+    const run=()=>{if(!raf){last=0;raf=requestAnimationFrame(tick)}};
+    const down=e=>{if(e.type==="keydown"&&e.key!==" "&&e.key!=="Enter")return;if(e.repeat)return;e.preventDefault();fired=false;clearTimeout(reload);hold=true;go.textContent="Keep holding…";ball.classList.remove("fly");pop.hidden=true;say("Spinning up…");run()};
+    const up=()=>{if(!hold)return;hold=false;if(fired)return;if(charge>=1)shoot();else{go.textContent="Hold to spin it up";say(`Let go at ${fmt(Math.round(charge*6000/10)*10,0)} rpm. Hold all the way to ${fmt(6000,0)}!`)}run()};
+    go.addEventListener("pointerdown",down);go.addEventListener("keydown",down);
+    addEventListener("pointerup",up);addEventListener("pointercancel",up);go.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")up()});go.addEventListener("contextmenu",e=>e.preventDefault());
+  }
+  {
+    const facts=pv.querySelector(".phx-facts"),split=pv.querySelector(".phx-split");
+    const count=(el,v,dp,suf,ms)=>{const t0=performance.now();const f=n=>{const k=Math.min((n-t0)/ms,1),e2=1-Math.pow(1-k,3);el.textContent=fmt(v*e2,dp)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+    new IntersectionObserver((es,io)=>{if(!es[0].isIntersecting)return;io.disconnect();facts.classList.add("go");facts.querySelectorAll("[data-v]").forEach((b,i)=>setTimeout(()=>count(b,+b.dataset.v,dps(b.dataset.v),"",1100),i*120))},{threshold:.35}).observe(facts);
+    new IntersectionObserver((es,io)=>{if(!es[0].isIntersecting)return;io.disconnect();split.classList.add("go");const b=split.querySelector("[data-eff]");count(b,+b.dataset.eff,2,"%",1400)},{threshold:.35}).observe(split);
+  }
   /* Control */
   $("#pfControl").innerHTML=`<div class="ctl">${d.control.map(c=>`<article class="pf-card"><figure class="${/field/.test(c.image)?"dark":"pf-white"}"><img loading="lazy" src="${esc(c.image)}" alt="${esc(c.title)}"></figure><div class="pf-pad"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div></article>`).join("")}</div>`;
 }

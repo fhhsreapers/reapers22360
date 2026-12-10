@@ -1,6 +1,13 @@
 {
-  "current": "0.51",
+  "current": "0.52",
   "versions": [
+    {
+      "version": "0.52",
+      "date": "2026-12-10",
+      "changes": [
+        "Physics section is now playful: hold a button to spin up the flywheel to 6,000 rpm and let go to shoot the ball, with fun stat cards, a \"where did the rest go\" section, and the full math tucked behind a Show the math toggle"
+      ]
+    },
     {
       "version": "0.51",
       "date": "2026-12-10",
