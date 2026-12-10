@@ -1,6 +1,14 @@
 {
-  "current": "0.48",
+  "current": "0.49",
   "versions": [
+    {
+      "version": "0.49",
+      "date": "2026-12-10",
+      "changes": [
+        "3D Lil' Grim is now much more detailed and sits beside the robot intro as a spinning bot with no background (drag sideways to turn it)",
+        "Note under it that this is the current CAD design and the robot will keep changing"
+      ]
+    },
     {
       "version": "0.48",
       "date": "2026-12-10",
