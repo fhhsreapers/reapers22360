@@ -1,6 +1,14 @@
 {
-  "current": "0.55",
+  "current": "0.56",
   "versions": [
+    {
+      "version": "0.56",
+      "date": "2026-12-10",
+      "changes": [
+        "Physics toy redrawn as a clean sticker style shooter: the flywheel spins up, the ball rides the hood and shoots out, then pops back in",
+        "Home ribbon banner now shows real team facts instead of buzzwords"
+      ]
+    },
     {
       "version": "0.55",
       "date": "2026-12-10",

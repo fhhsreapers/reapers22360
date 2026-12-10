@@ -225,8 +225,7 @@ async function portfolio(){const d=await j("portfolio");
   pv.innerHTML=`<div class="phx">
     <div class="phx-q"><span class="phx-bub">The big question</span><p>${esc(ph.question)}</p></div>
     <div class="phx-toy pf-card">
-      <div class="phx-stage" aria-hidden="true">
-        <img class="phx-l phx-sh" src="images/phx/shooter.webp" alt=""><img class="phx-l phx-wh" src="images/phx/wheel.webp" alt=""><img class="phx-l phx-bl" src="images/phx/ball.webp" alt="">
+      <div class="phx-stage" aria-hidden="true"><svg viewBox="-25 -40 400 380" class="phx-svg"><rect x="20" y="295" width="300" height="30" rx="15" class="s-plate"/><path d="M17.2 279.5A170 170 0 0 1 106.3 47.4C176.3 27.4 288 135 288 205L288 299L23.2 299Z" class="s-side"/><path d="M31.6 272.5A154 154 0 0 1 112.3 62.2" class="s-hood"/><circle cx="31.6" cy="272.5" r="7" class="s-cap"/><circle cx="112.3" cy="62.2" r="7" class="s-cap"/><g class="s-ml"><path d="M223.9 128.0A94 94 0 0 1 260.8 180.7"/><path d="M262.6 221.3A94 94 0 0 1 230.4 277.0"/></g><g class="s-fw"><circle cx="170" cy="205" r="78" class="s-tire"/><g class="s-tr"><path d="M246.0 205.0L239.0 205.0"/><path d="M241.4 231.0L234.8 228.6"/><path d="M228.2 253.9L222.9 249.4"/><path d="M208.0 270.8L204.5 264.8"/><path d="M183.2 279.8L182.0 273.0"/><path d="M156.8 279.8L158.0 273.0"/><path d="M132.0 270.8L135.5 264.8"/><path d="M111.8 253.9L117.1 249.4"/><path d="M98.6 231.0L105.2 228.6"/><path d="M94.0 205.0L101.0 205.0"/><path d="M98.6 179.0L105.2 181.4"/><path d="M111.8 156.1L117.1 160.6"/><path d="M132.0 139.2L135.5 145.2"/><path d="M156.8 130.2L158.0 137.0"/><path d="M183.2 130.2L182.0 137.0"/><path d="M208.0 139.2L204.5 145.2"/><path d="M228.2 156.1L222.9 160.6"/><path d="M241.4 179.0L234.8 181.4"/></g><circle cx="170" cy="205" r="66" class="s-rim"/><g class="s-ws"><path d="M158.0 165.8A41 41 0 0 1 182.0 165.8"/><path d="M203.6 181.5A41 41 0 0 1 211.0 204.3"/><path d="M202.7 229.7A41 41 0 0 1 183.3 243.8"/><path d="M156.7 243.8A41 41 0 0 1 137.3 229.7"/><path d="M129.0 204.3A41 41 0 0 1 136.4 181.5"/></g><circle cx="170" cy="205" r="15" class="s-hub"/><path d="M177.0 205.0L173.5 211.1L166.5 211.1L163.0 205.0L166.5 198.9L173.5 198.9Z" class="s-hex"/></g><g class="s-ball"><g class="s-bspin"><circle r="34" class="s-bf"/><g class="s-bh"><circle r="5"/><circle cx="17.0" cy="0.0" r="4.2"/><circle cx="8.5" cy="14.7" r="4.2"/><circle cx="-8.5" cy="14.7" r="4.2"/><circle cx="-17.0" cy="0.0" r="4.2"/><circle cx="-8.5" cy="-14.7" r="4.2"/><circle cx="8.5" cy="-14.7" r="4.2"/></g></g><path d="M-20 -14A24 24 0 0 1 -4 -26" class="s-hl"/></g></svg>
         <div class="phx-pop" hidden></div>
       </div>
       <div class="phx-ctl">
@@ -246,25 +245,41 @@ async function portfolio(){const d=await j("portfolio");
     <div class="phx-so"><span class="phx-bub">So what?</span><p>${esc(ph.conclusion)}</p></div>
   </div>`;
   {
-    const toy=pv.querySelector(".phx-toy"),fw=toy.querySelector(".phx-wh"),ball=toy.querySelector(".phx-bl"),fill=toy.querySelector(".phx-fill"),rpmEl=toy.querySelector(".phx-rpm"),jEl=toy.querySelector(".phx-j"),go=toy.querySelector(".phx-go"),tip=toy.querySelector(".phx-tip"),pop=toy.querySelector(".phx-pop");
-    let charge=0,hold=false,ang=0,raf=0,last=0,fired=false,reload=0;
+    const toy=pv.querySelector(".phx-toy"),fw=toy.querySelector(".s-fw"),ball=toy.querySelector(".s-ball"),bspin=toy.querySelector(".s-bspin"),ml=toy.querySelector(".s-ml"),fill=toy.querySelector(".phx-fill"),rpmEl=toy.querySelector(".phx-rpm"),jEl=toy.querySelector(".phx-j"),go=toy.querySelector(".phx-go"),tip=toy.querySelector(".phx-tip"),pop=toy.querySelector(".phx-pop");
+    // geometry matches the drawing: wheel center, ball path radius, rest and exit angles
+    const CX=170,CY=205,RP=112,A0=-190,A1=-112,D2R=Math.PI/180,ex=Math.cos(A1*D2R),ey=Math.sin(A1*D2R),tx=-ey,ty=ex;
+    let charge=0,hold=false,ang=0,bang=0,raf=0,last=0,shot=null,reload=0,pressT=0;
+    const place=(x,y,sc,op)=>{ball.setAttribute("transform",`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${sc.toFixed(3)})`);ball.style.opacity=op};
+    const atAngle=a=>[CX+RP*Math.cos(a*D2R),CY+RP*Math.sin(a*D2R)];
+    const rest=()=>{const [x,y]=atAngle(A0);place(x,y,1,1)};rest();
     const say=t=>{tip.textContent=t};
-    const shoot=()=>{fired=true;toy.classList.remove("full");ball.classList.remove("fly");void ball.offsetWidth;ball.classList.add("fly");
-      pop.hidden=false;pop.innerHTML=`<b>${fmt(BALL,2)} J</b><span>made it into the ball</span>`;pop.classList.remove("in");void pop.offsetWidth;pop.classList.add("in");
-      say(`Only ${fmt(EFF,2)}% of that energy went into the shot. Spin it again?`);go.textContent="Spin it again";
-      reload=setTimeout(()=>{ball.classList.remove("fly");ball.classList.add("load");setTimeout(()=>ball.classList.remove("load"),500)},1700)};
+    const rpmNow=()=>Math.round(charge*6000/10)*10;
+    function fire(t){shot={t0:t};toy.classList.remove("full");pop.hidden=true;pop.classList.remove("in");
+      say(`Only ${fmt(EFF,2)}% of that energy went into the shot. Spin it again?`);go.textContent="Spin it again";go.disabled=true}
+    function stepShot(t){const e=(t-shot.t0)/1000;
+      if(e<.34){const k=e/.34,a=A0+(A1-A0)*k*k;const [x,y]=atAngle(a);place(x,y,1,1);bang+=14}         // rides the hood, speeding up
+      else if(e<1.05){const k=(e-.34)/.71,d=420*(e-.34);const [x0,y0]=atAngle(A1);
+        place(x0+tx*d,y0+ty*d,1-.25*k,k<.6?1:1-(k-.6)/.4);bang+=10;                                       // flies off along the hood's exit
+        if(!pop.classList.contains("in")&&e>.98){pop.hidden=false;pop.innerHTML=`<b>${fmt(BALL,2)} J</b><span>made it into the ball</span>`;void pop.offsetWidth;pop.classList.add("in")}}
+      else if(e<1.7){ball.style.opacity=0;if(!pop.classList.contains("in")){pop.hidden=false;pop.innerHTML=`<b>${fmt(BALL,2)} J</b><span>made it into the ball</span>`;void pop.offsetWidth;pop.classList.add("in")}}
+      else{const k=Math.min(1,(e-1.7)/.4),o=1+2.2*(k-1)*(k-1)*(k-1)+1.2*(k-1)*(k-1);const [x,y]=atAngle(A0);place(x,y,Math.max(.01,o),1); // pops back in
+        if(k>=1){shot=null;go.disabled=false;if(!hold)go.textContent="Spin it again"}}
+      bspin.setAttribute("transform",`rotate(${bang%360})`)}
     const tick=t=>{raf=0;const dt=Math.min(.05,(t-(last||t))/1000);last=t;
-      if(hold&&!fired)charge=Math.min(1,charge+dt/1.6);else charge=Math.max(0,charge-dt*(fired?.6:.9));
-      if(fired&&charge===0&&!hold)fired=false;
-      ang=(ang+charge*charge*2600*dt)%360;fw.style.transform=`rotate(${ang}deg)`;
-      fill.style.transform=`scaleX(${charge*charge})`;rpmEl.textContent=fmt(Math.round(charge*6000/10)*10,0);jEl.textContent=fmt(FW*charge*charge,2);
-      toy.classList.toggle("full",charge>=1&&hold&&!fired);
-      if(charge>0||hold)raf=requestAnimationFrame(tick);else last=0};
+      if(hold&&!shot)charge=Math.min(1,charge+dt/1.6);else charge=Math.max(0,charge-dt*(shot?.55:.9));
+      ang=(ang+charge*charge*1500*dt)%360;fw.setAttribute("transform",`rotate(${ang.toFixed(2)} ${CX} ${CY})`);
+      ml.style.opacity=(charge*charge).toFixed(3);
+      fill.style.transform=`scaleX(${(charge*charge).toFixed(4)})`;rpmEl.textContent=fmt(rpmNow(),0);jEl.textContent=fmt(FW*charge*charge,2);
+      const full=charge>=1&&hold&&!shot;toy.classList.toggle("full",full);if(full)go.textContent="Let go to shoot!";
+      if(shot)stepShot(t);
+      if(charge>0||hold||shot)raf=requestAnimationFrame(tick);else last=0};
     const run=()=>{if(!raf){last=0;raf=requestAnimationFrame(tick)}};
-    const down=e=>{if(e.type==="keydown"&&e.key!==" "&&e.key!=="Enter")return;if(e.repeat)return;e.preventDefault();fired=false;clearTimeout(reload);hold=true;go.textContent="Keep holding…";ball.classList.remove("fly");pop.hidden=true;say("Spinning up…");run()};
-    const up=()=>{if(!hold)return;hold=false;if(fired)return;if(charge>=1)shoot();else{go.textContent="Hold to spin it up";say(`Let go at ${fmt(Math.round(charge*6000/10)*10,0)} rpm. Hold all the way to ${fmt(6000,0)}!`)}run()};
-    go.addEventListener("pointerdown",down);go.addEventListener("keydown",down);
-    addEventListener("pointerup",up);addEventListener("pointercancel",up);go.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")up()});go.addEventListener("contextmenu",e=>e.preventDefault());
+    const down=e=>{if(e.type==="keydown"){if(e.key!==" "&&e.key!=="Enter")return;if(e.repeat){e.preventDefault();return}}
+      e.preventDefault();if(shot||hold)return;hold=true;pressT=performance.now();go.textContent="Keep holding";say("Spinning up");run()};
+    const up=()=>{if(!hold)return;hold=false;
+      if(charge>=1)fire(performance.now());else{go.textContent="Hold to spin it up";say(performance.now()-pressT<250?`Press and hold until it hits ${fmt(6000,0)} rpm.`:`Let go at ${fmt(rpmNow(),0)} rpm. Hold all the way to ${fmt(6000,0)}!`)}run()};
+    go.addEventListener("pointerdown",e=>{if(e.button===0||e.pointerType!=="mouse")down(e)});go.addEventListener("keydown",down);
+    addEventListener("pointerup",up);addEventListener("pointercancel",up);addEventListener("blur",up);go.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();up()}});go.addEventListener("contextmenu",e=>e.preventDefault());
   }
   {
     const facts=pv.querySelector(".phx-facts"),split=pv.querySelector(".phx-split");
