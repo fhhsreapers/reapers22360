@@ -1,6 +1,13 @@
 {
-  "current": "0.47",
+  "current": "0.48",
   "versions": [
+    {
+      "version": "0.48",
+      "date": "2026-12-10",
+      "changes": [
+        "Robot page: interactive 3D model of Lil' Grim from the team's CAD, with the CAD colors. Drag to spin, scroll or pinch to zoom, plus reset, auto spin and full screen buttons"
+      ]
+    },
     {
       "version": "0.47",
       "date": "2026-12-09",
