@@ -1,6 +1,13 @@
 {
-  "current": "0.57",
+  "current": "0.58",
   "versions": [
+    {
+      "version": "0.58",
+      "date": "2026-12-11",
+      "changes": [
+        "Admin page wording: the handoff now says to paste it into Claude or any AI to continue work on the site"
+      ]
+    },
     {
       "version": "0.57",
       "date": "2026-12-10",
