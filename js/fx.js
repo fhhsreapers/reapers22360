@@ -169,9 +169,30 @@ function bigCounts(){
 function run(){backdrop();hero();const h1=document.querySelector(".hero h1");if(h1)splitTitle(h1);const ph=document.querySelector(".head h1");if(ph)splitTitle(ph);reveals();mission();marquee();counts();tilt();scrollFx();sizeFx();bigCounts()}
 document.addEventListener("site:ready",run,{once:true});
 })();
-/* v0.33 easter egg: click the home logo for a spin */
-(()=>{const b=document.querySelector(".hero .badge");if(!b||!b.animate)return;let n=0,t=0,busy=null;
+/* Easter egg: click the home logo and it hops around (v0.59). Five quick clicks still do the big spin. */
+(()=>{const b=document.querySelector(".hero .badge");if(!b||!b.animate)return;let n=0,t=0,busy=null,side=1;const timers=[];
+const up="cubic-bezier(.2,.75,.35,1)",down="cubic-bezier(.6,0,.85,.4)";
+function burst(big){const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.bottom-4,cnt=big?10:6;
+  for(let i=0;i<cnt;i++){const s=document.createElement("span");s.className="logo-pop";s.textContent=i%3?"✦":"♥";s.style.left=cx+"px";s.style.top=cy+"px";document.body.appendChild(s);
+    const a=Math.PI*(1.05+.9*i/(cnt-1))+(Math.random()-.5)*.25,d=(big?70:44)+Math.random()*26;
+    s.animate([{translate:"-50% -50%",scale:.3,opacity:1},{translate:`calc(-50% + ${Math.cos(a)*d}px) calc(-50% + ${Math.sin(a)*d}px)`,scale:1,opacity:1,offset:.55},{translate:`calc(-50% + ${Math.cos(a)*d*1.2}px) calc(-50% + ${Math.sin(a)*d*1.2+14}px)`,scale:.6,opacity:0}],{duration:700+Math.random()*200,easing:"cubic-bezier(.2,.8,.3,1)"}).onfinish=()=>s.remove()}}
+function hop(){side=-side;const dx=side*Math.min(70,innerWidth*.12),D=1500,dir=side;
+  timers.forEach(clearTimeout);timers.length=0;
+  busy=b.animate([
+    {translate:"0 0",scale:"1 1",rotate:"0deg",easing:"ease-out"},
+    {translate:"0 8px",scale:"1.18 .78",rotate:`${-8*dir}deg`,offset:.1,easing:up},
+    {translate:`${dx*.5}px -110px`,scale:".9 1.14",rotate:`${190*dir}deg`,offset:.32,easing:down},
+    {translate:`${dx}px 0`,scale:"1.22 .8",rotate:`${360*dir}deg`,offset:.48,easing:"ease-out"},
+    {translate:`${dx}px 0`,scale:"1 1",rotate:`${360*dir}deg`,offset:.53,easing:up},
+    {translate:`${dx*.5}px -46px`,scale:".95 1.07",rotate:`${(360-14)*dir}deg`,offset:.65,easing:down},
+    {translate:"0 0",scale:"1.12 .88",rotate:`${360*dir}deg`,offset:.77,easing:up},
+    {translate:"0 -12px",scale:"1 1.02",rotate:`${(360+8)*dir}deg`,offset:.85,easing:down},
+    {translate:"0 0",scale:"1.05 .95",rotate:`${(360-6)*dir}deg`,offset:.91,easing:"ease-in-out"},
+    {translate:"0 0",scale:"1 1",rotate:`${360*dir}deg`}],{duration:D});
+  timers.push(setTimeout(()=>burst(false),D*.48),setTimeout(()=>burst(true),D*.77))}
 b.addEventListener("click",()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;const big=n>=5;if(big)n=0;
   if(busy)busy.cancel();
-  busy=b.animate(big?[{rotate:"0deg",scale:1},{rotate:"-25deg",scale:.85,offset:.12},{rotate:"1080deg",scale:1.25,offset:.8},{rotate:"1080deg",scale:1}]:[{rotate:"0deg",scale:1},{rotate:"-20deg",scale:.9,offset:.18},{rotate:"380deg",scale:1.12,offset:.75},{rotate:"360deg",scale:1}],{duration:big?1600:900,easing:"cubic-bezier(.3,.7,.2,1)"});
-  busy.onfinish=()=>busy=null})})();
+  if(!big){hop();busy.onfinish=()=>busy=null;return}
+  timers.forEach(clearTimeout);timers.length=0;
+  busy=b.animate([{rotate:"0deg",scale:1},{rotate:"-25deg",scale:.85,offset:.12},{rotate:"1080deg",scale:1.25,offset:.8},{rotate:"1080deg",scale:1}],{duration:1600,easing:"cubic-bezier(.3,.7,.2,1)"});
+  timers.push(setTimeout(()=>burst(true),1250));busy.onfinish=()=>busy=null})})();

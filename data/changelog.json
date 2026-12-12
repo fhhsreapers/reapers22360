@@ -1,6 +1,14 @@
 {
-  "current": "0.58",
+  "current": "0.59",
   "versions": [
+    {
+      "version": "0.59",
+      "date": "2026-12-12",
+      "changes": [
+        "Click the home page logo and it hops around, bounces, and pops little sparkles before settling (five quick clicks still do the big spin)",
+        "Test: animated ASCII wheat field under a moon on the home page, made of plain text (switch: asciiTest in data/site.json)"
+      ]
+    },
     {
       "version": "0.58",
       "date": "2026-12-11",
