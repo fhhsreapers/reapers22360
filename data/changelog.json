@@ -1,6 +1,13 @@
 {
-  "current": "0.61",
+  "current": "0.62",
   "versions": [
+    {
+      "version": "0.62",
+      "date": "2026-12-12",
+      "changes": [
+        "No more sideways scrolling: the page can no longer be dragged or swiped left and right (the tilted ribbon poked past the edge on the home page)"
+      ]
+    },
     {
       "version": "0.61",
       "date": "2026-12-12",

@@ -818,3 +818,5 @@ a.pillar{display:block;color:inherit;text-decoration:none;padding-bottom:30px}
 /* v0.61 Team page ASCII background (switch: asciiTeamBg in data/site.json) */
 .ascbg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .asc-bg .bgfx,.asc-bg .bgfx-c{display:none}
+/* v0.62 no sideways scrolling anywhere (tilted ribbon and effects could poke past the edge) */
+html,body{overflow-x:clip}
