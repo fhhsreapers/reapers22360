@@ -528,7 +528,8 @@ body{position:relative}
 .oi-g img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-sm)}
 .oi .btn{margin-top:18px}
 @media(max-width:800px){.oi-wrap{padding-left:8px}.oi.has-ph{grid-template-columns:1fr}.oi-ph{order:-1}}
-.hero .badge{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero .badge{cursor:grab;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-drag:none;position:relative;z-index:3}
+.hero .badge.grabbed{cursor:grabbing}
 /* v0.34 team layout: centered mentors and leads, three equal columns */
 #members .sh.tc{justify-content:center;text-align:center}
 .roster.ctr{display:flex;flex-wrap:wrap;justify-content:center;gap:48px 28px}
@@ -814,3 +815,6 @@ a.pillar{display:block;color:inherit;text-decoration:none;padding-bottom:30px}
 .asc-stage{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);background:radial-gradient(120% 90% at 78% 20%,rgba(179,16,30,.16),transparent 60%),#030304;border:1px solid var(--hair);cursor:default;touch-action:pan-y}
 .asc-stage canvas{display:block}
 .logo-pop{position:fixed;z-index:60;pointer-events:none;color:var(--red-ink);font:700 18px/1 var(--body);will-change:translate,opacity}
+/* v0.61 Team page ASCII background (switch: asciiTeamBg in data/site.json) */
+.ascbg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.asc-bg .bgfx,.asc-bg .bgfx-c{display:none}

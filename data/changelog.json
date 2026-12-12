@@ -1,6 +1,15 @@
 {
-  "current": "0.60",
+  "current": "0.61",
   "versions": [
+    {
+      "version": "0.61",
+      "date": "2026-12-12",
+      "changes": [
+        "Team page background is now a scene made of tiny text characters: drifting red mist, a moon, fireflies that follow your cursor, ripples when you click, and wheat swaying at the bottom (switch: asciiTeamBg in data/site.json)",
+        "Home ASCII test switched off",
+        "Logo: grab it and fling it, it bounces around and hops back home; clicking mid trick starts the next one right away; livelier roll, nod, shake, jelly, heartbeat, pendulum and wave tricks"
+      ]
+    },
     {
       "version": "0.60",
       "date": "2026-12-12",

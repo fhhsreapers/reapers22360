@@ -78,7 +78,7 @@ function gfund(S){if(!gfmOn(S))return;const r=+S.gofundmeRaised||0,g=+S.gofundme
   const m=box.querySelector(".gf-m");if(!m)return;const b=m.querySelector("b");
   new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();m.classList.add("go");const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/1400),q=1-Math.pow(1-k,3);b.textContent=money(r*q);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.3}).observe(m)})}
 async function init(){
-  const S=await j("site");chrome(S);gfund(S);if(S.asciiTest){const a=$("[data-ascii]");if(a)a.hidden=false}
+  const S=await j("site");chrome(S);gfund(S);if(S.asciiTest){const a=$("[data-ascii]");if(a)a.hidden=false}if(S.asciiTeamBg&&document.body.dataset.page==="about")document.documentElement.classList.add("asc-bg");
   document.title=`${document.title} · ${S.teamName} ${S.teamNumber}`;
   const P=document.body.dataset.page;
   try{
