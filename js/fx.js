@@ -226,8 +226,21 @@ function next(){let k;if(st.i<st.order.length)k=st.order[st.i++];else{do k=Math.
 /* first visit hint: a little hand drawn "click me!" arrow beside the logo, gone after the first click */
 let hint=null;
 try{if(!localStorage.logoHintDone){hint=document.createElement("span");hint.className="logo-hint";hint.setAttribute("aria-hidden","true");
-  hint.innerHTML='<svg viewBox="0 0 150 70" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="lh-a" d="M72 22C52 12 30 16 18 38"/><path class="lh-h" d="M10 29L17 40L29 35"/><text x="78" y="28" class="lh-t" stroke="none" fill="currentColor">click me!</text><path class="lh-u" d="M80 36C96 39 118 39 138 34"/></svg>';
-  b.after(hint);const place=()=>{hint.style.left=(b.offsetLeft+b.offsetWidth-6)+"px";hint.style.top=(b.offsetTop-26)+"px"};place();addEventListener("resize",place)}}catch(e){}
+  hint.innerHTML='<svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="lh-a"/><path class="lh-h"/><text x="78" y="28" class="lh-t" stroke="none" fill="currentColor">click &amp; drag me!</text><path class="lh-u" d="M80 36C110 40 160 40 214 33"/></svg>';
+  b.after(hint);
+  /* the arrow is worked out from the logo's real size so it always points at the middle of the circle */
+  const place=()=>{const bw=b.offsetWidth,hw=hint.offsetWidth||230,sc=hw/230;
+    hint.style.left=(b.offsetLeft+bw-6)+"px";hint.style.top=(b.offsetTop-26)+"px";
+    const svg=hint.querySelector("svg");svg.setAttribute("viewBox","0 0 230 70");
+    const cx=(-bw/2+6)/sc,cy=(b.offsetHeight/2+26)/sc,Sx=72,Sy=22;
+    let ux=Sx-cx,uy=Sy-cy;const ul=Math.hypot(ux,uy);ux/=ul;uy/=ul;{const r=-.55,c=Math.cos(r),s=Math.sin(r);[ux,uy]=[ux*c-uy*s,ux*s+uy*c]}/* tip comes in from a bit above for a hand drawn curve */
+    const rr=(bw/2+12)/sc,Ex=cx+ux*rr,Ey=cy+uy*rr,Cx=Ex+ux*44,Cy=Ey+uy*44;
+    hint.querySelector(".lh-a").setAttribute("d",`M${Sx} ${Sy}Q${Cx.toFixed(1)} ${Cy.toFixed(1)} ${(Ex+ux*12).toFixed(1)} ${(Ey+uy*12).toFixed(1)}L${Ex.toFixed(1)} ${Ey.toFixed(1)}`);
+    /* arrowhead: two short strokes angled back from the tip along the line to the center */
+    const dx=-ux,dy=-uy,h=(a)=>[Ex-(dx*Math.cos(a)-dy*Math.sin(a))*12,Ey-(dx*Math.sin(a)+dy*Math.cos(a))*12];
+    const [ax,ay]=h(.6),[bx,by]=h(-.6);
+    hint.querySelector(".lh-h").setAttribute("d",`M${ax.toFixed(1)} ${ay.toFixed(1)}L${Ex.toFixed(1)} ${Ey.toFixed(1)}L${bx.toFixed(1)} ${by.toFixed(1)}`)};
+  place();addEventListener("resize",place);addEventListener("load",place)}}catch(e){}
 function hintDone(){if(!hint)return;try{localStorage.logoHintDone=1}catch(e){}const h=hint;hint=null;h.classList.add("bye");setTimeout(()=>h.remove(),600)}
 function trick(){hintDone();if(busy)busy.cancel();timers.forEach(clearTimeout);timers.length=0;const [kf,d]=T[next()]();
   busy=b.animate(kf,{duration:d,easing:kf.some(f=>f.easing)?"linear":soft});const me=busy;me.onfinish=()=>{if(busy===me)busy=null}}

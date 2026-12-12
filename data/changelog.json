@@ -1,6 +1,15 @@
 {
-  "current": "0.64",
+  "current": "0.65",
   "versions": [
+    {
+      "version": "0.65",
+      "date": "2026-12-12",
+      "changes": [
+        "Team page: the ASCII background is now a Beta switch in the top left corner (off by default, remembered per browser)",
+        "Photo frames line up on screens with a scrollbar, hover glow toned way down, and the wheat stays below the last row of names",
+        "Home hint now says \"click & drag me!\" and its arrow points at the middle of the logo"
+      ]
+    },
     {
       "version": "0.64",
       "date": "2026-12-12",

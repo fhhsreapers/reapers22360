@@ -9,8 +9,18 @@
    measured once (and on resize), never per frame. One canvas, characters stamped from a
    prebuilt sheet, about 30 fps, no blur. */
 (()=>{
+/* Beta switch in the top left corner. Off by default; the choice is remembered in this browser. */
+let on=false,booted=false;
+function setup(){
+  if(document.body.dataset.page!=="about"||!document.documentElement.classList.contains("asc-avail"))return;
+  const sw=document.createElement("button");sw.type="button";sw.className="asc-toggle";
+  sw.innerHTML='<span class="asc-k">ASCII mode</span><span class="asc-beta">Beta</span><span class="asc-sw" aria-hidden="true"><i></i></span>';
+  sw.title="Testing a new animated background made of text. Turn it on to try it.";document.body.appendChild(sw);
+  const set=v=>{on=v;sw.setAttribute("aria-pressed",v?"true":"false");document.documentElement.classList.toggle("asc-bg",v);try{localStorage.asciiBg=v?"1":"0"}catch(e){}if(v&&!booted){booted=true;start()}};
+  sw.addEventListener("click",()=>set(!on));
+  let saved="0";try{saved=localStorage.asciiBg||"0"}catch(e){}set(saved==="1");
+}
 function start(){
-  if(document.body.dataset.page!=="about"||!document.documentElement.classList.contains("asc-bg"))return;
   const cv=document.createElement("canvas");cv.className="ascbg";cv.setAttribute("aria-hidden","true");document.body.prepend(cv);
   const x=cv.getContext("2d");
   /* a second, see-through canvas on top of the page for the paint stroke, sparkles and ripples */
@@ -21,12 +31,12 @@ function start(){
   const LITE=["#eadad8","#e0c4c1","#d4aaa6","#c48a85","#b0605d","#9c2a33","#8e1422","#780c1a","#5c0612"];
   const NC=DARK.length;
   let C=0,R=0,cw=6,ch=10,dpr=1,W=0,H=0,PH=0,MB=0,last=0,t=0,sheet,V,O,small=false;
-  let moonV=.25,moonA=0,moon=[0,0,0],stroke=0,path=[],quiet=[],cards=[],flies=[],rip=[],trail=[],stars=[],wheat=[];
+  let WH=240,moonV=.25,moonA=0,moon=[0,0,0],stroke=0,path=[],quiet=[],cards=[],flies=[],rip=[],trail=[],stars=[],wheat=[];
   let cx=-1e4,cy=-1e4,mx=-1e4,my=-1e4,pmx=-1e4,pmy=-1e4,mvx=0,mvy=0,held=false;
   const rnd=Math.random;
   function build(){
     small=innerWidth<700;cw=small?5:6;ch=small?8:10;
-    dpr=(devicePixelRatio||1)>=1.5?2:1;W=innerWidth;H=innerHeight;
+    dpr=(devicePixelRatio||1)>=1.5?2:1;W=document.documentElement.clientWidth;H=innerHeight;/* clientWidth leaves out the scrollbar, so cells match the page exactly */
     cv.width=tv.width=W*dpr;cv.height=tv.height=H*dpr;C=Math.ceil(W/cw);R=Math.ceil(H/ch)+1;
     PH=document.documentElement.scrollHeight;
     const ft=document.querySelector("footer");MB=ft?ft.getBoundingClientRect().top+scrollY:PH;
@@ -41,6 +51,8 @@ function start(){
     /* photo boxes from layout offsets, so reveal slides and hover lifts do not shift the frames */
     const op=e=>{let l=0,tp=0;for(let q=e;q;q=q.offsetParent){l+=q.offsetLeft;tp+=q.offsetTop}return[l,tp,l+e.offsetWidth,tp+e.offsetHeight]};
     cards=[...document.querySelectorAll("#members figure > img, #members figure > .mono, .groupshot")].map((e,n)=>({r:op(e),ph:n*1.7,hot:0})).filter(c=>c.r[2]>c.r[0]);
+    /* wheat may only grow up to just under the lowest text on the page */
+    let lowest=0;for(const q of quiet)lowest=Math.max(lowest,q[3]);WH=Math.max(40,Math.min(240,MB-lowest-24));
     if(!flies.length)for(let i=0;i<(small?26:48);i++)flies.push({x:rnd()*W,y:rnd()*PH,vx:0,vy:0,p:rnd()*6.28});
     stars=[];const ns=Math.round(W*PH/9000);for(let i=0;i<ns;i++)stars.push({x:rnd()*W,y:rnd()*PH,p:rnd()*6.28,s:.6+rnd()*1.4,b:.3+rnd()*.5});
     const old=wheat;wheat=[];for(let i=0;i<C;i++)wheat.push(old[i]||{h:.45+.55*rnd(),ph:rnd()*6.28,head:rnd()<.4,a:0,v:0});
@@ -71,23 +83,23 @@ function start(){
       const cr=(Math.sin(lon*3)*Math.sin(lat*4+1)+.6*Math.sin(lon*7+lat*5))>.85?.14:0;put(i,j,.18+l*.8-cr)}
     /* photo outlines: dotted frame plus bright runners chasing around it; hover makes it glow */
     for(const c of cards){const r=c.r;if(r[3]<sy-20||r[1]>sy+H+20)continue;
-      const inside=mx>r[0]&&mx<r[2]&&my>r[1]&&my<r[3];c.hot+=((inside?1:0)-c.hot)*Math.min(1,dt*8);
+      const inside=mx>r[0]&&mx<r[2]&&my>r[1]&&my<r[3];c.hot+=((inside?1:0)-c.hot)*Math.min(1,dt*4);
       const i0=Math.round(r[0]/cw)-2,i1=Math.round(r[2]/cw)+1,a0=Math.round((r[1]-sy)/ch)-1,a1=Math.round((r[3]-sy)/ch);
-      const p=perim(i0,a0,i1,a1),L=p.length,runners=2+Math.round(c.hot*3),pos=(14+c.hot*40)*t;
-      for(let q=0;q<L;q+=c.hot>.5?1:2){const [i,j]=p[q];put(i,j,.3+c.hot*.3)}
-      for(let k=0;k<runners;k++){const head=(pos+c.ph*30+k*L/runners)%L;
-        for(let s=0;s<12;s++){const [i,j]=p[Math.floor(head-s+L)%L];put(i,j,(.98-s*.06)*(.8+c.hot*.2),s===0?STAR:0)}}
-      if(c.hot>.5&&rnd()<.5){const q=p[rnd()*L|0];trail.push({x:q[0]*cw,y:q[1]*ch+sy,vx:(rnd()-.5)*30,vy:-20-rnd()*40,life:1,o:rnd()<.3?HEART:STAR})}}
+      const p=perim(i0,a0,i1,a1),L=p.length,runners=2;c.run=(c.run||0)+dt*(14+c.hot*10);
+      for(let q=0;q<L;q+=2){const [i,j]=p[q];put(i,j,.3+c.hot*.12)}
+      for(let k=0;k<runners;k++){const head=(c.run+c.ph*30+k*L/runners)%L;
+        for(let s=0;s<12;s++){const [i,j]=p[Math.floor(head-s+L)%L];put(i,j,(.9-s*.06)*(.85+c.hot*.1),s===0?STAR:0)}}
+      if(c.hot>.5&&rnd()<.04){const q=p[rnd()*L|0];trail.push({x:q[0]*cw,y:q[1]*ch+sy,vx:(rnd()-.5)*30,vy:-20-rnd()*40,life:1,o:rnd()<.3?HEART:STAR})}}
     /* springy wheat above the footer */
     const by=(MB-sy)/ch-1;
     if(by-40<R){const mi=mx/cw,mj=(my-sy)/ch;
       for(let i=0;i<C;i++){const w=wheat[i];
         const wind=(Math.sin(i*.035-t*1.4+w.ph*.2)*.6+Math.sin(i*.011-t*.5)*.6)*3.5;
-        const Ht=Math.min(H*.3,240)*w.h/ch,dx=i-mi;
+        const Ht=Math.min(H*.3,WH)*w.h/ch,dx=i-mi;
         if(Math.abs(dx)<14&&mj>by-Ht-3&&mj<by+2){const f=1-Math.abs(dx)/14;w.v+=mvx/cw*f*.12+Math.sign(dx||1)*f*f*.6}
         w.v+=(wind-w.a)*.06;w.v*=.9;w.a+=w.v}
       for(let i=1;i<C-1;i++)wheat[i].a+=(wheat[i-1].a+wheat[i+1].a-2*wheat[i].a)*.08;/* neighbors tug on each other */
-      for(let i=0;i<C;i++){const w=wheat[i],lean=Math.max(-14,Math.min(14,w.a)),Ht=Math.min(H*.3,240)*w.h/ch,energy=Math.min(1,Math.abs(w.v)*.5+Math.max(0,(w.a-2)/6));
+      for(let i=0;i<C;i++){const w=wheat[i],lean=Math.max(-14,Math.min(14,w.a)),Ht=Math.min(H*.3,WH)*w.h/ch,energy=Math.min(1,Math.abs(w.v)*.5+Math.max(0,(w.a-2)/6));
         for(let q=0;q<Ht;q++){const f=q/Ht,sl=lean*2*f/Ht;put(i+lean*f*f,by-q,.2+f*.25+energy*f*.45,sl>.35?FW:sl<-.35?BK:BAR)}
         if(w.head)for(let q=0;q<4;q++)put(i+lean+lean*.04*q,by-Ht-q,.62+energy*.3-q*.06)}}
     /* ripples */
@@ -137,6 +149,7 @@ function start(){
   let lastSy=-1;
   function frame(now){
     requestAnimationFrame(frame);
+    cv.hidden=tv.hidden=!on;if(!on){held=false;return}
     if(document.hidden){last=now;return}
     const sy=scrollY;
     if(now-last<33&&Math.abs(sy-lastSy)<1)return;/* about 30 fps, but follow scrolling right away */
@@ -150,8 +163,8 @@ function start(){
   new MutationObserver(rb).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
   addEventListener("pointermove",e=>{cx=e.clientX;cy=e.clientY},{passive:true});
   /* hold the left button anywhere that is not a link, button or form field to paint */
-  addEventListener("pointerdown",e=>{if(e.button!==0)return;cx=e.clientX;cy=e.clientY;rip.push({x:cx,y:cy+scrollY,t});if(rip.length>5)rip.shift();
-    if(e.target.closest("a,button,input,textarea,select,summary,label,details,[contenteditable]"))return;
+  addEventListener("pointerdown",e=>{if(e.button!==0||!on)return;cx=e.clientX;cy=e.clientY;rip.push({x:cx,y:cy+scrollY,t});if(rip.length>5)rip.shift();
+    if(e.target.closest("a,button,input,textarea,select,summary,label,details,[contenteditable],.asc-toggle"))return;
     const dmx=e.clientX-moon[0],dmy=e.clientY+scrollY-moon[1];if(Math.hypot(dmx,dmy)<moon[2]){moonV+=6;for(let i=0;i<14;i++){const a=i/14*6.283;trail.push({x:moon[0]+Math.cos(a)*moon[2],y:moon[1]+Math.sin(a)*moon[2],vx:Math.cos(a)*90,vy:Math.sin(a)*90,life:1,o:STAR})}}
     e.preventDefault();stroke++;held=true;document.documentElement.classList.add("asc-paint")});
   const up=()=>{if(!held)return;held=false;document.documentElement.classList.remove("asc-paint");
@@ -159,5 +172,5 @@ function start(){
   addEventListener("pointerup",up);addEventListener("pointercancel",up);addEventListener("blur",up);
   requestAnimationFrame(frame);
 }
-document.addEventListener("site:ready",start,{once:true});
+document.addEventListener("site:ready",setup,{once:true});
 })();
