@@ -169,30 +169,56 @@ function bigCounts(){
 function run(){backdrop();hero();const h1=document.querySelector(".hero h1");if(h1)splitTitle(h1);const ph=document.querySelector(".head h1");if(ph)splitTitle(ph);reveals();mission();marquee();counts();tilt();scrollFx();sizeFx();bigCounts()}
 document.addEventListener("site:ready",run,{once:true});
 })();
-/* Easter egg: click the home logo and it hops around (v0.59). Five quick clicks still do the big spin. */
-(()=>{const b=document.querySelector(".hero .badge");if(!b||!b.animate)return;let n=0,t=0,busy=null,side=1;const timers=[];
-const up="cubic-bezier(.2,.75,.35,1)",down="cubic-bezier(.6,0,.85,.4)";
-function burst(big){const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.bottom-4,cnt=big?10:6;
-  for(let i=0;i<cnt;i++){const s=document.createElement("span");s.className="logo-pop";s.textContent=i%3?"✦":"♥";s.style.left=cx+"px";s.style.top=cy+"px";document.body.appendChild(s);
-    const a=Math.PI*(1.05+.9*i/(cnt-1))+(Math.random()-.5)*.25,d=(big?70:44)+Math.random()*26;
-    s.animate([{translate:"-50% -50%",scale:.3,opacity:1},{translate:`calc(-50% + ${Math.cos(a)*d}px) calc(-50% + ${Math.sin(a)*d}px)`,scale:1,opacity:1,offset:.55},{translate:`calc(-50% + ${Math.cos(a)*d*1.2}px) calc(-50% + ${Math.sin(a)*d*1.2+14}px)`,scale:.6,opacity:0}],{duration:700+Math.random()*200,easing:"cubic-bezier(.2,.8,.3,1)"}).onfinish=()=>s.remove()}}
-function hop(){side=-side;const dx=side*Math.min(70,innerWidth*.12),D=1500,dir=side;
-  timers.forEach(clearTimeout);timers.length=0;
-  busy=b.animate([
-    {translate:"0 0",scale:"1 1",rotate:"0deg",easing:"ease-out"},
-    {translate:"0 8px",scale:"1.18 .78",rotate:`${-8*dir}deg`,offset:.1,easing:up},
-    {translate:`${dx*.5}px -110px`,scale:".9 1.14",rotate:`${190*dir}deg`,offset:.32,easing:down},
-    {translate:`${dx}px 0`,scale:"1.22 .8",rotate:`${360*dir}deg`,offset:.48,easing:"ease-out"},
-    {translate:`${dx}px 0`,scale:"1 1",rotate:`${360*dir}deg`,offset:.53,easing:up},
-    {translate:`${dx*.5}px -46px`,scale:".95 1.07",rotate:`${(360-14)*dir}deg`,offset:.65,easing:down},
-    {translate:"0 0",scale:"1.12 .88",rotate:`${360*dir}deg`,offset:.77,easing:up},
-    {translate:"0 -12px",scale:"1 1.02",rotate:`${(360+8)*dir}deg`,offset:.85,easing:down},
-    {translate:"0 0",scale:"1.05 .95",rotate:`${(360-6)*dir}deg`,offset:.91,easing:"ease-in-out"},
-    {translate:"0 0",scale:"1 1",rotate:`${360*dir}deg`}],{duration:D});
-  timers.push(setTimeout(()=>burst(false),D*.48),setTimeout(()=>burst(true),D*.77))}
-b.addEventListener("click",()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;const big=n>=5;if(big)n=0;
-  if(busy)busy.cancel();
-  if(!big){hop();busy.onfinish=()=>busy=null;return}
-  timers.forEach(clearTimeout);timers.length=0;
-  busy=b.animate([{rotate:"0deg",scale:1},{rotate:"-25deg",scale:.85,offset:.12},{rotate:"1080deg",scale:1.25,offset:.8},{rotate:"1080deg",scale:1}],{duration:1600,easing:"cubic-bezier(.3,.7,.2,1)"});
-  timers.push(setTimeout(()=>burst(true),1250));busy.onfinish=()=>busy=null})})();
+/* Easter egg: click the home logo for one of 20 little tricks (v0.60). The first 20 clicks
+   (remembered in this browser) all show different tricks; after that it picks at random but
+   never the same trick twice in a row. */
+(()=>{const b=document.querySelector(".hero .badge");if(!b||!b.animate)return;let busy=null;const timers=[];
+const up="cubic-bezier(.2,.75,.35,1)",down="cubic-bezier(.6,0,.85,.4)",soft="cubic-bezier(.3,.7,.2,1)";
+const later=(ms,f)=>timers.push(setTimeout(f,ms));
+/* little symbols that pop out of the logo. kind: "burst" flies outward, "float" drifts up */
+function pop(chars,{n=6,kind="burst",dist=50,from="bottom",size=18,spread=1}={}){
+  const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=from==="top"?r.top+6:from==="mid"?r.top+r.height/2:r.bottom-4;
+  for(let i=0;i<n;i++){const s=document.createElement("span");s.className="logo-pop";s.textContent=chars[i%chars.length];s.style.left=cx+"px";s.style.top=cy+"px";s.style.fontSize=size+"px";document.body.appendChild(s);
+    let kf;if(kind==="float"){const ox=(Math.random()-.5)*r.width*.8*spread,dy=dist+Math.random()*30;
+      kf=[{translate:`calc(-50% + ${ox}px) -50%`,scale:.4,opacity:0},{translate:`calc(-50% + ${ox+8}px) calc(-50% - ${dy*.4}px)`,scale:1,opacity:1,offset:.3},{translate:`calc(-50% + ${ox-6}px) calc(-50% - ${dy}px)`,scale:.8,opacity:0}]}
+    else{const a=spread>=2?Math.PI*2*i/n+Math.random()*.4:Math.PI*(1.05+.9*i/Math.max(1,n-1))+(Math.random()-.5)*.25,d=dist+Math.random()*26;
+      kf=[{translate:"-50% -50%",scale:.3,opacity:1},{translate:`calc(-50% + ${Math.cos(a)*d}px) calc(-50% + ${Math.sin(a)*d}px)`,scale:1,opacity:1,offset:.55},{translate:`calc(-50% + ${Math.cos(a)*d*1.2}px) calc(-50% + ${Math.sin(a)*d*1.2+14}px)`,scale:.6,opacity:0}]}
+    s.animate(kf,{duration:kind==="float"?1300+Math.random()*400:700+Math.random()*200,delay:kind==="float"?i*120:0,easing:soft,fill:"backwards"}).onfinish=()=>s.remove()}}
+const W=()=>Math.min(90,innerWidth*.14);
+/* each trick returns [keyframes, duration] and may schedule pops */
+const T=[
+/* 1 hop away and back */ ()=>{const d=Math.random()<.5?-1:1,dx=d*W()*.8;later(720,()=>pop("✦♥✦"));later(1150,()=>pop("✦♥",{n:8,dist:70}));return[[
+  {translate:"0 0",scale:"1 1",rotate:"0deg",easing:"ease-out"},{translate:"0 8px",scale:"1.18 .78",rotate:`${-8*d}deg`,offset:.1,easing:up},
+  {translate:`${dx*.5}px -110px`,scale:".9 1.14",rotate:`${190*d}deg`,offset:.32,easing:down},{translate:`${dx}px 0`,scale:"1.22 .8",rotate:`${360*d}deg`,offset:.48,easing:"ease-out"},
+  {translate:`${dx}px 0`,scale:"1 1",rotate:`${360*d}deg`,offset:.53,easing:up},{translate:`${dx*.5}px -46px`,scale:".95 1.07",rotate:`${346*d}deg`,offset:.65,easing:down},
+  {translate:"0 0",scale:"1.12 .88",rotate:`${360*d}deg`,offset:.77,easing:up},{translate:"0 -12px",scale:"1 1.02",rotate:`${368*d}deg`,offset:.85,easing:down},
+  {translate:"0 0",scale:"1.05 .95",rotate:`${354*d}deg`,offset:.91},{translate:"0 0",scale:"1 1",rotate:`${360*d}deg`}],1500]},
+/* 2 big triple spin */ ()=>{later(1250,()=>pop("✦",{n:10,dist:70,spread:2,from:"mid"}));return[[{rotate:"0deg",scale:1},{rotate:"-25deg",scale:.85,offset:.12},{rotate:"1080deg",scale:1.25,offset:.8},{rotate:"1080deg",scale:1}],1600]},
+/* 3 jelly wobble */ ()=>[[{scale:"1 1"},{scale:"1.25 .75",offset:.15},{scale:".8 1.2",offset:.3},{scale:"1.12 .88",offset:.45},{scale:".93 1.07",offset:.6},{scale:"1.04 .96",offset:.75},{scale:"1 1"}],1000],
+/* 4 heartbeat with floating hearts */ ()=>{later(150,()=>pop("♥",{n:7,kind:"float",dist:90,from:"top"}));return[[{scale:1},{scale:1.22,offset:.1,easing:"ease-in"},{scale:1,offset:.2},{scale:1.28,offset:.32,easing:"ease-in"},{scale:1,offset:.45},{scale:1.18,offset:.62},{scale:1,offset:.72},{scale:1}],1600]},
+/* 5 peekaboo: vanish and pop back */ ()=>{later(620,()=>pop("✦",{n:8,spread:2,from:"mid",dist:60}));return[[{scale:1,rotate:"0deg"},{scale:1.1,rotate:"-10deg",offset:.1},{scale:0,rotate:"180deg",offset:.3,easing:"ease-in"},{scale:0,rotate:"180deg",offset:.45,easing:up},{scale:1.3,rotate:"360deg",offset:.65},{scale:.9,rotate:"360deg",offset:.8},{scale:1,rotate:"360deg"}],1300]},
+/* 6 dizzy circles then a head shake */ ()=>{later(300,()=>pop("✦★✦",{n:5,kind:"float",dist:50,from:"top"}));const k=[];for(let i=0;i<=12;i++){const a=i/12*Math.PI*4,r=18*(1-i/14);k.push({translate:`${Math.cos(a)*r-r}px ${Math.sin(a)*r*.6}px`,rotate:`${Math.sin(a)*14}deg`,offset:i/12*.75})}
+  k.push({translate:"6px 0",rotate:"10deg",offset:.82},{translate:"-5px 0",rotate:"-8deg",offset:.88},{translate:"3px 0",rotate:"4deg",offset:.94},{translate:"0 0",rotate:"0deg"});k[0].translate="0 0";return[k,1900]},
+/* 7 rocket: launch off the top and drop back in */ ()=>{later(1250,()=>pop("✦",{n:8,dist:60}));return[[{translate:"0 0",scale:"1 1"},{translate:"0 10px",scale:"1.15 .82",offset:.12,easing:"ease-in"},{translate:"0 -700px",scale:".8 1.3",offset:.38},{translate:"0 -700px",scale:"1 1",offset:.5,easing:down},{translate:"0 0",scale:"1.25 .75",offset:.72,easing:up},{translate:"0 -30px",scale:".95 1.05",offset:.84,easing:down},{translate:"0 0",scale:"1 1"}],1700]},
+/* 8 coin flip */ ()=>{later(1150,()=>pop("✦",{n:6}));return[[{translate:"0 0",rotate:"y 0deg"},{translate:"0 -120px",rotate:"y 540deg",offset:.45,easing:down},{translate:"0 0",rotate:"y 1080deg",offset:.85},{translate:"0 -10px",rotate:"y 1080deg",offset:.92},{translate:"0 0",rotate:"y 1080deg"}],1400]},
+/* 9 nod yes */ ()=>[[{rotate:"x 0deg"},{rotate:"x 40deg",offset:.18},{rotate:"x -10deg",offset:.36},{rotate:"x 40deg",offset:.54},{rotate:"x -6deg",offset:.74},{rotate:"x 0deg"}],1000],
+/* 10 shake no */ ()=>[[{translate:"0 0",rotate:"0deg"},{translate:"-14px 0",rotate:"-10deg",offset:.12},{translate:"14px 0",rotate:"10deg",offset:.28},{translate:"-12px 0",rotate:"-8deg",offset:.44},{translate:"10px 0",rotate:"6deg",offset:.6},{translate:"-5px 0",rotate:"-3deg",offset:.78},{translate:"0 0",rotate:"0deg"}],900],
+/* 11 sleepy: dozes off, then snaps awake */ ()=>{later(300,()=>pop("zZz",{n:4,kind:"float",dist:80,from:"top",size:16,spread:.4}));later(1900,()=>pop("!",{n:3,from:"top",dist:40,size:22}));return[[{rotate:"0deg",translate:"0 0",scale:"1 1"},{rotate:"-22deg",translate:"-6px 8px",scale:"1 .96",offset:.25,easing:"ease-in-out"},{rotate:"-18deg",translate:"-6px 6px",scale:"1 1",offset:.45},{rotate:"-24deg",translate:"-6px 9px",scale:"1 .95",offset:.65},{rotate:"0deg",translate:"0 -40px",scale:".9 1.15",offset:.78,easing:down},{rotate:"0deg",translate:"0 0",scale:"1.1 .9",offset:.9},{rotate:"0deg",translate:"0 0",scale:"1 1"}],2300]},
+/* 12 roll away and roll back */ ()=>{const dx=W()*2,c=b.offsetWidth*Math.PI,deg=dx/c*360;return[[{translate:"0 0",rotate:"0deg"},{translate:`${dx}px 0`,rotate:`${deg}deg`,offset:.42,easing:"ease-in-out"},{translate:`${dx}px 0`,rotate:`${deg+12}deg`,offset:.52},{translate:"0 0",rotate:"0deg",offset:.92,easing:"ease-in-out"},{translate:"0 0",rotate:"0deg"}],2000]},
+/* 13 boing spring */ ()=>[[{translate:"0 0",scale:"1 1"},{translate:"0 12px",scale:"1.3 .65",offset:.14},{translate:"0 -60px",scale:".75 1.4",offset:.3},{translate:"0 8px",scale:"1.2 .78",offset:.48},{translate:"0 -26px",scale:".88 1.18",offset:.62},{translate:"0 4px",scale:"1.08 .9",offset:.76},{translate:"0 -8px",scale:".97 1.04",offset:.88},{translate:"0 0",scale:"1 1"}],1300],
+/* 14 hiccups */ ()=>{[0,450,900].forEach(m=>later(m+90,()=>pop("!",{n:1,from:"top",kind:"float",dist:40,size:20,spread:.2})));const k=[{translate:"0 0",scale:"1 1",offset:0}];[0,.33,.66].forEach(o=>k.push({translate:"0 -26px",scale:".92 1.1",offset:o+.08,easing:down},{translate:"0 0",scale:"1.08 .92",offset:o+.18},{translate:"0 0",scale:"1 1",offset:o+.3}));k.push({translate:"0 0",scale:"1 1",offset:1});return[k,1400]},
+/* 15 pendulum swing */ ()=>[[{rotate:"0deg",transformOrigin:"50% -40%"},{rotate:"38deg",transformOrigin:"50% -40%",offset:.16},{rotate:"-30deg",transformOrigin:"50% -40%",offset:.36},{rotate:"20deg",transformOrigin:"50% -40%",offset:.54},{rotate:"-12deg",transformOrigin:"50% -40%",offset:.7},{rotate:"6deg",transformOrigin:"50% -40%",offset:.84},{rotate:"0deg",transformOrigin:"50% -40%"}],1900],
+/* 16 tornado: spins faster, shrinks, then pops big */ ()=>{later(1150,()=>pop("✦♥",{n:12,spread:2,from:"mid",dist:80}));return[[{rotate:"0deg",scale:1},{rotate:"360deg",scale:.9,offset:.3,easing:"ease-in"},{rotate:"1440deg",scale:.35,offset:.7},{rotate:"1440deg",scale:1.35,offset:.82},{rotate:"1440deg",scale:.92,offset:.92},{rotate:"1440deg",scale:1}],1600]},
+/* 17 moonwalk */ ()=>{const dx=-W()*1.4;return[[{translate:"0 0",rotate:"0deg"},{translate:`${dx*.25}px 0`,rotate:"-8deg",offset:.15},{translate:`${dx*.5}px 0`,rotate:"4deg",offset:.3},{translate:`${dx*.75}px 0`,rotate:"-8deg",offset:.45},{translate:`${dx}px 0`,rotate:"4deg",offset:.6},{translate:`${dx}px -20px`,rotate:"-360deg",offset:.72},{translate:"0 0",rotate:"-360deg",offset:.92,easing:"ease-in-out"},{translate:"0 0",rotate:"-360deg"}],2100]},
+/* 18 confetti party */ ()=>{later(200,()=>pop("✦♥★●",{n:16,spread:2,from:"mid",dist:90,size:16}));later(700,()=>pop("✦♥★",{n:10,spread:2,from:"mid",dist:60,size:14}));return[[{translate:"0 0",rotate:"0deg",scale:1},{translate:"0 -30px",rotate:"-12deg",scale:1.15,offset:.15},{translate:"0 -30px",rotate:"12deg",scale:1.15,offset:.3},{translate:"0 -30px",rotate:"-10deg",scale:1.15,offset:.45},{translate:"0 -30px",rotate:"8deg",scale:1.15,offset:.6},{translate:"0 0",rotate:"0deg",scale:.95,offset:.8,easing:up},{translate:"0 0",rotate:"0deg",scale:1}],1300]},
+/* 19 balloon: puffs up then zips around while it deflates */ ()=>{const w=W();return[[{translate:"0 0",scale:1,rotate:"0deg"},{translate:"0 -10px",scale:1.5,rotate:"0deg",offset:.25,easing:"ease-out"},{translate:`${w}px -80px`,scale:1.3,rotate:"40deg",offset:.4},{translate:`${-w*.6}px -120px`,scale:1.1,rotate:"-60deg",offset:.52},{translate:`${w*.5}px -50px`,scale:.95,rotate:"80deg",offset:.64},{translate:`${-w*.3}px -20px`,scale:.85,rotate:"-30deg",offset:.76},{translate:"0 0",scale:.9,rotate:"0deg",offset:.88,easing:up},{translate:"0 0",scale:1,rotate:"0deg"}],2200]},
+/* 20 waves hello */ ()=>{later(200,()=>pop(["hi!"],{n:1,kind:"float",from:"top",dist:50,size:20,spread:.1}));return[[{rotate:"0deg",translate:"0 0",transformOrigin:"50% 100%"},{rotate:"18deg",translate:"0 -6px",transformOrigin:"50% 100%",offset:.15},{rotate:"-14deg",translate:"0 -6px",transformOrigin:"50% 100%",offset:.32},{rotate:"18deg",translate:"0 -6px",transformOrigin:"50% 100%",offset:.49},{rotate:"-14deg",translate:"0 -6px",transformOrigin:"50% 100%",offset:.66},{rotate:"6deg",translate:"0 0",transformOrigin:"50% 100%",offset:.83},{rotate:"0deg",translate:"0 0",transformOrigin:"50% 100%"}],1500]},
+];
+/* order: a shuffled pass through all 20 first, then random, never the same twice in a row */
+let st;try{st=JSON.parse(localStorage.logoEgg||"null")}catch(e){}
+if(!st||!Array.isArray(st.order)||st.order.length!==T.length){const o=[...T.keys()];for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}st={order:o,i:0,last:-1}}
+function next(){let k;if(st.i<st.order.length)k=st.order[st.i++];else{do k=Math.random()*T.length|0;while(k===st.last)}
+  st.last=k;try{localStorage.logoEgg=JSON.stringify(st)}catch(e){}return k}
+b.addEventListener("click",()=>{if(busy)return;const [kf,d]=T[next()]();
+  busy=b.animate(kf,{duration:d,easing:kf.some(f=>f.easing)?"linear":soft});
+  const done=()=>{busy=null};busy.onfinish=done;busy.oncancel=done})})();

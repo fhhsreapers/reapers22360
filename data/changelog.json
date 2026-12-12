@@ -1,6 +1,14 @@
 {
-  "current": "0.59",
+  "current": "0.60",
   "versions": [
+    {
+      "version": "0.60",
+      "date": "2026-12-12",
+      "changes": [
+        "Home logo now has 20 different tricks (hop, coin flip, rocket, balloon, sleepy, moonwalk and more); the first 20 clicks never repeat, then it picks at random but never the same one twice in a row",
+        "ASCII field test switched on and redrawn much denser: tiny characters with smooth shading, drawn on a canvas"
+      ]
+    },
     {
       "version": "0.59",
       "date": "2026-12-12",
