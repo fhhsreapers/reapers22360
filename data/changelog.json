@@ -1,6 +1,13 @@
 {
-  "current": "0.62",
+  "current": "0.63",
   "versions": [
+    {
+      "version": "0.63",
+      "date": "2026-12-12",
+      "changes": [
+        "Team page ASCII background: brighter mist and twinkling stars, springy wheat that wobbles and flows when your mouse brushes through it, animated outlines chasing around every member photo (they glow and sparkle on hover), and hold the left mouse button to paint a glowing trail with hearts and sparkles (no more accidental text selecting)"
+      ]
+    },
     {
       "version": "0.62",
       "date": "2026-12-12",
