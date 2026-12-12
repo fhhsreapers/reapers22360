@@ -1,6 +1,15 @@
 {
-  "current": "0.63",
+  "current": "0.64",
   "versions": [
+    {
+      "version": "0.64",
+      "date": "2026-12-12",
+      "changes": [
+        "Home: a little hand drawn \"click me!\" arrow points at the logo until someone clicks it (then it never shows again in that browser)",
+        "Footer version list can no longer be opened by find in page (Ctrl+F); it stays empty until the code is entered",
+        "Team page: photo outlines now line up evenly with rounded corners, separate clicks no longer get joined by a line, and the moon drifts, slowly spins, and spins fast when you click it"
+      ]
+    },
     {
       "version": "0.63",
       "date": "2026-12-12",

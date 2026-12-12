@@ -1,4 +1,5 @@
 const $=(s,r=document)=>r.querySelector(s);
+let verHTML="";function fillVer(){const l=document.querySelector("#ver .verlist");if(l&&!l.innerHTML)l.innerHTML=verHTML}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const j=async f=>{const r=await fetch("data/"+f+".json");if(!r.ok)throw new Error(f);return r.json()};
 const PAGES=[["index.html","Home"],["about.html","Team"],["robot.html","Robot"],["outreach.html","Outreach"],["awards.html","Awards"],["gallery.html","Gallery"],["seasons.html","Seasons"],["sponsors.html","Sponsors"],["contact.html","Contact"]];
@@ -38,9 +39,11 @@ function chrome(S){
     const H="3688042a5b1b80b9e8a845bf41d5d65125f57101176157111a81bbff158d1605",hash=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("reapers:"+s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
     const ok=()=>sessionStorage.getItem("verok")==="1";
     sm.addEventListener("click",e=>{if(ok())return;e.preventDefault();fm.hidden=!fm.hidden;if(!fm.hidden){ip.value="";ip.focus()}});
-    fm.addEventListener("submit",async e=>{e.preventDefault();if(await hash(ip.value)===H){sessionStorage.setItem("verok","1");fm.hidden=true;v.open=true}else{fm.classList.remove("no");void fm.offsetWidth;fm.classList.add("no");ip.value=""}});
-    ip.addEventListener("input",()=>{if(ip.value.length>=4)fm.requestSubmit()});}
-  j("changelog").then(c=>{const v=$("#ver");v.querySelector("summary").textContent="v"+c.current;v.querySelector(".verlist").innerHTML=c.versions.map(x=>`<div><b>v${esc(x.version)}</b> <span>${esc(x.date)}</span><ul>${x.changes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}).catch(()=>{});
+    fm.addEventListener("submit",async e=>{e.preventDefault();if(await hash(ip.value)===H){sessionStorage.setItem("verok","1");fm.hidden=true;fillVer();v.open=true}else{fm.classList.remove("no");void fm.offsetWidth;fm.classList.add("no");ip.value=""}});
+    ip.addEventListener("input",()=>{if(ip.value.length>=4)fm.requestSubmit()});
+    /* the list stays empty until the code is entered, so find in page (Ctrl+F) cannot open it */
+    v.addEventListener("toggle",()=>{if(v.open&&!ok())v.open=false});}
+  j("changelog").then(c=>{const v=$("#ver");v.querySelector("summary").textContent="v"+c.current;verHTML=c.versions.map(x=>`<div><b>v${esc(x.version)}</b> <span>${esc(x.date)}</span><ul>${x.changes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`).join("");if(sessionStorage.getItem("verok")==="1")fillVer()}).catch(()=>{});
   const tb=$("#theme");const setIcon=()=>{tb.innerHTML=document.documentElement.dataset.theme==="dark"?ICON.sun:ICON.moon};setIcon();
   tb.onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;localStorage.setItem("theme",t);setIcon()};
   const bg=$("#burger"),nav=$("#links");bg.onclick=()=>{const o=nav.classList.toggle("open");bg.setAttribute("aria-expanded",o)};

@@ -223,12 +223,18 @@ let st;try{st=JSON.parse(localStorage.logoEgg||"null")}catch(e){}
 if(!st||!Array.isArray(st.order)||st.order.length!==T.length){const o=[...T.keys()];for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}st={order:o,i:0,last:-1}}
 function next(){let k;if(st.i<st.order.length)k=st.order[st.i++];else{do k=Math.random()*T.length|0;while(k===st.last)}
   st.last=k;try{localStorage.logoEgg=JSON.stringify(st)}catch(e){}return k}
-function trick(){if(busy)busy.cancel();timers.forEach(clearTimeout);timers.length=0;const [kf,d]=T[next()]();
+/* first visit hint: a little hand drawn "click me!" arrow beside the logo, gone after the first click */
+let hint=null;
+try{if(!localStorage.logoHintDone){hint=document.createElement("span");hint.className="logo-hint";hint.setAttribute("aria-hidden","true");
+  hint.innerHTML='<svg viewBox="0 0 150 70" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="lh-a" d="M72 22C52 12 30 16 18 38"/><path class="lh-h" d="M10 29L17 40L29 35"/><text x="78" y="28" class="lh-t" stroke="none" fill="currentColor">click me!</text><path class="lh-u" d="M80 36C96 39 118 39 138 34"/></svg>';
+  b.after(hint);const place=()=>{hint.style.left=(b.offsetLeft+b.offsetWidth-6)+"px";hint.style.top=(b.offsetTop-26)+"px"};place();addEventListener("resize",place)}}catch(e){}
+function hintDone(){if(!hint)return;try{localStorage.logoHintDone=1}catch(e){}const h=hint;hint=null;h.classList.add("bye");setTimeout(()=>h.remove(),600)}
+function trick(){hintDone();if(busy)busy.cancel();timers.forEach(clearTimeout);timers.length=0;const [kf,d]=T[next()]();
   busy=b.animate(kf,{duration:d,easing:kf.some(f=>f.easing)?"linear":soft});const me=busy;me.onfinish=()=>{if(busy===me)busy=null}}
 /* grab and fling: drag the logo, let go, it bounces around the hero, then hops home */
 b.setAttribute("draggable","false");b.addEventListener("dragstart",e=>e.preventDefault());
 let drag=null,fly=0;
-b.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();
+b.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();hintDone();
   const r=b.getBoundingClientRect(),h=b.closest(".hero").getBoundingClientRect();cancelAnimationFrame(fly);
   if(busy){busy.cancel();busy=null}timers.forEach(clearTimeout);timers.length=0;
   drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,x:0,y:0,moved:false,hist:[],box:{l:h.left-r.left,r:h.right-r.right,t:h.top-r.top,b:h.bottom-r.bottom},ang:0};

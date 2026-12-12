@@ -21,7 +21,7 @@ function start(){
   const LITE=["#eadad8","#e0c4c1","#d4aaa6","#c48a85","#b0605d","#9c2a33","#8e1422","#780c1a","#5c0612"];
   const NC=DARK.length;
   let C=0,R=0,cw=6,ch=10,dpr=1,W=0,H=0,PH=0,MB=0,last=0,t=0,sheet,V,O,small=false;
-  let path=[],quiet=[],cards=[],flies=[],rip=[],trail=[],stars=[],wheat=[];
+  let moonV=.25,moonA=0,moon=[0,0,0],stroke=0,path=[],quiet=[],cards=[],flies=[],rip=[],trail=[],stars=[],wheat=[];
   let cx=-1e4,cy=-1e4,mx=-1e4,my=-1e4,pmx=-1e4,pmy=-1e4,mvx=0,mvy=0,held=false;
   const rnd=Math.random;
   function build(){
@@ -38,7 +38,9 @@ function start(){
     V=new Float32Array(C*R);O=new Uint8Array(C*R);
     const rg=document.createRange(),pg=r=>[r.left,r.top+scrollY,r.right,r.bottom+scrollY];
     quiet=[...document.querySelectorAll("main figcaption, main h2, main h3, main p")].map(e=>{rg.selectNodeContents(e);const r=pg(rg.getBoundingClientRect());return[r[0]-8,r[1]-6,r[2]+8,r[3]+6]}).filter(q=>q[2]>q[0]);
-    cards=[...document.querySelectorAll("#members figure > img, #members figure > .mono, .groupshot")].map((e,n)=>({r:pg(e.getBoundingClientRect()),ph:n*1.7,hot:0})).filter(c=>c.r[2]>c.r[0]);
+    /* photo boxes from layout offsets, so reveal slides and hover lifts do not shift the frames */
+    const op=e=>{let l=0,tp=0;for(let q=e;q;q=q.offsetParent){l+=q.offsetLeft;tp+=q.offsetTop}return[l,tp,l+e.offsetWidth,tp+e.offsetHeight]};
+    cards=[...document.querySelectorAll("#members figure > img, #members figure > .mono, .groupshot")].map((e,n)=>({r:op(e),ph:n*1.7,hot:0})).filter(c=>c.r[2]>c.r[0]);
     if(!flies.length)for(let i=0;i<(small?26:48);i++)flies.push({x:rnd()*W,y:rnd()*PH,vx:0,vy:0,p:rnd()*6.28});
     stars=[];const ns=Math.round(W*PH/9000);for(let i=0;i<ns;i++)stars.push({x:rnd()*W,y:rnd()*PH,p:rnd()*6.28,s:.6+rnd()*1.4,b:.3+rnd()*.5});
     const old=wheat;wheat=[];for(let i=0;i<C;i++)wheat.push(old[i]||{h:.45+.55*rnd(),ph:rnd()*6.28,head:rnd()<.4,a:0,v:0});
@@ -46,7 +48,8 @@ function start(){
   const tput=(i,j,v,o=0)=>{i=Math.round(i);j=Math.round(j);if(i<0||i>=C||j<0||j>=R||v<.06)return;top.push(i,j,v,o)};
   const put=(i,j,v,o=0)=>{i=Math.round(i);j=Math.round(j);if(i<0||i>=C||j<0||j>=R)return;const k=j*C+i;if(v>V[k]||o){V[k]=Math.max(v,V[k]);if(o)O[k]=o}};
   /* the cells around a rectangle, in order, clockwise */
-  function perim(i0,j0,i1,j1){const p=[];for(let i=i0;i<i1;i++)p.push([i,j0]);for(let j=j0;j<j1;j++)p.push([i1,j]);for(let i=i1;i>i0;i--)p.push([i,j1]);for(let j=j1;j>j0;j--)p.push([i0,j]);return p}
+  /* rounded corners: the corner cells are skipped */
+  function perim(i0,j0,i1,j1){const p=[];for(let i=i0+1;i<i1;i++)p.push([i,j0]);for(let j=j0+1;j<j1;j++)p.push([i1,j]);for(let i=i1-1;i>i0;i--)p.push([i,j1]);for(let j=j1-1;j>j0;j--)p.push([i0,j]);return p}
   function scene(sy,dt){
     V.fill(0);O.fill(0);top.length=0;
     const off=sy%ch,j0=Math.floor(sy/ch);
@@ -57,15 +60,19 @@ function start(){
     /* stars */
     for(const s of stars){const y=s.y-sy;if(y<0||y>H)continue;const b=Math.sin(t*s.s+s.p);if(b>.1)put(s.x/cw,y/ch,s.b*b+.15,b>.92?STAR:0)}
     /* moon */
-    const mcx=W*.82/cw,mcy=(300-sy)/ch,mr=Math.min(130,W*.1)/ch,ar=ch/cw;
+    /* the moon drifts a little and slowly turns (click it to give it a spin) */
+    moonV+=(.25-moonV)*Math.min(1,dt*.6);moonA+=moonV*dt;
+    const mpx=W*.82+Math.sin(t*.21)*18,mpy=300+Math.sin(t*.33)*12,mrp=Math.min(130,W*.1);moon=[mpx,mpy,mrp];
+    const mcx=mpx/cw,mcy=(mpy-sy)/ch,mr=mrp/ch,ar=ch/cw;
     if(mcy+mr*2>0)for(let j=Math.max(0,Math.floor(mcy-mr*1.9));j<Math.min(R,mcy+mr*1.9);j++)for(let i=Math.floor(mcx-mr*ar*1.9);i<=mcx+mr*ar*1.9;i++){
       const dx=(i-mcx)/(mr*ar),dy=(j-mcy)/mr,d=dx*dx+dy*dy;
       if(d>1){const g=.3*Math.exp(-(Math.sqrt(d)-1)*2.2);if(g>.05)put(i,j,g);continue}
-      const dz=Math.sqrt(1-d),l=Math.max(0,-.6*dx-.45*dy+.66*dz),cr=Math.sin(dx*11+1)*Math.sin(dy*9-2)>.7?.12:0;put(i,j,.18+l*.8-cr)}
+      const dz=Math.sqrt(1-d),l=Math.max(0,-.6*dx-.45*dy+.66*dz),lon=Math.atan2(dx,dz)+moonA,lat=Math.asin(Math.max(-1,Math.min(1,dy)));
+      const cr=(Math.sin(lon*3)*Math.sin(lat*4+1)+.6*Math.sin(lon*7+lat*5))>.85?.14:0;put(i,j,.18+l*.8-cr)}
     /* photo outlines: dotted frame plus bright runners chasing around it; hover makes it glow */
     for(const c of cards){const r=c.r;if(r[3]<sy-20||r[1]>sy+H+20)continue;
       const inside=mx>r[0]&&mx<r[2]&&my>r[1]&&my<r[3];c.hot+=((inside?1:0)-c.hot)*Math.min(1,dt*8);
-      const i0=Math.floor(r[0]/cw)-2,i1=Math.ceil(r[2]/cw)+1,a0=Math.floor((r[1]-sy)/ch)-1,a1=Math.ceil((r[3]-sy)/ch);
+      const i0=Math.round(r[0]/cw)-2,i1=Math.round(r[2]/cw)+1,a0=Math.round((r[1]-sy)/ch)-1,a1=Math.round((r[3]-sy)/ch);
       const p=perim(i0,a0,i1,a1),L=p.length,runners=2+Math.round(c.hot*3),pos=(14+c.hot*40)*t;
       for(let q=0;q<L;q+=c.hot>.5?1:2){const [i,j]=p[q];put(i,j,.3+c.hot*.3)}
       for(let k=0;k<runners;k++){const head=(pos+c.ph*30+k*L/runners)%L;
@@ -89,7 +96,7 @@ function start(){
       for(let s=0;s<n;s++){const th=s/n*6.283;tput(rx+Math.cos(th)*rad/cw,ry+Math.sin(th)*rad/ch,a)}}
     /* the painted stroke: a glowing line through the recent cursor path that fades out */
     for(let k=path.length-1;k>=0;k--)if(t-path[k].t>1.4)path.splice(k,1);
-    for(let k=1;k<path.length;k++){const a=path[k-1],b=path[k],age=t-b.t,v=.95*(1-age/1.4),n=Math.max(1,Math.ceil(Math.hypot((b.x-a.x)/cw,(b.y-a.y)/ch)));
+    for(let k=1;k<path.length;k++){const a=path[k-1],b=path[k];if(a.s!==b.s)continue;const age=t-b.t,v=.95*(1-age/1.4),n=Math.max(1,Math.ceil(Math.hypot((b.x-a.x)/cw,(b.y-a.y)/ch)));
       for(let s=0;s<n;s++){const u=s/n,px=(a.x+(b.x-a.x)*u)/cw,py=(a.y+(b.y-a.y)*u-sy)/ch;tput(px,py,v);tput(px,py-1,v*.45);tput(px,py+1,v*.45)}}
     /* trail particles (painting with the mouse, card sparkles) */
     for(let k=trail.length-1;k>=0;k--){const p=trail[k];p.life-=dt*(p.o?1.1:1.6);if(p.life<=0){trail.splice(k,1);continue}
@@ -113,7 +120,7 @@ function start(){
     /* mouse speed, eased so the wheat reacts smoothly */
     if(pmx<-1e3){pmx=mx;pmy=my}
     mvx+=((mx-pmx)/dt*.03-mvx)*.3;mvy+=((my-pmy)/dt*.03-mvy)*.3;pmx=mx;pmy=my;
-    if(held){path.push({x:mx,y:my,t});const sp=Math.hypot(mvx,mvy),n=2+Math.min(6,sp/5|0);
+    if(held){path.push({x:mx,y:my,t,s:stroke});const sp=Math.hypot(mvx,mvy),n=2+Math.min(6,sp/5|0);
       for(let i=0;i<n;i++)trail.push({x:mx-mvx*i*.3+(rnd()-.5)*8,y:my-mvy*i*.3+(rnd()-.5)*8,vx:(rnd()-.5)*60-mvx*.6,vy:(rnd()-.5)*60-mvy*.6,life:1,o:rnd()<.12?HEART:rnd()<.25?STAR:0})}
     if(trail.length>900)trail.splice(0,trail.length-900)}
   function draw(off){
@@ -145,7 +152,8 @@ function start(){
   /* hold the left button anywhere that is not a link, button or form field to paint */
   addEventListener("pointerdown",e=>{if(e.button!==0)return;cx=e.clientX;cy=e.clientY;rip.push({x:cx,y:cy+scrollY,t});if(rip.length>5)rip.shift();
     if(e.target.closest("a,button,input,textarea,select,summary,label,details,[contenteditable]"))return;
-    e.preventDefault();held=true;document.documentElement.classList.add("asc-paint")});
+    const dmx=e.clientX-moon[0],dmy=e.clientY+scrollY-moon[1];if(Math.hypot(dmx,dmy)<moon[2]){moonV+=6;for(let i=0;i<14;i++){const a=i/14*6.283;trail.push({x:moon[0]+Math.cos(a)*moon[2],y:moon[1]+Math.sin(a)*moon[2],vx:Math.cos(a)*90,vy:Math.sin(a)*90,life:1,o:STAR})}}
+    e.preventDefault();stroke++;held=true;document.documentElement.classList.add("asc-paint")});
   const up=()=>{if(!held)return;held=false;document.documentElement.classList.remove("asc-paint");
     for(let i=0;i<24;i++){const a=i/24*6.283;trail.push({x:mx,y:my,vx:Math.cos(a)*160,vy:Math.sin(a)*160,life:1,o:i%3?STAR:HEART})}};
   addEventListener("pointerup",up);addEventListener("pointercancel",up);addEventListener("blur",up);
