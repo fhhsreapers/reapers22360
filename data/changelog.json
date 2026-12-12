@@ -1,6 +1,14 @@
 {
-  "current": "0.66",
+  "current": "0.67",
   "versions": [
+    {
+      "version": "0.67",
+      "date": "2026-12-12",
+      "changes": [
+        "Meet Lil' Grim film now grows out of the page and takes over the whole screen when you press play; Esc, the close button, or the end of the film shrinks it back",
+        "New quality picker on the film (720p, 1080p, 1440p, 4K), remembered per browser"
+      ]
+    },
     {
       "version": "0.66",
       "date": "2026-12-12",
