@@ -1,6 +1,14 @@
 {
-  "current": "0.65",
+  "current": "0.66",
   "versions": [
+    {
+      "version": "0.66",
+      "date": "2026-12-12",
+      "changes": [
+        "Robot page now opens with the Meet Lil' Grim launch film (click to play, lighter version for phones)",
+        "On a phone held upright, pressing play asks you to turn it sideways; the film starts as soon as you rotate, or you can go full screen or play it upright"
+      ]
+    },
     {
       "version": "0.65",
       "date": "2026-12-12",
