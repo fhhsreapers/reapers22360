@@ -158,7 +158,24 @@
           "title": "Educational STEM Comics",
           "text": "Through original illustrations and short stories, we teach younger audiences about collaboration, resourcefulness, asking for help, and fundamental STEM tools.",
           "photo": "",
-          "comics": []
+          "comics": [
+            {
+              "img": "images/comics/page-1.webp",
+              "thumb": "images/comics/page-1-t.webp"
+            },
+            {
+              "img": "images/comics/page-2.webp",
+              "thumb": "images/comics/page-2-t.webp"
+            },
+            {
+              "img": "images/comics/page-3.webp",
+              "thumb": "images/comics/page-3-t.webp"
+            },
+            {
+              "img": "images/comics/page-4.webp",
+              "thumb": "images/comics/page-4-t.webp"
+            }
+          ]
         },
         {
           "title": "Panic! at the Pit",

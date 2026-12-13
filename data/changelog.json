@@ -1,6 +1,13 @@
 {
-  "current": "0.83",
+  "current": "0.84",
   "versions": [
+    {
+      "version": "0.84",
+      "date": "2026-12-13",
+      "changes": [
+        "Outreach: Educational STEM Comics now shows the 4 comic pages, and opens them in an in page reader (arrows, swipe, keyboard)"
+      ]
+    },
     {
       "version": "0.83",
       "date": "2026-12-13",
