@@ -1,6 +1,13 @@
 {
-  "current": "0.81",
+  "current": "0.82",
   "versions": [
+    {
+      "version": "0.82",
+      "date": "2026-12-12",
+      "changes": [
+        "Team page: Selina and Sofia back to their individual headshots"
+      ]
+    },
     {
       "version": "0.81",
       "date": "2026-12-13",
