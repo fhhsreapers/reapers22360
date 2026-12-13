@@ -1,6 +1,13 @@
 {
-  "current": "0.85",
+  "current": "0.86",
   "versions": [
+    {
+      "version": "0.86",
+      "date": "2026-12-12",
+      "changes": [
+        "Robot page: final cut of the Meet Lil' Grim film"
+      ]
+    },
     {
       "version": "0.85",
       "date": "2026-12-13",
