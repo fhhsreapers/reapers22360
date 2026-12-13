@@ -1,6 +1,13 @@
 {
-  "current": "0.72",
+  "current": "0.73",
   "versions": [
+    {
+      "version": "0.73",
+      "date": "2026-12-12",
+      "changes": [
+        "Team page: Sofia's headshot recropped from her original photo so her face sits at the same height as everyone else's"
+      ]
+    },
     {
       "version": "0.72",
       "date": "2026-12-12",
