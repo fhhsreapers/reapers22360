@@ -1,6 +1,13 @@
 {
-  "current": "0.84",
+  "current": "0.85",
   "versions": [
+    {
+      "version": "0.85",
+      "date": "2026-12-13",
+      "changes": [
+        "Home and Outreach: podcast and Reapers Report grouped into one section (side by side on Home)"
+      ]
+    },
     {
       "version": "0.84",
       "date": "2026-12-13",
