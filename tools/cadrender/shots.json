@@ -1,0 +1,5 @@
+[{"out":"overview.png","az":140,"el":22,"w":2400,"h":1800,"explode":{"Underhand":[0,0.14,0],"Transfer":[0,0,-0.30]},"points":{"turret":"Underhand","intake":"Transfer","chassis":"Drivetrain"}},
+{"out":"sub-turret.png","az":145,"el":22,"w":2400,"h":1800,"show":["Underhand"],"parts":{"Underhand":0.35}},
+{"out":"sub-intake.png","az":150,"el":20,"w":2400,"h":1800,"show":["Transfer"]},
+{"out":"sub-drive.png","az":145,"el":32,"w":2400,"h":1800,"show":["Drivetrain"]},
+{"out":"sv4.png","az":110,"el":18,"w":2400,"h":1800,"show":["Underhand"]}]

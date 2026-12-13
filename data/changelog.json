@@ -1,6 +1,15 @@
 {
-  "current": "0.68",
+  "current": "0.69",
   "versions": [
+    {
+      "version": "0.69",
+      "date": "2026-12-12",
+      "changes": [
+        "Robot page: brand new CAD renders made from the latest STEP file for the design overview (exploded view) and all three subsystems",
+        "Shooter comparison gets a V4 tab showing the current shooter",
+        "Design process timeline and the shooter math image are unchanged"
+      ]
+    },
     {
       "version": "0.68",
       "date": "2026-12-12",

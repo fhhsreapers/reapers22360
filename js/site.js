@@ -215,11 +215,11 @@ async function portfolio(){const d=await j("portfolio");
   new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&timer)stop()}),{threshold:0}).observe(box);
   go(0);
   /* Shooter */
-  const sh=d.shooter,sv=$("#pfShooter"),vc=["#e0192b","#3b4fd8","#22a35a"];
+  const sh=d.shooter,sv=$("#pfShooter"),vc=["#e0192b","#3b4fd8","#22a35a","#e8a317"];
   sv.innerHTML=`<div class="two pf-gap"><figure class="pf-white pf-card arc"><img src="${esc(sh.image)}" alt="Current shooter with launch arcs"><span class="chip">${esc(sh.note)}</span></figure><div class="pf-card pf-pad"><h3>Pros</h3><ul class="pf-list">${sh.pros.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></div>
-    <div class="pf-card ver"><div class="ver-head"><h3>Comparison</h3><div class="pills">${sh.versions.map((v,i)=>`<button type="button" data-i="${i}" style="--vc:${vc[i%3]}">${esc(v.name)}</button>`).join("")}</div></div><div class="sub pf-show"></div></div>`;
+    <div class="pf-card ver"><div class="ver-head"><h3>Comparison</h3><div class="pills">${sh.versions.map((v,i)=>`<button type="button" data-i="${i}" style="--vc:${vc[i%4]}">${esc(v.name)}</button>`).join("")}</div></div><div class="sub pf-show"></div></div>`;
   const vb=[...sv.querySelectorAll(".ver [data-i]")],vp=sv.querySelector(".ver .sub");
-  const vSet=i=>{pressed(vb,i);const v=sh.versions[i];swap(vp,`<div><span class="vbadge" style="--vc:${vc[i%3]}">${esc(v.name)}</span><p>${esc(v.text)}</p></div><figure class="pf-white"><img src="${esc(v.image)}" alt="Shooter ${esc(v.name)} CAD"></figure>`)};
+  const vSet=i=>{pressed(vb,i);const v=sh.versions[i];swap(vp,`<div><span class="vbadge" style="--vc:${vc[i%4]}">${esc(v.name)}</span><p>${esc(v.text)}</p></div><figure class="pf-white"><img src="${esc(v.image)}" alt="Shooter ${esc(v.name)} CAD"></figure>`)};
   sv.addEventListener("click",e=>{const b=e.target.closest(".ver [data-i]");if(b)vSet(+b.dataset.i)});vSet(0);sh.versions.forEach(v=>{new Image().src=v.image});
   /* Physics: a playful toy built on the team's real numbers (data/portfolio.json physics) */
   const ph=d.physics,pv=$("#pfPhysics"),FW=ph.flywheel,BALL=ph.ball,EFF=ph.efficiency;

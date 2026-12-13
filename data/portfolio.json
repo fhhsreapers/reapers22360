@@ -1,11 +1,11 @@
 {
   "overview": {
-    "image": "images/eng/overview.jpg",
+    "image": "images/eng/cad/overview.jpg",
     "parts": [
       {
         "name": "Turret shooter V1.51",
-        "x": 58,
-        "y": 24,
+        "x": 42,
+        "y": 21,
         "text": [
           "Designed a rotating turret shooter powered by a 2 servo system.",
           "The turret allows the robot to adjust its shooting direction while maintaining a stable and consistent launching mechanism."
@@ -13,8 +13,8 @@
       },
       {
         "name": "Intake",
-        "x": 62,
-        "y": 58,
+        "x": 70,
+        "y": 74,
         "text": [
           "Designed a roller based intake system to collect pollen from the field and guide it into the robot.",
           "Multiple rotating rollers help pull the pollen inward and transfer it toward the shooter for scoring."
@@ -22,8 +22,8 @@
       },
       {
         "name": "Chassis",
-        "x": 22,
-        "y": 46,
+        "x": 31,
+        "y": 60,
         "text": [
           "Serves as the main structural framework, connecting and supporting the robot's mechanical components.",
           "Provides mounting points for the intake, turret, drivetrain, and electronics.",
@@ -35,7 +35,7 @@
   "subsystems": [
     {
       "name": "Turret",
-      "image": "images/eng/sub-turret.jpg",
+      "image": "images/eng/cad/turret.jpg",
       "points": [
         "A rotating turret mechanism using a gear driven system to allow the shooter to aim in multiple directions across the field.",
         "Gusseted angle mounts were incorporated into the design to provide additional structural support and reduce the risk of breakage."
@@ -43,7 +43,7 @@
     },
     {
       "name": "Intake",
-      "image": "images/eng/sub-intake.jpg",
+      "image": "images/eng/cad/intake.jpg",
       "points": [
         "A multi roller intake system to efficiently collect pollen from the field and transfer it into the robot.",
         "The intake uses multiple rotating rollers powered by a motor and belt system to pull pollen inward and guide it to the turret.",
@@ -52,7 +52,7 @@
     },
     {
       "name": "Drivetrain",
-      "image": "images/eng/sub-drive.jpg",
+      "image": "images/eng/cad/drivetrain.jpg",
       "points": [
         "A system of components that transfers power from a motor to the drive wheels, allowing the robot to move.",
         "Integrated into the chassis to maintain stability and support the robot during movement."
@@ -212,6 +212,11 @@
         "name": "V3",
         "image": "images/eng/sv3.jpg",
         "text": "The final iteration incorporated an orange hood and refined gear placement, creating a more integrated shooter assembly. These changes helped improve the overall organization and functionality of the turret."
+      },
+      {
+        "name": "V4",
+        "image": "images/eng/cad/shooter-v4.jpg",
+        "text": "Our current shooter, rendered straight from the latest CAD."
       }
     ]
   },
