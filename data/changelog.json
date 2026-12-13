@@ -1,6 +1,13 @@
 {
-  "current": "0.69",
+  "current": "0.70",
   "versions": [
+    {
+      "version": "0.70",
+      "date": "2026-12-12",
+      "changes": [
+        "Team page: removed Vincent's headshot (his card shows initials instead)"
+      ]
+    },
     {
       "version": "0.69",
       "date": "2026-12-12",
