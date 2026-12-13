@@ -1,6 +1,13 @@
 {
-  "current": "0.75",
+  "current": "0.76",
   "versions": [
+    {
+      "version": "0.76",
+      "date": "2026-12-12",
+      "changes": [
+        "Team page: candid photo for Evolette too"
+      ]
+    },
     {
       "version": "0.75",
       "date": "2026-12-12",
