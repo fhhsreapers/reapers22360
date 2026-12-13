@@ -139,6 +139,7 @@ async function init(){
     $("#fund").innerHTML=(d.fundraising||[]).map(f=>`<article class="pf-card fcard"><div class="pf-pad"><span class="kick">${esc(f.title)}</span><b class="raised">${esc(f.raised)} <small>raised</small></b><p>${esc(f.text)}</p></div><div class="fimgs">${f.images.map(i=>`<img loading="lazy" src="${esc(i)}" alt="">`).join("")}</div></article>`).join("");
     const pk=$("#pkg"),gf=$("#gfm");if(S.sponsorshipPackage&&S.sponsorshipPackage!=="#")pk.href=S.sponsorshipPackage;else pk.outerHTML=`<a class="btn" href="contact.html">Contact us about sponsoring</a>`;if(S.gofundme&&S.gofundme!=="#")gf.href=S.gofundme;else gf.remove()}
   if(P==="contact")contact(S);
+  const NL=S.newsletter;if(NL&&/^https:\/\//.test(NL.url||""))document.querySelectorAll("[data-news]").forEach(n=>{n.querySelector("[data-news-name]").textContent=NL.name;n.querySelector("[data-news-text]").textContent=NL.text;n.querySelector("[data-news-link]").href=NL.url;n.hidden=false});
   document.dispatchEvent(new Event("site:ready"));
   }catch(e){const m=$("main .wrap:last-child")||$("main");m.insertAdjacentHTML("beforeend",empty("Some content didn't load. Refresh the page, or check the data file for a missing comma or quote."))}
 }

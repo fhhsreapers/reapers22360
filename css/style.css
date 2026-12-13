@@ -971,3 +971,5 @@ html.film-lock,html.film-lock body{overflow:hidden}
 @keyframes lg-swing{0%{transform:rotate(0)}30%{transform:rotate(14deg)}60%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
 @media(max-width:600px){.lg-list{padding-left:26px}.lg-list::before{left:5px}.lg-card{padding:20px 18px}.lg-card::before{left:-27px;width:14px;height:14px}.lg-aws{grid-template-columns:1fr}}
 .fx-on .lg-card[data-in],.fx-on .lg-card[data-in].in{clip-path:none}
+.newscard{background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--red) 28%,var(--sheet)),var(--sheet) 60%)}
+#podcast+.news-tease{padding-top:0}

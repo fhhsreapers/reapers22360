@@ -1,6 +1,13 @@
 {
-  "current": "0.82",
+  "current": "0.83",
   "versions": [
+    {
+      "version": "0.83",
+      "date": "2026-12-13",
+      "changes": [
+        "Home and Outreach: Reapers Report newsletter card right after the podcast, with a Read on Substack button"
+      ]
+    },
     {
       "version": "0.82",
       "date": "2026-12-12",

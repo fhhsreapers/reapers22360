@@ -114,5 +114,10 @@
     "images/small-group-1.jpg"
   ],
   "gofundmeRaised": 430,
-  "gofundmeGoal": 1250
+  "gofundmeGoal": 1250,
+  "newsletter": {
+    "name": "Reapers Report",
+    "text": "Our monthly newsletter featuring behind the scenes engineering progress, competition highlights, community outreach, and team milestones. Stay connected with our journey as we build, innovate, and inspire the next generation of STEM leaders.",
+    "url": "https://substack.com/@reapersreport22360"
+  }
 }
