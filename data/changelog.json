@@ -1,6 +1,13 @@
 {
-  "current": "0.77",
+  "current": "0.78",
   "versions": [
+    {
+      "version": "0.78",
+      "date": "2026-12-12",
+      "changes": [
+        "Team page: added Tracy to Outreach"
+      ]
+    },
     {
       "version": "0.77",
       "date": "2026-12-12",
