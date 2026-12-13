@@ -1,6 +1,13 @@
 {
-  "current": "0.74",
+  "current": "0.75",
   "versions": [
+    {
+      "version": "0.75",
+      "date": "2026-12-12",
+      "changes": [
+        "Team page: candid competition photos instead of posed headshots for 12 members (Thomas and Evolette keep their current photos for now)"
+      ]
+    },
     {
       "version": "0.74",
       "date": "2026-12-12",
