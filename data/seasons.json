@@ -10,22 +10,131 @@
       "Venue: Francis Lewis High School, 58-20 Utopia Parkway, Fresh Meadows, Queens"
     ]
   },
-  "past": [
-    {
-      "name": "2025/26 Season",
-      "summary": "FTC Decode."
-    },
-    {
-      "name": "2024/25 Season",
-      "summary": "FTC Into the Deep."
-    },
-    {
-      "name": "2023/24 Season",
-      "summary": "FTC Centerstage."
-    },
-    {
-      "name": "2022/23 Season",
-      "summary": "FTC Power Play, our rookie season."
-    }
-  ]
+  "legacy": {
+    "title": "Our legacy of achievement",
+    "intro": "Five seasons of engineering, innovation, and growth.",
+    "stats": [
+      {
+        "value": "5",
+        "label": "FTC Seasons"
+      },
+      {
+        "value": "14",
+        "label": "Competition Awards"
+      },
+      {
+        "value": "1",
+        "label": "NYC Championship Appearance"
+      }
+    ],
+    "seasons": [
+      {
+        "season": "2026/27",
+        "game": "BioBuzz",
+        "tag": "Latest achievement",
+        "awards": [
+          {
+            "medal": "trophy",
+            "title": "Think Award",
+            "event": "NYC Qualifier 3"
+          }
+        ]
+      },
+      {
+        "season": "2025/26",
+        "game": "Decode",
+        "awards": [
+          {
+            "medal": "1",
+            "title": "1st Place Think Award",
+            "event": "NYC Qualifier 4"
+          },
+          {
+            "medal": "trophy",
+            "title": "Connect Award",
+            "event": "NYC Qualifier 6"
+          },
+          {
+            "medal": "2",
+            "title": "Finalist Alliance",
+            "event": ""
+          }
+        ]
+      },
+      {
+        "season": "2024/25",
+        "game": "Into the Deep",
+        "awards": [
+          {
+            "medal": "1",
+            "title": "1st Place Design Award",
+            "event": ""
+          },
+          {
+            "medal": "2",
+            "title": "2nd Place Inspire Award",
+            "event": ""
+          },
+          {
+            "medal": "trophy",
+            "title": "Advanced to NYC Championships",
+            "event": ""
+          }
+        ]
+      },
+      {
+        "season": "2023/24",
+        "game": "Centerstage",
+        "awards": [
+          {
+            "medal": "2",
+            "title": "2nd Place Innovate Award",
+            "event": "NYC Qualifier 5"
+          },
+          {
+            "medal": "3",
+            "title": "3rd Place Innovate Award",
+            "event": "NYC Qualifier 3"
+          },
+          {
+            "medal": "1",
+            "title": "Winning Alliance",
+            "event": "NYC Qualifier 5"
+          },
+          {
+            "medal": "2",
+            "title": "2nd Place Control Award",
+            "event": "NYC Super Qualifier 2"
+          },
+          {
+            "medal": "3",
+            "title": "3rd Place Motivate Award",
+            "event": "NYC Championship"
+          },
+          {
+            "medal": "trophy",
+            "title": "Advanced to NYC Championship",
+            "event": ""
+          }
+        ]
+      },
+      {
+        "season": "2022/23",
+        "game": "Power Play",
+        "tag": "Rookie year",
+        "awards": [
+          {
+            "medal": "1",
+            "title": "1st Place Design Award",
+            "event": "NYC Qualifier 6"
+          },
+          {
+            "medal": "3",
+            "title": "3rd Place Control Award",
+            "event": "NYC Qualifier 6"
+          }
+        ]
+      }
+    ]
+  }
 }

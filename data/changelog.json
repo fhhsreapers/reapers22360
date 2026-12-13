@@ -1,6 +1,14 @@
 {
-  "current": "0.80",
+  "current": "0.81",
   "versions": [
+    {
+      "version": "0.81",
+      "date": "2026-12-13",
+      "changes": [
+        "Seasons page: new Our legacy of achievement section with award history for all five seasons and a stats row",
+        "Seasons page: past seasons list merged into the award history (game names kept)"
+      ]
+    },
     {
       "version": "0.80",
       "date": "2026-12-12",

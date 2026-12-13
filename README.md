@@ -19,7 +19,7 @@ Everything you see on the site comes from simple files in the `data` folder. To 
 | `data/outreach.json` | Outreach stats and events |
 | `data/awards.json` | Awards and competition results |
 | `data/gallery.json` | Gallery photos and their categories |
-| `data/seasons.json` | Current season info and past seasons |
+| `data/seasons.json` | Current season info, plus `legacy`: the stats row and award history (one block per season, medal is "1", "2", "3" or "trophy") |
 | `data/sponsors.json` | Sponsor list |
 
 ### Adding photos

@@ -49,6 +49,7 @@ function chrome(S){
   const bg=$("#burger"),nav=$("#links");bg.onclick=()=>{const o=nav.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
   const bar=$(".progress");addEventListener("scroll",()=>{const h=document.documentElement;bar.style.setProperty("--p",h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))},{passive:true});
 }
+const medal=m=>{const t={"1":"Gold","2":"Silver","3":"Bronze"}[m];return t?`<span class="medal m${m}" role="img" aria-label="${t} medal"><svg viewBox="0 0 40 48" aria-hidden="true"><path class="rb" d="M11 2h7l5 14h-7zM29 2h-7l-5 14h7z"/><circle class="cn" cx="20" cy="30" r="15"/><circle class="ri" cx="20" cy="30" r="11"/><text x="20" y="35.5">${m}</text></svg></span>`:`<span class="medal mt" role="img" aria-label="Award"><svg viewBox="0 0 40 48" aria-hidden="true"><path class="cn" d="M11 6h18v9a9 9 0 0 1-18 0z"/><path class="hd" d="M11 9H6a5 5 0 0 0 6 9M29 9h5a5 5 0 0 1-6 9" fill="none"/><path class="cn" d="M17 24h6v8h-6zM13 34h14a3 3 0 0 1 3 3v3H10v-3a3 3 0 0 1 3-3z"/></svg></span>`};
 const logRow=(i,meta)=>`<li><time class="num">${meta||""}</time><div>${i.result?`<span class="res">${esc(i.result)}</span>`:""}<h3>${esc(i.title||i.event)}</h3><p>${esc(i.text)}</p></div>${i.photo?`<img loading="lazy" src="${esc(i.photo)}" alt="${esc(i.title||i.event)}">`:"<span></span>"}</li>`;
 const ph=s=>s||"images/placeholder.svg";
 const empty=t=>`<p class="empty">${t}</p>`;
@@ -127,7 +128,10 @@ async function init(){
   if(P==="gallery")await gallery();
   if(P==="seasons"){const s=await j("seasons");$("#cur").innerHTML=`<h2>${esc(s.current.name)}</h2><p style="color:var(--mute);margin-top:12px">${esc(s.current.game)}</p>${s.current.summary?`<p>${esc(s.current.summary)}</p>`:""}`;
     $("#curstat").innerHTML=s.current.status.map(x=>{const [a,...b]=x.split(":");return `<tr><th>${esc(b.length?a:"")}</th><td>${esc(b.length?b.join(":"):x)}</td></tr>`}).join("");
-    $("#past").innerHTML=s.past.map(p=>`<li><time class="num">${esc(p.name.split(" ")[0])}</time><div><h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p></div><span></span></li>`).join("")}
+    const L=s.legacy;if(L){$("#lgt").textContent=L.title||"";$("#lgi").textContent=L.intro||"";
+      $("#lgs").innerHTML=(L.stats||[]).map(x=>`<div class="num-item" tabindex="0"><b class="bignum">${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join("");
+      $("#lgl").innerHTML=(L.seasons||[]).map((x,i)=>`<li class="lg-card${i?"":" lg-new"}"><div class="lg-hd"><h3>${esc(x.season)} <small>Season</small></h3>${x.game?`<span class="lg-game">${esc(x.game)}</span>`:""}${x.tag?`<span class="lg-tag">${esc(x.tag)}</span>`:""}</div>
+        <ul class="lg-aws">${(x.awards||[]).map((a,k)=>`<li class="lg-aw" style="--k:${k}">${medal(a.medal)}<div><b>${esc(a.title)}</b>${a.event?`<span>${esc(a.event)}</span>`:""}</div></li>`).join("")}</ul></li>`).join("")}}
   if(P==="sponsors"){
     if(!S.sponsorsEnabled){$("main").innerHTML=`<div class="wrap head"><h1>Not yet</h1><p>This page isn't open yet. Check back soon.</p><p><a class="btn" href="index.html">Back to home</a></p></div>`;return}
     const d=await j("sponsors");$("#sp").innerHTML=d.sponsors.map(s=>`<article class="spc pf-card"><b class="gift">${esc(s.gift)}</b><h3>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}</h3><p>${esc(s.detail)}</p>${s.code?`<button type="button" class="code" data-code="${esc(s.code)}">Code <b>${esc(s.code)}</b><span>Copy</span></button>`:""}</article>`).join("");
