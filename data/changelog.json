@@ -1,6 +1,13 @@
 {
-  "current": "0.71",
+  "current": "0.72",
   "versions": [
+    {
+      "version": "0.72",
+      "date": "2026-12-12",
+      "changes": [
+        "Covered one team member's face with the team logo in 19 photos (gallery, thumbnails, and site photos)"
+      ]
+    },
     {
       "version": "0.71",
       "date": "2026-12-12",
