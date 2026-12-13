@@ -1,6 +1,13 @@
 {
-  "current": "0.76",
+  "current": "0.77",
   "versions": [
+    {
+      "version": "0.77",
+      "date": "2026-12-12",
+      "changes": [
+        "Team page: new candid photos for Serina, Niki, Sofia and Vincent"
+      ]
+    },
     {
       "version": "0.76",
       "date": "2026-12-12",
