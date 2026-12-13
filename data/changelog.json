@@ -1,6 +1,15 @@
 {
-  "current": "0.67",
+  "current": "0.68",
   "versions": [
+    {
+      "version": "0.68",
+      "date": "2026-12-12",
+      "changes": [
+        "Meet Lil' Grim film: press play and it zooms out of the page into real full screen; Esc or the full screen button zooms it back",
+        "New player controls with a seek bar, volume, and a settings menu holding the quality (4K, 1440p, 1080p, 720p)",
+        "When the film ends it returns to the page with Watch again and Explore Lil' Grim buttons"
+      ]
+    },
     {
       "version": "0.67",
       "date": "2026-12-12",
