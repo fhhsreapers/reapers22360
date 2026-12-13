@@ -1,6 +1,13 @@
 {
-  "current": "0.78",
+  "current": "0.79",
   "versions": [
+    {
+      "version": "0.79",
+      "date": "2026-12-12",
+      "changes": [
+        "Team page: Tracy's full name (Tracy Zhao)"
+      ]
+    },
     {
       "version": "0.78",
       "date": "2026-12-12",
