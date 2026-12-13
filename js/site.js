@@ -139,7 +139,7 @@ async function init(){
 }
 async function gallery(){const g=await j("gallery");const f=$("#filters"),box=$("#gal"),dlg=$("#lb");
   const STEP=48;let list=[],shown=0;const more=document.createElement("button");more.type="button";more.className="btn line galmore";box.after(more);
-  const card=p=>`<button type="button" data-src="${esc(p.src)}" data-cap="${esc(p.caption)}"><img loading="lazy" decoding="async" src="${esc(p.thumb||p.src)}" alt="${esc(p.caption||"Reapers photo")}">${p.caption?`<span>${esc(p.caption)}</span>`:""}</button>`;
+  const card=p=>`<button type="button" data-src="${esc(p.src)}" data-cap="${esc(p.caption)}" data-id="${esc(p.id||"")}"><i class="gid" aria-hidden="true">${esc(p.id||"")}</i><img loading="lazy" decoding="async" src="${esc(p.thumb||p.src)}" alt="${esc(p.caption||"Reapers photo")}">${p.caption?`<span>${esc(p.caption)}</span>`:""}</button>`;
   const page=()=>{box.insertAdjacentHTML("beforeend",list.slice(shown,shown+STEP).map(card).join(""));shown=Math.min(shown+STEP,list.length);more.hidden=shown>=list.length;more.textContent=`Show more photos (${list.length-shown} left)`};
   more.onclick=page;
   const draw=c=>{list=g.photos.filter(p=>c==="All"||p.category===c);shown=0;box.innerHTML=list.length?"":empty("No photos in this category yet.");page()};
@@ -147,7 +147,7 @@ async function gallery(){const g=await j("gallery");const f=$("#filters"),box=$(
   f.innerHTML=["All",...g.categories].map((c,i)=>`<button type="button" aria-pressed="${!i}">${esc(c)}</button>`).join("");
   f.onclick=e=>{const b=e.target.closest("button");if(!b)return;f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(b.textContent)};
   draw("All");
-  box.onclick=e=>{const b=e.target.closest("button[data-src]");if(!b)return;$("#lbimg").src=b.dataset.src;$("#lbimg").alt=b.dataset.cap;$("#lbcap").textContent=b.dataset.cap;dlg.showModal()};
+  box.onclick=e=>{const b=e.target.closest("button[data-src]");if(!b)return;$("#lbimg").src=b.dataset.src;$("#lbimg").alt=b.dataset.cap;$("#lbcap").textContent=b.dataset.cap;const li=$("#lbid");if(li)li.textContent=b.dataset.id;dlg.showModal()};
   dlg.onclick=e=>{if(e.target===dlg||e.target.closest(".close"))dlg.close()}}
 function contact(S){const f=$("#cform"),m=$("#msg"),btn=f.querySelector("button");
   $("#clist").innerHTML=[{label:"Email",url:"mailto:"+S.email,show:S.email},...S.socials,...S.extraLinks].filter(l=>l.url&&l.url!=="#").map(l=>`<li><a href="${esc(l.url)}"${l.url.startsWith("mailto")?"":' target="_blank" rel="noopener"'}>${esc(l.label)}<span>${esc(l.show||l.url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</span></a></li>`).join("");

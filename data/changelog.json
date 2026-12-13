@@ -1,6 +1,13 @@
 {
-  "current": "0.70",
+  "current": "0.71",
   "versions": [
+    {
+      "version": "0.71",
+      "date": "2026-12-12",
+      "changes": [
+        "Gallery: every photo now has a tiny number in its bottom right corner (also in the enlarged view), so a photo can be pointed out by number"
+      ]
+    },
     {
       "version": "0.70",
       "date": "2026-12-12",

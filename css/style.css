@@ -928,3 +928,8 @@ html.film-lock,html.film-lock body{overflow:hidden}
 /* Fresh CAD renders (images/eng/cad/, rendered from the STEP on a dark stage) */
 .pf-white:has(img[src*="/cad/"]){background:#050506}
 .ov-img:has(img[src*="/cad/"]){aspect-ratio:4/3}
+/* Tiny photo numbers (data/gallery.json "id"), so a photo can be pointed out: "photo 123" */
+.gal button{position:relative}
+.gid{position:absolute;right:8px;bottom:6px;z-index:1;font:500 9px/1 var(--mono);font-style:normal;letter-spacing:.02em;color:rgba(255,255,255,.42);text-shadow:0 0 3px rgba(0,0,0,.8);pointer-events:none}
+#lb{position:fixed}
+#lb .gid{right:14px;bottom:10px;font-size:10px}
