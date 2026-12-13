@@ -1,6 +1,14 @@
 {
-  "current": "0.79",
+  "current": "0.80",
   "versions": [
+    {
+      "version": "0.80",
+      "date": "2026-12-12",
+      "changes": [
+        "Team page: added Mark Ma as Designer",
+        "Team page: new photo for Niki"
+      ]
+    },
     {
       "version": "0.79",
       "date": "2026-12-12",

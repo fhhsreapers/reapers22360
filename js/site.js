@@ -98,11 +98,12 @@ async function init(){
   if(P==="about"){const t=await j("team");const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
     if(t.groupPhoto)$("#members").insertAdjacentHTML("beforebegin",`<figure class="groupshot"><img src="${esc(t.groupPhoto)}" alt="The Reapers team"></figure>`);
     const card=m=>`<figure>${m.photo?`<img loading="lazy" src="${esc(m.photo)}" alt="${esc(m.name)}">`:`<div class="mono" aria-hidden="true">${esc(ini(m.name))}</div>`}<figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span>${m.bio?`<p>${esc(m.bio)}</p>`:""}</figcaption></figure>`;
-    const isM=m=>/mentor/i.test(m.role),men=t.members.filter(isM),stu=t.members.filter(m=>!isM(m));
+    const isM=m=>/mentor/i.test(m.role),men=t.members.filter(isM);let stu=t.members.filter(m=>!isM(m));
+    const isD=m=>/^designer/i.test(m.role),des=stu.filter(isD);stu=stu.filter(m=>!isD(m));
     const isL=m=>/lead|captain/i.test(m.role),leads=stu.filter(isL),rest=stu.filter(m=>!isL(m));
     const G=[["Engineers","Engineer"],["Programmers","Programmer"],["Outreach","Outreach"]].map(([n,k])=>[n,rest.filter(m=>m.role.split("·")[0].trim()===k)]).filter(g=>g[1].length);
     const other=rest.filter(m=>!G.some(g=>g[1].includes(m)));if(other.length)G.push(["Members",other]);
-    $("#members").innerHTML=(men.length?`<div class="sh tc"><h2>Mentors</h2></div><div class="roster ctr">${men.map(card).join("")}</div>`:"")+(leads.length?`<div class="sh tc" style="margin-top:72px"><h2>Captain and leads</h2></div><div class="roster ctr">${leads.map(card).join("")}</div>`:"")+(G.length?`<div class="tcols" style="--n:${G.length}">${G.map(g=>`<div class="tcol"><div class="sh tc"><h2>${esc(g[0])}</h2></div><div class="roster stack">${g[1].map(card).join("")}</div></div>`).join("")}</div>`:"")}
+    $("#members").innerHTML=(men.length?`<div class="sh tc"><h2>Mentors</h2></div><div class="roster ctr">${men.map(card).join("")}</div>`:"")+(leads.length?`<div class="sh tc" style="margin-top:72px"><h2>Captain and leads</h2></div><div class="roster ctr">${leads.map(card).join("")}</div>`:"")+(G.length?`<div class="tcols" style="--n:${G.length}">${G.map(g=>`<div class="tcol"><div class="sh tc"><h2>${esc(g[0])}</h2></div><div class="roster stack">${g[1].map(card).join("")}</div></div>`).join("")}</div>`:"")+(des.length?`<div class="sh tc" style="margin-top:72px"><h2>Designer</h2></div><div class="roster ctr">${des.map(card).join("")}</div>`:"")}
   if(P==="robot"){const r=await j("robot");$("#rname").textContent=r.name;$("#rintro").textContent=r.intro;$("#rphoto").src=ph(r.photo);$("#rphoto").alt=r.name;
     await portfolio().catch(e=>console.error(e));
     $("#iter").innerHTML=r.iterations.map(i=>`<tr><td>${esc(i.version)}</td><td>${esc(i.text)}</td></tr>`).join("");

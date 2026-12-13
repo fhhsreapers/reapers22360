@@ -89,7 +89,7 @@
       "name": "Niki Xu",
       "role": "Outreach",
       "bio": "",
-      "photo": "images/team/niki.jpg?v=1797125218"
+      "photo": "images/team/niki.jpg?v=1797126082"
     },
     {
       "name": "Selina He",
@@ -108,6 +108,12 @@
       "role": "Mentor",
       "bio": "",
       "photo": ""
+    },
+    {
+      "name": "Mark Ma",
+      "role": "Designer",
+      "bio": "",
+      "photo": "images/team/mark.jpg?v=1797126082"
     }
   ]
 }
