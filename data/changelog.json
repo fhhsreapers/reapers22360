@@ -1,23 +1,6 @@
 {
-  "current": "0.87",
+  "current": "0.86",
   "versions": [
-    {
-      "version": "0.87",
-      "date": "2026-12-16",
-      "changes": [
-        "Design pass with the Impeccable, Taste and Emil Kowalski reviews (no content or facts changed)",
-        "Buttons and cards press in slightly when clicked or tapped; hover lifts only on devices with a mouse, so phones never get stuck lifted cards",
-        "Desktop menu: one red bar glides to the link under the pointer and back to the current page",
-        "Phone menu: the menu icon turns into a close X, links slide in one after another, the current page is marked, Esc closes it",
-        "Light/dark switch icon turns over when clicked",
-        "Calmer shadows: neutral depth instead of red glows on buttons, the ribbon and play buttons",
-        "Bounce on pop in effects softened a little, and nothing grows from zero size anymore",
-        "Phones: footer links, header buttons, Admin and version are full size tap targets",
-        "Focus rings use the brighter red so keyboard users can see them",
-        "The tilted ribbon no longer makes Home wider than the screen",
-        "Link previews (when the site is shared in chats or social apps) now show the team photo, title and description"
-      ]
-    },
     {
       "version": "0.86",
       "date": "2026-12-12",

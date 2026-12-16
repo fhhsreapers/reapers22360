@@ -13,7 +13,7 @@ addEventListener("pagereveal",e=>{if(!e.viewTransition||!window.navigation?.acti
 const ICON={
  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
- menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path class="m1" d="M3 7h18"/><path class="m2" d="M3 12h18"/><path class="m3" d="M3 17h18"/></svg>',
+ menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>',
  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-9-9a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c-2 4.5-9 9-9 9z"/></svg>',
  arrow:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'};
 document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark";
@@ -45,20 +45,8 @@ function chrome(S){
     v.addEventListener("toggle",()=>{if(v.open&&!ok())v.open=false});}
   j("changelog").then(c=>{const v=$("#ver");v.querySelector("summary").textContent="v"+c.current;verHTML=c.versions.map(x=>`<div><b>v${esc(x.version)}</b> <span>${esc(x.date)}</span><ul>${x.changes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`).join("");if(sessionStorage.getItem("verok")==="1")fillVer()}).catch(()=>{});
   const tb=$("#theme");const setIcon=()=>{tb.innerHTML=document.documentElement.dataset.theme==="dark"?ICON.sun:ICON.moon};setIcon();
-  tb.onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;localStorage.setItem("theme",t);setIcon();tb.classList.remove("turn");void tb.offsetWidth;tb.classList.add("turn")};
-  const bg=$("#burger"),nav=$("#links");
-  const setMenu=o=>{nav.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Close menu":"Open menu")};
-  bg.onclick=()=>setMenu(!nav.classList.contains("open"));
-  addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){setMenu(false);bg.focus()}});
-  nav.querySelectorAll("a").forEach((a,k)=>a.style.setProperty("--k",k));
-  /* one red bar that glides to whichever link the pointer is on, then back to the current page */
-  if(matchMedia("(hover:hover)").matches){const ind=document.createElement("i");ind.className="ind";ind.setAttribute("aria-hidden","true");nav.appendChild(ind);nav.classList.add("has-ind");
-    const go=(a,snap)=>{if(!a||getComputedStyle(nav).position==="fixed"){ind.style.setProperty("--io",0);return}ind.classList.toggle("snap",!!snap);ind.style.setProperty("--ix",(a.offsetLeft+10)+"px");ind.style.setProperty("--iw",Math.max(0,a.offsetWidth-20));ind.style.setProperty("--io",1)};
-    const home=()=>go(nav.querySelector("a[aria-current]"));
-    nav.addEventListener("pointerover",e=>{const a=e.target.closest("a");if(a)go(a)});nav.addEventListener("pointerleave",home);
-    nav.addEventListener("focusin",e=>{const a=e.target.closest("a");if(a)go(a)});nav.addEventListener("focusout",home);
-    const first=()=>{const c=nav.querySelector("a[aria-current]");if(c)go(c,true);else ind.style.setProperty("--io",0)};
-    document.fonts?document.fonts.ready.then(first):first();addEventListener("resize",first)}
+  tb.onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;localStorage.setItem("theme",t);setIcon()};
+  const bg=$("#burger"),nav=$("#links");bg.onclick=()=>{const o=nav.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
   const bar=$(".progress");addEventListener("scroll",()=>{const h=document.documentElement;bar.style.setProperty("--p",h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))},{passive:true});
 }
 /* Comic reader: in page dialog, arrows / swipe / keys */
